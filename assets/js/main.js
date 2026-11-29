@@ -138,12 +138,13 @@
   }
 
   // ---- Floating WhatsApp: hidden while the hero or the final call to action is on screen ----
-  var floatBtn = document.querySelector('.wa-float');
+  var floaters = document.querySelectorAll('.wa-float, .mobile-cta');
+  var floatBtn = floaters.length ? floaters[0] : null;
   if (floatBtn && 'IntersectionObserver' in window) {
     var visible = new Set();
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
-      floatBtn.classList.toggle('hide', visible.size > 0);
+      floaters.forEach(function (f) { f.classList.toggle('hide', visible.size > 0); });
     }, { threshold: 0.15 });
     ['.hero-copy', '.final'].forEach(function (s) { var el = document.querySelector(s); if (el) io.observe(el); });
   }

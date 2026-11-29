@@ -9,7 +9,10 @@ import { JSDOM } from 'jsdom';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = join(here, '..');
-const BASE = 'https://nidhalbouaziz.github.io/TunisPOS/';
+// The site's address. When the domain is bought: set it here (with a trailing slash), rebuild, push,
+// then point the domain's DNS to GitHub Pages. Everything else follows from this one line.
+const BASE = process.env.SITE_URL || 'https://nidhalbouaziz.github.io/TunisPOS/';
+const BASE_PATH = new URL(BASE).pathname;
 const TODAY = new Date().toISOString().slice(0, 10);
 const template = readFileSync(join(here, 'template.html'), 'utf8');
 const AR = JSON.parse(readFileSync(join(here, 'i18n-ar.json'), 'utf8'));
@@ -253,3 +256,15 @@ ${urls}
 </urlset>
 `);
 console.log('sitemap.xml with', pages.length, 'pages');
+
+// robots.txt, 404 page and (for a custom domain) the CNAME file GitHub Pages reads
+writeFileSync(join(site, 'robots.txt'), `User-agent: *
+Allow: /
+Disallow: ${BASE_PATH}tools/
+
+Sitemap: ${BASE}sitemap.xml
+`);
+writeFileSync(join(site, '404.html'), readFileSync(join(here, '404.template.html'), 'utf8').replaceAll('{{BASE_PATH}}', BASE_PATH));
+const host = new URL(BASE).hostname;
+if (!host.endsWith('github.io')) writeFileSync(join(site, 'CNAME'), host + String.fromCharCode(10));
+console.log('robots.txt, 404.html' + (host.endsWith('github.io') ? '' : ', CNAME (' + host + ')'));
