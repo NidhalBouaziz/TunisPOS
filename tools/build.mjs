@@ -19,9 +19,12 @@ const AR = JSON.parse(readFileSync(join(here, 'i18n-ar.json'), 'utf8'));
 const { pages, articles } = await import('./pages.mjs');
 
 const PRICES = [
-  { key: 'epicerie', name: 'TunisPOS Épicerie', price: '890' },
-  { key: 'cafe', name: 'TunisPOS Café', price: '980' },
-  { key: 'restaurant', name: 'TunisPOS Restaurant', price: '1290' }
+  { key: 'epicerie', name: 'Pack TunisPOS Épicerie', price: '2490', desc: 'Caisse tactile, imprimante ticket, tiroir-caisse, douchette et logiciel, installés.' },
+  { key: 'cafe', name: 'Pack TunisPOS Café', price: '2390', desc: 'Caisse tactile, imprimante ticket, tiroir-caisse et logiciel, installés.' },
+  { key: 'restaurant', name: 'Pack TunisPOS Restaurant', price: '2890', desc: 'Caisse tactile, imprimantes caisse et cuisine, tiroir-caisse et logiciel, installés.' },
+  { key: 'epicerie', name: 'TunisPOS Épicerie, logiciel seul', price: '790', desc: 'Licence logicielle pour un poste.' },
+  { key: 'cafe', name: 'TunisPOS Café, logiciel seul', price: '890', desc: 'Licence logicielle pour un poste.' },
+  { key: 'restaurant', name: 'TunisPOS Restaurant, logiciel seul', price: '1190', desc: 'Licence logicielle pour un poste.' }
 ];
 const SCREENS = ['cafe-caisse', 'tables', 'epicerie-caisse', 'imprimantes', 'carte-restaurant', 'catalogue', 'ventes-serveur'];
 const ALT_AR = {
@@ -103,7 +106,7 @@ function jsonLd(p, doc) {
       name: o.name,
       price: o.price,
       priceCurrency: 'TND',
-      description: 'Licence logicielle uniquement pour un poste ; matériel vendu séparément.',
+      description: o.desc,
       availability: 'https://schema.org/InStock',
       url: BASE + (o.key === 'cafe' ? 'logiciel-caisse-cafe/' : o.key === 'restaurant' ? 'logiciel-caisse-restaurant/' : 'logiciel-caisse-epicerie/'),
       seller: { '@id': BASE + '#org' }
