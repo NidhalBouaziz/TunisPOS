@@ -16,25 +16,19 @@
   var WA_MSG = {
     fr: {
       demo: 'Bonjour, je souhaite une démo de TunisPOS.',
-      epicerie: 'Bonjour, je suis intéressé par le pack TunisPOS Épicerie (2 490 DT, matériel inclus).',
-      cafe: 'Bonjour, je suis intéressé par le pack TunisPOS Café (2 390 DT, matériel inclus).',
-      restaurant: 'Bonjour, je suis intéressé par le pack TunisPOS Restaurant (2 890 DT, matériel inclus).',
-      'epicerie-soft': 'Bonjour, je suis intéressé par TunisPOS Épicerie, logiciel seul (790 DT).',
-      'cafe-soft': 'Bonjour, je suis intéressé par TunisPOS Café, logiciel seul (890 DT).',
-      'restaurant-soft': 'Bonjour, je suis intéressé par TunisPOS Restaurant, logiciel seul (1 190 DT).',
-      pack: 'Bonjour, je voudrais un pack TunisPOS clé en main (caisse tactile, imprimante, tiroir-caisse). Mon activité : ',
+      epicerie: 'Bonjour, je suis intéressé par TunisPOS Épicerie (490 DT).',
+      cafe: 'Bonjour, je suis intéressé par TunisPOS Café (590 DT).',
+      restaurant: 'Bonjour, je suis intéressé par TunisPOS Restaurant (790 DT).',
+      pack: 'Bonjour, je voudrais un devis pour du matériel de caisse (écran tactile, imprimante, tiroir-caisse, douchette). Mon activité : ',
       tried: "Bonjour, j'ai essayé la caisse sur votre site. Je voudrais une vraie démo de TunisPOS.",
       mailSubject: 'TunisPOS : demande de démo'
     },
     ar: {
       demo: 'مرحبًا، أرغب في عرض تجريبي لبرنامج TunisPOS.',
-      epicerie: 'مرحبًا، أنا مهتم بحزمة TunisPOS بقالة (2490 دينارًا، المعدات مشمولة).',
-      cafe: 'مرحبًا، أنا مهتم بحزمة TunisPOS مقهى (2390 دينارًا، المعدات مشمولة).',
-      restaurant: 'مرحبًا، أنا مهتم بحزمة TunisPOS مطعم (2890 دينارًا، المعدات مشمولة).',
-      'epicerie-soft': 'مرحبًا، أنا مهتم ببرنامج TunisPOS بقالة وحده (790 دينارًا).',
-      'cafe-soft': 'مرحبًا، أنا مهتم ببرنامج TunisPOS مقهى وحده (890 دينارًا).',
-      'restaurant-soft': 'مرحبًا، أنا مهتم ببرنامج TunisPOS مطعم وحده (1190 دينارًا).',
-      pack: 'مرحبًا، أريد حزمة TunisPOS جاهزة (صندوق لمسي، طابعة، درج نقود). نشاطي: ',
+      epicerie: 'مرحبًا، أنا مهتم ببرنامج TunisPOS بقالة (490 دينارًا).',
+      cafe: 'مرحبًا، أنا مهتم ببرنامج TunisPOS مقهى (590 دينارًا).',
+      restaurant: 'مرحبًا، أنا مهتم ببرنامج TunisPOS مطعم (790 دينارًا).',
+      pack: 'مرحبًا، أريد عرض سعر لمعدات الصندوق (شاشة لمس، طابعة، درج نقود، قارئ باركود). نشاطي: ',
       tried: 'مرحبًا، جرّبت الصندوق على موقعكم. أريد عرضًا تجريبيًا حقيقيًا لبرنامج TunisPOS.',
       mailSubject: 'TunisPOS: طلب عرض تجريبي'
     }
@@ -73,22 +67,6 @@
     scene.classList.add('printing');
   }
   hwButtons.forEach(function (b) { b.addEventListener('click', function () { setScene(b.dataset.hw); }); });
-
-  // ---- Pricing: pack (hardware + software) or software only ----
-  var plans = document.querySelector('.plans[data-mode]');
-  var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.mode-switch [data-mode]'));
-  function setMode(mode) {
-    if (!plans) return;
-    plans.dataset.mode = mode;
-    modeButtons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'); });
-    plans.querySelectorAll('.amount[data-pack]').forEach(function (a) { a.textContent = a.dataset[mode]; });
-    plans.querySelectorAll('[data-wa]').forEach(function (a) {
-      var trade = a.dataset.wa.split('-')[0];
-      a.dataset.wa = mode === 'soft' ? trade + '-soft' : trade;
-      a.href = waHref(a.dataset.wa);
-    });
-  }
-  modeButtons.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function selectTab(name, focus) {
