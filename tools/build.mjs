@@ -57,8 +57,10 @@ function headTags(p) {
   <link rel="alternate" hreflang="en" href="${pub('en/')}">
   <link rel="alternate" hreflang="x-default" href="${BASE}">`
     : '';
+  // Google Search Console, owner's account (2026-12-21). Removing it cancels the verification.
+  const google = p.path === '' ? '\n  <meta name="google-site-verification" content="m4fUV2Shi4Z7Az6-66fgy8asFmHubM82-iwFpWdcF5Q">' : '';
   return `<title>${esc(p.title)}</title>
-  <meta name="description" content="${esc(p.description)}">
+  <meta name="description" content="${esc(p.description)}">${google}
   <link rel="canonical" href="${url}">${alternates}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TunisPOS">
