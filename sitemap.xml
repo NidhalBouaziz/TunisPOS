@@ -1,44 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://nidhalbouaziz.github.io/TunisPOS/</loc>
+    <loc>https://tunispos.vercel.app/</loc>
     <lastmod>2026-12-21</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://nidhalbouaziz.github.io/TunisPOS/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nidhalbouaziz.github.io/TunisPOS/ar/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nidhalbouaziz.github.io/TunisPOS/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nidhalbouaziz.github.io/TunisPOS/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.vercel.app/"/>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://nidhalbouaziz.github.io/TunisPOS/ar/</loc>
+    <loc>https://tunispos.vercel.app/ar</loc>
     <lastmod>2026-12-21</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://nidhalbouaziz.github.io/TunisPOS/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nidhalbouaziz.github.io/TunisPOS/ar/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nidhalbouaziz.github.io/TunisPOS/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nidhalbouaziz.github.io/TunisPOS/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.vercel.app/"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nidhalbouaziz.github.io/TunisPOS/en/</loc>
+    <loc>https://tunispos.vercel.app/en</loc>
     <lastmod>2026-12-21</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://nidhalbouaziz.github.io/TunisPOS/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nidhalbouaziz.github.io/TunisPOS/ar/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nidhalbouaziz.github.io/TunisPOS/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nidhalbouaziz.github.io/TunisPOS/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.vercel.app/"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nidhalbouaziz.github.io/TunisPOS/logiciel-caisse-cafe/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nidhalbouaziz.github.io/TunisPOS/logiciel-caisse-restaurant/</loc>
+    <loc>https://tunispos.vercel.app/logiciel-caisse-cafe</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nidhalbouaziz.github.io/TunisPOS/logiciel-caisse-epicerie/</loc>
+    <loc>https://tunispos.vercel.app/logiciel-caisse-restaurant</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.vercel.app/logiciel-caisse-epicerie</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>

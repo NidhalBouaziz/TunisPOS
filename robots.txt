@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /TunisPOS/tools/
+Disallow: /tools/
 
-Sitemap: https://nidhalbouaziz.github.io/TunisPOS/sitemap.xml
+Sitemap: https://tunispos.vercel.app/sitemap.xml

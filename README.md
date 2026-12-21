@@ -1,9 +1,9 @@
 # TunisPOS website
 
 Marketing site for TunisPOS, the point-of-sale software for Tunisian cafés, restaurants and grocery stores.
-Live: https://nidhalbouaziz.github.io/TunisPOS/
+Live: https://tunispos.vercel.app
 
-Static HTML, CSS and JavaScript, hosted on GitHub Pages. Every push to `main` redeploys it.
+Static HTML, CSS and JavaScript, hosted on Vercel. Every push to `main` redeploys it, and also a copy on GitHub Pages (https://nidhalbouaziz.github.io/TunisPOS/) that names the Vercel address as the original.
 
 ## Pages
 
@@ -30,6 +30,8 @@ node build.mjs
 - `tools/i18n-ar.json`: the Arabic text, by `data-i18n` key
 - `tools/pages.mjs`: titles, descriptions, headlines and articles of each page
 - `tools/build.mjs`: writes the pages, SEO tags, structured data (JSON-LD), `sitemap.xml` and cache-busting fingerprints
+
+After a push is live, `node tools/indexnow.mjs` tells Bing and the search engines that share its list which pages changed. Google needs Search Console instead.
 
 ## Other files
 

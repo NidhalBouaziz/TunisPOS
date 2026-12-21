@@ -9,10 +9,13 @@ import { JSDOM } from 'jsdom';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = join(here, '..');
-// The site's address. When the domain is bought: set it here (with a trailing slash), rebuild, push,
-// then point the domain's DNS to GitHub Pages. Everything else follows from this one line.
-const BASE = process.env.SITE_URL || 'https://nidhalbouaziz.github.io/TunisPOS/';
+// The site's official address, the one in the ads and emails: search engines are told to show this one.
+// Vercel serves it; GitHub Pages keeps a copy that points here. When a domain is bought: add it to the Vercel
+// project, set it here (with a trailing slash), rebuild, push. Everything else follows from this one line.
+const BASE = process.env.SITE_URL || 'https://tunispos.vercel.app/';
 const BASE_PATH = new URL(BASE).pathname;
+// vercel.json: "trailingSlash": false, so /en/ redirects to /en. Name the final address, not the redirect.
+const pub = (path) => BASE + (BASE.includes('github.io') ? path : path.replace(/\/$/, ''));
 const TODAY = new Date().toISOString().slice(0, 10);
 const template = readFileSync(join(here, 'template.html'), 'utf8');
 const enTemplate = readFileSync(join(here, 'en.template.html'), 'utf8');
@@ -44,14 +47,14 @@ const ALT_AR = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function headTags(p) {
-  const url = BASE + p.path;
+  const url = pub(p.path);
   const locale = p.lang === 'ar' ? 'ar_TN' : p.lang === 'en' ? 'en_GB' : 'fr_TN';
   const altLocale = p.lang === 'ar' ? 'fr_TN' : 'ar_TN';
   const alternates = p.hreflang
     ? `
   <link rel="alternate" hreflang="fr" href="${BASE}">
-  <link rel="alternate" hreflang="ar" href="${BASE}ar/">
-  <link rel="alternate" hreflang="en" href="${BASE}en/">
+  <link rel="alternate" hreflang="ar" href="${pub('ar/')}">
+  <link rel="alternate" hreflang="en" href="${pub('en/')}">
   <link rel="alternate" hreflang="x-default" href="${BASE}">`
     : '';
   return `<title>${esc(p.title)}</title>
@@ -75,7 +78,7 @@ function headTags(p) {
 }
 
 function jsonLd(p, doc) {
-  const url = BASE + p.path;
+  const url = pub(p.path);
   const org = {
     '@type': 'Organization',
     '@id': BASE + '#org',
@@ -113,7 +116,7 @@ function jsonLd(p, doc) {
       priceCurrency: 'TND',
       description: o.desc,
       availability: 'https://schema.org/InStock',
-      url: BASE + (o.key === 'cafe' ? 'logiciel-caisse-cafe/' : o.key === 'restaurant' ? 'logiciel-caisse-restaurant/' : 'logiciel-caisse-epicerie/'),
+      url: pub(o.key === 'cafe' ? 'logiciel-caisse-cafe/' : o.key === 'restaurant' ? 'logiciel-caisse-restaurant/' : 'logiciel-caisse-epicerie/'),
       seller: { '@id': BASE + '#org' }
     }))
   };
@@ -124,7 +127,7 @@ function jsonLd(p, doc) {
     software.description = 'Offline point-of-sale software for cafés, restaurants and small shops: tables, kitchen tickets, barcodes and stock, in English, French and Arabic.';
     software.screenshot = ['en-till', 'en-pay', 'en-shift', 'en-bytill'].map((s) => BASE + 'assets/img/screens/' + s + '.png');
     software.featureList = ['Works offline', 'Table plan and waiters', 'Bar and kitchen tickets', 'Split bills', 'Barcodes and sale by weight', 'Excel import', 'English, French and Arabic'];
-    software.offers = EUR_PRICES.map((o) => ({ '@type': 'Offer', name: o.name, price: o.price, priceCurrency: 'EUR', description: 'One payment for one till, with remote help for the installation. Hardware not included.', availability: 'https://schema.org/InStock', url: BASE + 'en/#prices', seller: { '@id': BASE + '#org' } }));
+    software.offers = EUR_PRICES.map((o) => ({ '@type': 'Offer', name: o.name, price: o.price, priceCurrency: 'EUR', description: 'One payment for one till, with remote help for the installation. Hardware not included.', availability: 'https://schema.org/InStock', url: pub('en/') + '#prices', seller: { '@id': BASE + '#org' } }));
   }
   const webpage = {
     '@type': 'WebPage',
@@ -261,9 +264,9 @@ for (const p of pages) {
 
 // Sitemap, with the French and Arabic home pages declared as alternates
 const xhtml = (href, lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`;
-const homeAlts = [xhtml(BASE, 'fr'), xhtml(BASE + 'ar/', 'ar'), xhtml(BASE + 'en/', 'en'), xhtml(BASE, 'x-default')].join('\n');
+const homeAlts = [xhtml(BASE, 'fr'), xhtml(pub('ar/'), 'ar'), xhtml(pub('en/'), 'en'), xhtml(BASE, 'x-default')].join('\n');
 const urls = pages.map((p) => `  <url>
-    <loc>${BASE + p.path}</loc>
+    <loc>${pub(p.path)}</loc>
     <lastmod>${TODAY}</lastmod>
 ${p.hreflang ? homeAlts + '\n' : ''}    <priority>${p.path === '' ? '1.0' : '0.8'}</priority>
   </url>`).join('\n');
@@ -274,14 +277,12 @@ ${urls}
 `);
 console.log('sitemap.xml with', pages.length, 'pages');
 
-// robots.txt, 404 page and (for a custom domain) the CNAME file GitHub Pages reads
+// robots.txt and the 404 page (full addresses, so it also works on the GitHub Pages copy)
 writeFileSync(join(site, 'robots.txt'), `User-agent: *
 Allow: /
 Disallow: ${BASE_PATH}tools/
 
 Sitemap: ${BASE}sitemap.xml
 `);
-writeFileSync(join(site, '404.html'), readFileSync(join(here, '404.template.html'), 'utf8').replaceAll('{{BASE_PATH}}', BASE_PATH));
-const host = new URL(BASE).hostname;
-if (!host.endsWith('github.io')) writeFileSync(join(site, 'CNAME'), host + String.fromCharCode(10));
-console.log('robots.txt, 404.html' + (host.endsWith('github.io') ? '' : ', CNAME (' + host + ')'));
+writeFileSync(join(site, '404.html'), readFileSync(join(here, '404.template.html'), 'utf8').replaceAll('{{BASE}}', BASE));
+console.log('robots.txt, 404.html');
