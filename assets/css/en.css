@@ -1,0 +1,8 @@
+/* The English page for shops outside Tunisia (/en/): only what the other pages do not have. */
+.en-visual img { width: 100%; border-radius: 16px; box-shadow: var(--shadow-2); }
+.en-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+.price .cur { align-self: flex-start; font-size: 1.6rem; margin-inline-end: -4px; }
+.en-lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; border-top: 1px solid var(--navy); padding-top: 32px; }
+.en-lists h3 { font-size: 1.25rem; font-weight: 500; }
+.en-lists p { margin-top: 12px; color: var(--slate); }
+@media (max-width: 860px) { .en-shots, .en-lists { grid-template-columns: minmax(0, 1fr); } }

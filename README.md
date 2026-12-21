@@ -11,6 +11,7 @@ Static HTML, CSS and JavaScript, hosted on GitHub Pages. Every push to `main` re
 | --- | --- |
 | `/` | French home page |
 | `/ar/` | Arabic home page (right to left) |
+| `/en/` | English page for shops outside Tunisia, in euros (`tools/en.template.html`, `EUR_PRICES` in `build.mjs`, `assets/css/en.css`) |
 | `/logiciel-caisse-cafe/` | Café landing page |
 | `/logiciel-caisse-restaurant/` | Restaurant landing page |
 | `/logiciel-caisse-epicerie/` | Grocery landing page |

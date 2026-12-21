@@ -19,6 +19,14 @@ export const pages = [
     description: 'TunisPOS برنامج صندوق تونسي للمقاهي والمطاعم والبقالات. الأسعار للبرنامج فقط؛ المعدات متاحة بشكل منفصل. يعمل دون إنترنت، بالعربية والفرنسية.'
   },
   {
+    path: 'en/',
+    lang: 'en',
+    hreflang: true,
+    title: 'Offline POS for cafés, restaurants and shops, paid once | TunisPOS',
+    ogTitle: 'TunisPOS, the till that keeps selling offline',
+    description: 'Point-of-sale software for Windows that works without internet, in English, French and Arabic. One payment from €590, remote setup included.'
+  },
+  {
     path: 'logiciel-caisse-cafe/',
     lang: 'fr',
     trade: 'cafe',

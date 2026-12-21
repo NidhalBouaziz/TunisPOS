@@ -31,11 +31,18 @@
       pack: 'مرحبًا، أريد عرض سعر لمعدات الصندوق (شاشة لمس، طابعة، درج نقود، قارئ باركود). نشاطي: ',
       tried: 'مرحبًا، جرّبت الصندوق على موقعكم. أريد عرضًا تجريبيًا حقيقيًا لبرنامج TunisPOS.',
       mailSubject: 'TunisPOS: طلب عرض تجريبي'
+    },
+    en: {
+      demo: 'Hello, I would like a demo of TunisPOS. My country and business: ',
+      epicerie: 'Hello, I am interested in TunisPOS Shop (€590). My country: ',
+      cafe: 'Hello, I am interested in TunisPOS Café (€690). My country: ',
+      restaurant: 'Hello, I am interested in TunisPOS Restaurant (€790). My country: ',
+      mailSubject: 'TunisPOS demo'
     }
   };
 
   var root = document.documentElement;
-  var lang = root.lang === 'ar' ? 'ar' : 'fr';
+  var lang = root.lang === 'ar' || root.lang === 'en' ? root.lang : 'fr';
 
   // Old links used ?lang=ar on the French page: send them to the Arabic page.
   if (lang === 'fr' && new URLSearchParams(location.search).get('lang') === 'ar') {

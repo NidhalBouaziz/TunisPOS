@@ -15,6 +15,7 @@ const BASE = process.env.SITE_URL || 'https://nidhalbouaziz.github.io/TunisPOS/'
 const BASE_PATH = new URL(BASE).pathname;
 const TODAY = new Date().toISOString().slice(0, 10);
 const template = readFileSync(join(here, 'template.html'), 'utf8');
+const enTemplate = readFileSync(join(here, 'en.template.html'), 'utf8');
 const AR = JSON.parse(readFileSync(join(here, 'i18n-ar.json'), 'utf8'));
 const { pages, articles } = await import('./pages.mjs');
 
@@ -22,6 +23,12 @@ const PRICES = [
   { key: 'epicerie', name: 'TunisPOS Épicerie', price: '490', desc: 'Licence à vie pour un poste, installation et prise en main incluses. Matériel sur commande.' },
   { key: 'cafe', name: 'TunisPOS Café', price: '590', desc: 'Licence à vie pour un poste, installation et prise en main incluses. Matériel sur commande.' },
   { key: 'restaurant', name: 'TunisPOS Restaurant', price: '790', desc: 'Licence à vie pour un poste, installation et prise en main incluses. Matériel sur commande.' }
+];
+// Outside Tunisia (/en/), set by the owner's floor of 500 US dollars (2026-12-21).
+const EUR_PRICES = [
+  { key: 'shop', name: 'TunisPOS Shop', price: '590' },
+  { key: 'cafe', name: 'TunisPOS Café', price: '690' },
+  { key: 'restaurant', name: 'TunisPOS Restaurant', price: '790' }
 ];
 const SCREENS = ['cafe-caisse', 'tables', 'epicerie-caisse', 'imprimantes', 'carte-restaurant', 'catalogue', 'ventes-serveur'];
 const ALT_AR = {
@@ -38,12 +45,13 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 function headTags(p) {
   const url = BASE + p.path;
-  const locale = p.lang === 'ar' ? 'ar_TN' : 'fr_TN';
+  const locale = p.lang === 'ar' ? 'ar_TN' : p.lang === 'en' ? 'en_GB' : 'fr_TN';
   const altLocale = p.lang === 'ar' ? 'fr_TN' : 'ar_TN';
   const alternates = p.hreflang
     ? `
   <link rel="alternate" hreflang="fr" href="${BASE}">
   <link rel="alternate" hreflang="ar" href="${BASE}ar/">
+  <link rel="alternate" hreflang="en" href="${BASE}en/">
   <link rel="alternate" hreflang="x-default" href="${BASE}">`
     : '';
   return `<title>${esc(p.title)}</title>
@@ -59,7 +67,7 @@ function headTags(p) {
   <meta property="og:image" content="${BASE}assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(p.lang === 'ar' ? 'صندوق TunisPOS يحسب حتى المليم' : 'TunisPOS, la caisse qui compte en millimes')}">
+  <meta property="og:image:alt" content="${esc(p.lang === 'ar' ? 'صندوق TunisPOS يحسب حتى المليم' : p.lang === 'en' ? 'TunisPOS, point of sale' : 'TunisPOS, la caisse qui compte en millimes')}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(p.ogTitle || p.title)}">
   <meta name="twitter:description" content="${esc(p.description)}">
@@ -85,7 +93,7 @@ function jsonLd(p, doc) {
       availableLanguage: ['French', 'Arabic']
     }
   };
-  const website = { '@type': 'WebSite', '@id': BASE + '#website', url: BASE, name: 'TunisPOS', inLanguage: ['fr', 'ar'], publisher: { '@id': BASE + '#org' } };
+  const website = { '@type': 'WebSite', '@id': BASE + '#website', url: BASE, name: 'TunisPOS', inLanguage: ['fr', 'ar', 'en'], publisher: { '@id': BASE + '#org' } };
   const software = {
     '@type': 'SoftwareApplication',
     '@id': BASE + '#software',
@@ -109,6 +117,15 @@ function jsonLd(p, doc) {
       seller: { '@id': BASE + '#org' }
     }))
   };
+  if (p.lang === 'en') {
+    delete org.areaServed;
+    org.contactPoint.areaServed = undefined;
+    org.contactPoint.availableLanguage = ['English', 'French', 'Arabic'];
+    software.description = 'Offline point-of-sale software for cafés, restaurants and small shops: tables, kitchen tickets, barcodes and stock, in English, French and Arabic.';
+    software.screenshot = ['en-till', 'en-pay', 'en-shift', 'en-bytill'].map((s) => BASE + 'assets/img/screens/' + s + '.png');
+    software.featureList = ['Works offline', 'Table plan and waiters', 'Bar and kitchen tickets', 'Split bills', 'Barcodes and sale by weight', 'Excel import', 'English, French and Arabic'];
+    software.offers = EUR_PRICES.map((o) => ({ '@type': 'Offer', name: o.name, price: o.price, priceCurrency: 'EUR', description: 'One payment for one till, with remote help for the installation. Hardware not included.', availability: 'https://schema.org/InStock', url: BASE + 'en/#prices', seller: { '@id': BASE + '#org' } }));
+  }
   const webpage = {
     '@type': 'WebPage',
     '@id': url + '#webpage',
@@ -190,7 +207,7 @@ function fingerprint(doc) {
 }
 
 function rebase(doc) {
-  const local = /^(assets\/|logiciel-caisse-|ar\/|site\.webmanifest)/;
+  const local = /^(assets\/|logiciel-caisse-|ar\/|en\/|site\.webmanifest)/;
   doc.querySelectorAll('[href],[src],[data-full]').forEach((el) => {
     ['href', 'src', 'data-full'].forEach((a) => {
       const v = el.getAttribute(a);
@@ -200,7 +217,7 @@ function rebase(doc) {
 }
 
 for (const p of pages) {
-  let html = template
+  let html = (p.lang === 'en' ? enTemplate : template)
     .replace('<!--SEO-HEAD-->', headTags(p))
     .replace('<!--SEO-ARTICLE-->', p.article ? articles[p.article] : '');
   const dom = new JSDOM(html);
@@ -244,7 +261,7 @@ for (const p of pages) {
 
 // Sitemap, with the French and Arabic home pages declared as alternates
 const xhtml = (href, lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`;
-const homeAlts = [xhtml(BASE, 'fr'), xhtml(BASE + 'ar/', 'ar'), xhtml(BASE, 'x-default')].join('\n');
+const homeAlts = [xhtml(BASE, 'fr'), xhtml(BASE + 'ar/', 'ar'), xhtml(BASE + 'en/', 'en'), xhtml(BASE, 'x-default')].join('\n');
 const urls = pages.map((p) => `  <url>
     <loc>${BASE + p.path}</loc>
     <lastmod>${TODAY}</lastmod>
