@@ -37,7 +37,9 @@
       epicerie: 'Hello, I am interested in TunisPOS Shop (€590). My country: ',
       cafe: 'Hello, I am interested in TunisPOS Café (€690). My country: ',
       restaurant: 'Hello, I am interested in TunisPOS Restaurant (€790). My country: ',
-      mailSubject: 'TunisPOS demo'
+      pay: 'Hello, bank transfer is not convenient for me. Can we discuss another way to pay for TunisPOS? My country: ',
+      mailSubject: 'TunisPOS demo',
+      paySubject: 'TunisPOS order: another way to pay'
     }
   };
 
@@ -56,8 +58,11 @@
   }
   document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = waHref(a.dataset.wa); });
   document.querySelectorAll('[data-mail]').forEach(function (a) {
-    a.href = 'mailto:' + email + '?subject=' + encodeURIComponent(WA_MSG[lang].mailSubject);
+    var subject = (a.dataset.mail === 'pay' && WA_MSG[lang].paySubject) || WA_MSG[lang].mailSubject;
+    a.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject);
   });
+  // The order form (order.js) sends to the same places.
+  window.TunisPOSContact = { email: email, phone: CONTACT.phone, phoneDisplay: CONTACT.phoneDisplay };
   document.querySelectorAll('[data-mail-text]').forEach(function (s) { s.textContent = email; });
   document.querySelectorAll('[data-phone-text]').forEach(function (s) { s.textContent = CONTACT.phoneDisplay; });
 
@@ -111,9 +116,11 @@
     nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
-  toggle.addEventListener('click', function () { setNav(!nav.classList.contains('open')); });
-  document.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); } });
+  if (toggle) { // the privacy and terms pages have no menu
+    toggle.addEventListener('click', function () { setNav(!nav.classList.contains('open')); });
+    document.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); } });
+  }
 
   // ---- Gallery ----
   var shots = document.querySelector('.shots');

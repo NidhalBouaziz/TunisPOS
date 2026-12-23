@@ -24,7 +24,7 @@ export const pages = [
     hreflang: true,
     title: 'Offline POS for cafés, restaurants and shops, paid once | TunisPOS',
     ogTitle: 'TunisPOS, the till that keeps selling offline',
-    description: 'Point-of-sale software for Windows that works without internet, in English, French and Arabic. One payment from €590, remote setup included.'
+    description: 'Windows POS software that works offline, in English, French and Arabic. Pay once from €590, no monthly subscription, remote setup included.'
   },
   {
     path: 'logiciel-caisse-cafe/',

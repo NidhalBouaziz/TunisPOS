@@ -2,7 +2,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Offline POS for cafés, restaurants and shops, paid once | TunisPOS</title>
-  <meta name="description" content="Point-of-sale software for Windows that works without internet, in English, French and Arabic. One payment from €590, remote setup included.">
+  <meta name="description" content="Windows POS software that works offline, in English, French and Arabic. Pay once from €590, no monthly subscription, remote setup included.">
   <link rel="canonical" href="https://tunispos.vercel.app/en">
   <link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/">
   <link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="ar_TN">
   <meta property="og:title" content="TunisPOS, the till that keeps selling offline">
-  <meta property="og:description" content="Point-of-sale software for Windows that works without internet, in English, French and Arabic. One payment from €590, remote setup included.">
+  <meta property="og:description" content="Windows POS software that works offline, in English, French and Arabic. Pay once from €590, no monthly subscription, remote setup included.">
   <meta property="og:url" content="https://tunispos.vercel.app/en">
   <meta property="og:image" content="https://tunispos.vercel.app/assets/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="TunisPOS, point of sale">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TunisPOS, the till that keeps selling offline">
-  <meta name="twitter:description" content="Point-of-sale software for Windows that works without internet, in English, French and Arabic. One payment from €590, remote setup included.">
+  <meta name="twitter:description" content="Windows POS software that works offline, in English, French and Arabic. Pay once from €590, no monthly subscription, remote setup included.">
   <meta name="twitter:image" content="https://tunispos.vercel.app/assets/img/og.png">
   <meta name="theme-color" content="#102A43">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="../assets/css/style.css?v=f9e41a3e">
   <link rel="stylesheet" href="../assets/css/motion.css?v=200b8f45">
   <link rel="stylesheet" href="../assets/css/premium.css?v=7f99b16b">
-  <link rel="stylesheet" href="../assets/css/en.css?v=97fa8e50">
+  <link rel="stylesheet" href="../assets/css/en.css?v=e53bc7f1">
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("js-motion");</script>
 
   <!--LD-JSON-->
@@ -153,7 +153,7 @@
       "@id": "https://tunispos.vercel.app/en#webpage",
       "url": "https://tunispos.vercel.app/en",
       "name": "Offline POS for cafés, restaurants and shops, paid once | TunisPOS",
-      "description": "Point-of-sale software for Windows that works without internet, in English, French and Arabic. One payment from €590, remote setup included.",
+      "description": "Windows POS software that works offline, in English, French and Arabic. Pay once from €590, no monthly subscription, remote setup included.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://tunispos.vercel.app/#website"
@@ -205,7 +205,39 @@
           "name": "How do I pay?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "By bank transfer. You get a written quote with the bank details. We never ask for card details on WhatsApp."
+            "text": "By bank transfer, after you receive a written quote with the bank details. If bank transfer is not convenient, contact us: we will discuss an alternative payment arrangement. We never ask for card details."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why pay once, instead of every month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the till runs on your own PC, there is no server for us to charge you for. You pay once for each till and keep using it, with no monthly fee. Support after the installation is optional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work in my currency and with my taxes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We set your currency sign and decimals, and your tax rates, during the installation. They show on the till, the receipt and the reports."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the installation work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once the payment has arrived, you receive the setup file. You open a remote session, and together we install TunisPOS, set your currency, taxes and receipt, connect your printer and scanner, and import your products."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use several tills in one shop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Each extra till is priced on the quote. The manager sees the sales and shifts till by till."
           }
         },
         {
@@ -250,8 +282,9 @@
         <a href="#prices">Prices</a>
         <a href="#countries">Countries</a>
         <a href="#questions">Questions</a>
+        <a href="#about">Who we are</a>
         <a class="lang-btn" href="../" hreflang="fr" lang="fr">Français</a>
-        <a class="btn btn-wa btn-sm" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Ask for a demo</span></a>
+        <a class="btn btn-buy btn-sm btn-auto" href="#buy">Buy TunisPOS</a>
       </nav>
     </div>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -264,10 +297,10 @@
           <h1>The till that keeps selling offline.</h1>
           <p class="lede">TunisPOS is point-of-sale software for cafés, restaurants and small shops. It runs on your own Windows PC, in English, French or Arabic, in your currency. You pay once, from €590.</p>
           <div class="hero-ctas">
-            <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Ask for a live demo</span></a>
-            <a class="btn btn-ghost" href="#prices">See the prices</a>
+            <a class="btn btn-buy btn-auto" href="#buy">Buy TunisPOS</a>
+            <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Request a live demo</span></a>
           </div>
-          <p class="hero-note">The demo is free. No subscription.</p>
+          <p class="hero-note">The demo is free. No subscription. <a href="#prices">See the prices</a></p>
         </div>
         <div class="hero-visual en-visual"><img src="../assets/img/screens/en-till.png" alt="The TunisPOS till in English: café drinks with euro prices and an open sale" width="1366" height="768" fetchpriority="high"></div>
       </div>
@@ -302,8 +335,8 @@
         <ol class="step-list">
           <li><h3>Tell us your country</h3><p>And what you sell. We look at the till rules there before anything else.</p></li>
           <li><h3>See it live</h3><p>A free video call with a few of your own products.</p></li>
-          <li><h3>Pay by bank transfer</h3><p>You get a written quote with the bank details.</p></li>
-          <li><h3>Install it with us</h3><p>You receive the setup file. By remote session we set your currency, taxes, receipt and printers.</p></li>
+          <li><h3>Get your quote</h3><p>A written quote by email, with the bank details. Bank transfer doesn't suit you? We find another way.</p></li>
+          <li><h3>Install it with us</h3><p>Once the payment has arrived, you receive the setup file. By remote session we set your currency, taxes, receipt and printers.</p></li>
         </ol>
       </div>
     </section>
@@ -329,7 +362,8 @@
                 <li>Prices changed on one single page</li>
                 <li>Remote help with the installation</li>
               </ul>
-              <a class="btn btn-line" href="#" data-wa="epicerie" target="_blank" rel="noopener">Ask for Shop</a>
+              <a class="btn btn-line" href="#buy" data-buy="shop">Buy Shop</a>
+              <a class="plan-demo" href="#" data-wa="epicerie" target="_blank" rel="noopener">Request a live demo first</a>
             </div>
           </article>
           <article class="plan">
@@ -346,7 +380,8 @@
                 <li>Sign-in by code, end-of-shift ticket</li>
                 <li>Remote help with the installation</li>
               </ul>
-              <a class="btn btn-line" href="#" data-wa="cafe" target="_blank" rel="noopener">Ask for Café</a>
+              <a class="btn btn-line" href="#buy" data-buy="cafe">Buy Café</a>
+              <a class="plan-demo" href="#" data-wa="cafe" target="_blank" rel="noopener">Request a live demo first</a>
             </div>
           </article>
           <article class="plan plan-main">
@@ -363,7 +398,8 @@
                 <li>Prices changed on one single page</li>
                 <li>Remote help with the installation</li>
               </ul>
-              <a class="btn btn-red" href="#" data-wa="restaurant" target="_blank" rel="noopener">Ask for Restaurant</a>
+              <a class="btn btn-red" href="#buy" data-buy="restaurant">Buy Restaurant</a>
+              <a class="plan-demo" href="#" data-wa="restaurant" target="_blank" rel="noopener">Request a live demo first</a>
             </div>
           </article>
         </div>
@@ -378,13 +414,134 @@
       <div class="wrap en-countries">
         <div class="section-head">
           <h2>Check your country first.</h2>
-          <p>Some countries only accept certified till software. TunisPOS doesn't hold those certificates, so we don't sell it there.</p>
+          <p>Some countries only accept certified till software or a fiscal device. TunisPOS holds no such certificate, so we don't sell it there. We check your country before we send a quote. Yours isn't listed? Write to us, and we tell you if the answer is no.</p>
         </div>
         <div class="en-lists">
-          <div><h3>Not for sale in</h3><p>France, Germany, Austria, Italy, Spain, Portugal, Belgium, Sweden, Norway, Poland, Greece, Hungary, and any other country with the same kind of rule.</p></div>
-          <div><h3>To our knowledge, no such rule in</h3><p>The United Kingdom, Ireland, the Netherlands, Luxembourg, Finland, Estonia and Cyprus. Rules change, so ask your accountant before you pay.</p></div>
-          <div><h3>Your country isn't here?</h3><p>Write to us. We look it up with you, and we tell you if the answer is no.</p></div>
+          <div><h3>Not for sale in</h3><p>France, Germany, Austria, Italy, Spain, Portugal, Sweden, Norway, Poland, Greece, Hungary, Czechia, Croatia, Slovenia, Lithuania, Latvia, Saudi Arabia, and cafés and restaurants in Belgium.</p></div>
+          <div><h3>No certified till required</h3><p>The United Kingdom: HMRC asks for proper records, not an approved till. Ask your accountant before you pay all the same.</p></div>
+          <div><h3>Ask your accountant first</h3><p>Ireland, the Netherlands, Luxembourg, Finland, Estonia, Denmark, Switzerland, shops in Belgium, the United States, Canada, Australia, the United Arab Emirates and Oman. We may be able to sell there, once you have confirmed that an ordinary till is allowed for your trade.</p></div>
         </div>
+      </div>
+    </section>
+    <section class="section buy" id="buy">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Order your till.</h2>
+          <p>Fill this in and send it. Within one working day you get a written quote, or a straight answer if TunisPOS doesn't suit your country. Nothing is charged here.</p>
+        </div>
+        <div class="buy-grid">
+          <form class="order" id="order" novalidate="">
+            <fieldset class="order-products">
+              <legend>Which till?</legend>
+              <label class="pick"><input type="radio" name="product" value="shop" data-price="590" required="" checked=""><span><b>Shop</b><em>€590</em></span></label>
+              <label class="pick"><input type="radio" name="product" value="cafe" data-price="690"><span><b>Café</b><em>€690</em></span></label>
+              <label class="pick"><input type="radio" name="product" value="restaurant" data-price="790"><span><b>Restaurant</b><em>€790</em></span></label>
+            </fieldset>
+            <div class="order-fields">
+              <label class="field"><span>Your name</span><input name="name" autocomplete="name" required="" maxlength="80"></label>
+              <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required="" maxlength="120"></label>
+              <label class="field"><span>Business name</span><input name="business" autocomplete="organization" required="" maxlength="100"></label>
+              <label class="field"><span>Country</span><input name="country" autocomplete="country-name" required="" maxlength="60" list="countries-list"></label>
+              <label class="field"><span>Kind of business</span>
+                <select name="kind" required="">
+                  <option value="">Choose…</option>
+                  <option>Grocery or minimarket</option>
+                  <option>Bakery, butcher or delicatessen</option>
+                  <option>Other shop</option>
+                  <option>Café or tea room</option>
+                  <option>Restaurant or fast food</option>
+                </select>
+              </label>
+              <label class="field"><span>Number of tills</span><input name="tills" type="number" min="1" max="20" value="1" required="" inputmode="numeric"></label>
+              <fieldset class="field field-wide order-reach">
+                <legend>How should we reply?</legend>
+                <label><input type="radio" name="reach" value="Email" checked=""> Email</label>
+                <label><input type="radio" name="reach" value="WhatsApp"> WhatsApp</label>
+                <label><input type="radio" name="reach" value="Phone call"> Phone call</label>
+              </fieldset>
+              <label class="field field-wide" data-phone-field="" hidden=""><span>Phone or WhatsApp number, with country code</span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+              <label class="field field-wide"><span>Anything else? <small>Your printer or scanner models, how many products, when you want to start</small></span><textarea name="note" rows="3" maxlength="1200"></textarea></label>
+            </div>
+            <p class="order-error" role="alert" hidden="">Fill in the boxes marked in red, then send again.</p>
+            <div class="order-send">
+              <button class="btn btn-navy btn-auto" type="submit" value="mail"><svg aria-hidden="true"><use href="#i-mail"></use></svg><span>Send by email</span></button>
+              <button class="btn btn-wa btn-auto" type="submit" value="wa"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Send by WhatsApp</span></button>
+            </div>
+            <p class="order-fine">Your request opens in your email app or WhatsApp, ready to send. Never put card numbers in it. See the <a href="../en/privacy">privacy notice</a> and the <a href="../en/terms">terms of sale</a>.</p>
+            <datalist id="countries-list"><option>United Kingdom</option><option>Ireland</option><option>Netherlands</option><option>Luxembourg</option><option>Finland</option><option>Estonia</option><option>Denmark</option><option>Switzerland</option><option>United States</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option></datalist>
+          </form>
+          <aside class="receipt-wrap" aria-label="Your quote so far">
+            <div class="receipt" id="receipt">
+              <p class="r-head">TunisPOS<br><span>Request for a quote</span></p>
+              <ul class="r-lines" aria-live="polite">
+                <li data-r="product"><span>TunisPOS Shop, 1 till</span><b>590.00</b></li>
+                <li data-r="extra" hidden=""><span>More tills</span><b>on the quote</b></li>
+                <li><span>Remote installation</span><b>included</b></li>
+                <li><span>Hardware</span><b>not included</b></li>
+              </ul>
+              <p class="r-total"><span>Total, EUR</span><b data-r="total">590.00</b></p>
+              <p class="r-for" data-r="for">For: your business</p>
+              <p class="r-foot">Paid once. No subscription.<br>Quote sent within one working day.</p>
+            </div>
+          </aside>
+          <div class="order-done" id="order-done" tabindex="-1" hidden="">
+            <h3>Your request is ready. Press Send.</h3>
+            <p data-done-where="">It opened in your email app. Press Send there, and it reaches us.</p>
+            <ol>
+              <li>We check that TunisPOS suits your country and your trade.</li>
+              <li>You get a written quote by email, with the payment details, within one working day.</li>
+              <li>We show you the till live, with a few of your own products, if you want to see it first.</li>
+              <li>Once the payment has arrived, we install it with you by remote session.</li>
+            </ol>
+            <p class="order-fallback">Nothing opened? Copy the text and send it to <span data-mail-text=""></span> or on WhatsApp to <span dir="ltr" data-phone-text=""></span>.</p>
+            <div class="order-send">
+              <button class="btn btn-line btn-auto" type="button" data-copy="">Copy the text</button>
+              <button class="link-btn" type="button" data-edit="">Change my request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pay" id="pay">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How you pay.</h2>
+          <p>You never pay on this website. You pay after you have seen the quote, and you receive the setup only once the payment has arrived.</p>
+        </div>
+        <div class="pay-grid">
+          <div class="pay-main">
+            <h3>Bank transfer</h3>
+            <p>The bank details come with your written quote, by email. They are never published, and never sent before the quote.</p>
+          </div>
+          <div>
+            <h3>Bank transfer isn't convenient?</h3>
+            <p>Contact us. We will discuss an alternative payment arrangement. Payoneer, Wise, Western Union and MoneyGram are possible, depending on your country.</p>
+            <p class="pay-actions"><a class="btn btn-wa btn-sm btn-auto" href="#" data-wa="pay" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Ask about another way to pay</span></a> <a class="pay-mail" href="#" data-mail="pay">or by email</a></p>
+          </div>
+          <div>
+            <h3>What we never ask</h3>
+            <p>Card numbers, codes or passwords, by WhatsApp, email or phone. If someone asks you for them in our name, it isn't us.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div class="section-head">
+          <h2>Who you are buying from.</h2>
+          <p>TunisPOS is made and sold by Nidhal Bouaziz, a software developer in Sfax, Tunisia. You talk to the person who built it, from the demo to the installation.</p>
+          <p class="about-links"><a href="https://bouaziznidhal.me" target="_blank" rel="noopener">Nidhal's portfolio</a> <a href="#" data-wa="demo" target="_blank" rel="noopener">WhatsApp <span dir="ltr" data-phone-text=""></span></a></p>
+        </div>
+        <dl class="about-list">
+          <div><dt>Where your data lives</dt><dd>On your own PC, in your shop. Sales, stock and customers never go to a server of ours. We see your PC only during a remote session you open yourself.</dd></div>
+          <div><dt>When the internet is down</dt><dd>Nothing changes. TunisPOS doesn't need the internet to sell, print or close a shift.</dd></div>
+          <div><dt>What you need</dt><dd>A PC with 64-bit Windows 10 or 11. A receipt printer, cash drawer, barcode scanner and scale if you use them. We check your models with you before you pay.</dd></div>
+          <div><dt>What the price includes</dt><dd>The software for one till, set to your language, currency, taxes and receipt, and the remote installation.</dd></div>
+          <div><dt>What it doesn't include</dt><dd>Hardware, bank fees, any tax due in your country, and support after the installation, which is quoted separately if you want it.</dd></div>
+          <div><dt>Where it's in use</dt><dd>First sold to a shop in Tunisia in December 2026. We don't name our customers.</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -410,7 +567,23 @@
           </details>
           <details>
             <summary>How do I pay?</summary>
-            <p>By bank transfer. You get a written quote with the bank details. We never ask for card details on WhatsApp.</p>
+            <p>By bank transfer, after you receive a written quote with the bank details. If bank transfer is not convenient, contact us: we will discuss an alternative payment arrangement. We never ask for card details.</p>
+          </details>
+          <details>
+            <summary>Why pay once, instead of every month?</summary>
+            <p>Because the till runs on your own PC, there is no server for us to charge you for. You pay once for each till and keep using it, with no monthly fee. Support after the installation is optional.</p>
+          </details>
+          <details>
+            <summary>Does it work in my currency and with my taxes?</summary>
+            <p>Yes. We set your currency sign and decimals, and your tax rates, during the installation. They show on the till, the receipt and the reports.</p>
+          </details>
+          <details>
+            <summary>How does the installation work?</summary>
+            <p>Once the payment has arrived, you receive the setup file. You open a remote session, and together we install TunisPOS, set your currency, taxes and receipt, connect your printer and scanner, and import your products.</p>
+          </details>
+          <details>
+            <summary>Can I use several tills in one shop?</summary>
+            <p>Yes. Each extra till is priced on the quote. The manager sees the sales and shifts till by till.</p>
           </details>
           <details>
             <summary>What if the PC breaks down?</summary>
@@ -444,6 +617,9 @@
         <a href="#prices">Prices</a>
         <a href="#countries">Countries</a>
         <a href="#questions">Questions</a>
+        <a href="#buy">Buy</a>
+        <a href="../en/privacy">Privacy</a>
+        <a href="../en/terms">Terms of sale</a>
         <a href="../" hreflang="fr" lang="fr">Français</a>
         <a href="../ar/" hreflang="ar" lang="ar">العربية</a>
       </nav>
@@ -453,14 +629,15 @@
   </footer>
 
   <nav class="mobile-cta" aria-label="Quick actions">
-    <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span>WhatsApp</span></a>
-    <a class="btn btn-ghost" href="#prices">Prices</a>
+    <a class="btn btn-buy" href="#buy">Buy</a>
+    <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Live demo</span></a>
   </nav>
 
   <dialog class="lightbox" aria-label="Enlarged screen"><button class="lightbox-close" type="button" aria-label="Close">×</button><img src="../assets/img/screens/en-till.png" alt=""></dialog>
 
-  <script src="../assets/js/main.js?v=a0d62178" defer=""></script>
+  <script src="../assets/js/main.js?v=8d3b57db" defer=""></script>
   <script src="../assets/js/motion.js?v=4b28827d" defer=""></script>
+  <script src="../assets/js/order.js?v=f8edb22f" defer=""></script>
 
 
 </body></html>
