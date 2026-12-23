@@ -14,7 +14,7 @@
   // ---- Split a heading into words that can rise into view ----
   function splitWords(el) {
     if (!el) return;
-    var words = el.textContent.trim().split(/\s+/);
+    var words = el.textContent.trim().split(/[ \t\r\n]+/);
     el.textContent = '';
     words.forEach(function (w, i) {
       var outer = document.createElement('span');
@@ -97,7 +97,7 @@
       });
     }
 
-    document.querySelectorAll('.hero-ctas .btn, .final .btn, .hw-copy .btn, .plan-main .btn').forEach(function (b) {
+    document.querySelectorAll('.hero-ctas .btn, .final .btn, .hw-copy .btn, .plan .btn').forEach(function (b) {
       b.classList.add('magnetic');
       b.addEventListener('pointermove', function (e) {
         var r = b.getBoundingClientRect();
@@ -111,7 +111,7 @@
 
   // ---- Ticker: seamless loop, with a pause control ----
   var ticker = document.querySelector('.ticker');
-  var pauseBtn = document.querySelector('.ticker-pause');
+  var pauseBtn = document.querySelector('.ticker-ctl .ticker-pause');
   if (ticker) {
     var list = ticker.querySelector('.ticker-list');
     ticker.querySelector('.ticker-track').appendChild(list.cloneNode(true));

@@ -1,5 +1,5 @@
 /* TunisPOS site behaviour.
-   Each language is its own static page (/ and /ar/), built by tools/build.mjs,
+   Each language is its own static page (/ in English, /fr/ and /ar/), built by tools/build.mjs,
    so search engines index both. This script only adds behaviour. */
 (function () {
   'use strict';

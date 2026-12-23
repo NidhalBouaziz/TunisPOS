@@ -4,6 +4,14 @@
 export const pages = [
   {
     path: '',
+    lang: 'en',
+    hreflang: true,
+    title: 'Offline POS for cafés, restaurants and shops, paid once | TunisPOS',
+    ogTitle: 'TunisPOS, the till that keeps selling offline',
+    description: 'Windows POS software that works offline, in English, French and Arabic. Pay once from €590, no monthly subscription, remote setup included.'
+  },
+  {
+    path: 'fr/',
     lang: 'fr',
     hreflang: true,
     title: 'Logiciel de caisse Tunisie : café, restaurant, épicerie | TunisPOS',
@@ -17,14 +25,6 @@ export const pages = [
     title: 'برنامج صندوق في تونس للمقاهي والمطاعم والبقالات | TunisPOS',
     ogTitle: 'TunisPOS · صندوق يحسب حتى المليم',
     description: 'TunisPOS برنامج صندوق تونسي للمقاهي والمطاعم والبقالات. الأسعار للبرنامج فقط؛ المعدات متاحة بشكل منفصل. يعمل دون إنترنت، بالعربية والفرنسية.'
-  },
-  {
-    path: 'en/',
-    lang: 'en',
-    hreflang: true,
-    title: 'Offline POS for cafés, restaurants and shops, paid once | TunisPOS',
-    ogTitle: 'TunisPOS, the till that keeps selling offline',
-    description: 'Windows POS software that works offline, in English, French and Arabic. Pay once from €590, no monthly subscription, remote setup included.'
   },
   {
     path: 'logiciel-caisse-cafe/',

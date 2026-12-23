@@ -1,4 +1,4 @@
-/* The order form of the English page (/en/#buy).
+/* The order form of the English page (/#buy).
    No server: the request is written into an email or a WhatsApp message that the visitor sends.
    The email subject starts with "TunisPOS order", which the owner's inbox check looks for. */
 (function () {

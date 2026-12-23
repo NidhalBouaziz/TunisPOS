@@ -3,27 +3,27 @@
   <url>
     <loc>https://tunispos.vercel.app/</loc>
     <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/fr"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.vercel.app/"/>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tunispos.vercel.app/ar</loc>
+    <loc>https://tunispos.vercel.app/fr</loc>
     <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/fr"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.vercel.app/"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tunispos.vercel.app/en</loc>
+    <loc>https://tunispos.vercel.app/ar</loc>
     <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/fr"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.vercel.app/"/>
     <priority>0.8</priority>
   </url>

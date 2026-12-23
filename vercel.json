@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/en", "destination": "/", "statusCode": 301 },
+    { "source": "/en/", "destination": "/", "statusCode": 301 },
+    { "source": "/en/privacy", "destination": "/privacy", "statusCode": 301 },
+    { "source": "/en/terms", "destination": "/terms", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

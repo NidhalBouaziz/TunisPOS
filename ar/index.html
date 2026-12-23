@@ -4,9 +4,9 @@
   <title>برنامج صندوق في تونس للمقاهي والمطاعم والبقالات | TunisPOS</title>
   <meta name="description" content="TunisPOS برنامج صندوق تونسي للمقاهي والمطاعم والبقالات. الأسعار للبرنامج فقط؛ المعدات متاحة بشكل منفصل. يعمل دون إنترنت، بالعربية والفرنسية.">
   <link rel="canonical" href="https://tunispos.vercel.app/ar">
-  <link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/">
+  <link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/fr">
   <link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar">
-  <link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/en">
   <link rel="alternate" hreflang="x-default" href="https://tunispos.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TunisPOS">
@@ -31,13 +31,14 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Readex+Pro:wght@300..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=f9e41a3e">
+  <link rel="preload" href="../assets/fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../assets/fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../assets/css/style.css?v=99997d16">
   <link rel="stylesheet" href="../assets/css/motion.css?v=200b8f45">
   <link rel="stylesheet" href="../assets/css/premium.css?v=7f99b16b">
-  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("js-motion");</script>
+  <link rel="stylesheet" href="../assets/css/depth.css?v=1f58955d">
+  <link rel="stylesheet" href="../assets/css/noir.css?v=6ea505e9">
+  <script>(function (d) { if (matchMedia("(prefers-reduced-motion: no-preference)").matches) d.classList.add("js-motion"); if (window.WebGL2RenderingContext) d.classList.add("gl"); })(document.documentElement);</script>
 
   <!--LD-JSON-->
   <script type="application/ld+json">
@@ -281,7 +282,7 @@
         <a href="#materiel" data-i18n="nav.hw">المعدات</a>
         <a href="#tarifs" data-i18n="nav.pricing">الأسعار</a>
         <a href="#questions" data-i18n="nav.faq">أسئلة</a>
-        <a class="lang-btn" data-lang-link="" href="../" hreflang="fr" lang="fr">Français</a>
+        <a class="lang-btn" data-lang-link="" href="../fr/" hreflang="fr" lang="fr">Français</a>
         <a class="btn btn-wa btn-sm" href="#" data-wa="demo" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#i-wa"></use></svg><span data-i18n="nav.cta">اطلب عرضًا تجريبيًا</span>
         </a>
@@ -292,11 +293,13 @@
 
   <main id="main">
     <!-- HERO -->
+    <div class="gl-zone">
     <section class="hero">
+      <div class="hero-veil" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="hero-kicker"><svg aria-hidden="true"><use href="#i-star"></use></svg><span data-i18n="hero.kicker">برنامج نقطة بيع صُنع في تونس</span></p>
-          <h1 data-i18n="hero.title">صندوق يحسب حتى المليم.</h1>
+          <h1 data-i18n="hero.title">كل مليم. كل بيعة.</h1>
           <p class="lede" data-i18n="hero.lede">TunisPOS يشغّل المقاهي والمطاعم والبقالات: الطاولات والنُدُل، تذكرة المطبخ، الباركود والمخزون. دون إنترنت، بالعربية والفرنسية.</p>
           <div class="hero-ctas">
             <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span data-i18n="hero.cta1">اطلب عرضًا تجريبيًا على واتساب</span></a>
@@ -306,6 +309,8 @@
         </div>
 
         <div class="hero-visual" aria-label="معاينة صندوق TunisPOS في وضع المقهى" role="img" data-i18n-aria="hero.visual">
+          <div class="stage">
+          <div class="stage-glow" aria-hidden="true"></div>
           <div class="till" aria-hidden="true">
             <div class="till-bar">
               <span class="chip chip-on">Caisse 1</span>
@@ -360,6 +365,8 @@
               </div>
             </div>
           </div>
+          <span class="net" aria-hidden="true"><span class="net-ico"><svg viewBox="0 0 24 24"><path class="a3" d="M2.6 9.4a13.8 13.8 0 0 1 18.8 0"></path><path class="a2" d="M5.8 12.7a9.3 9.3 0 0 1 12.4 0"></path><path class="a1" d="M9 15.9a4.8 4.8 0 0 1 6 0"></path><circle cx="12" cy="19.3" r="1.7"></circle></svg><i></i></span><span class="net-on" data-i18n="net.on">متصل</span><span class="net-off" data-i18n="net.off">بدون إنترنت</span></span>
+          </div>
         </div>
       </div>
 
@@ -370,6 +377,21 @@
         <li><svg aria-hidden="true"><use href="#i-usb"></use></svg><div><strong data-i18n="f4.t">نسخ احتياطي على مفتاح USB</strong><span data-i18n="f4.d">أربع عشرة نسخة محفوظة. عطل الحاسوب لا يُضيّع محلّك.</span></div></li>
       </ul>
     </section>
+
+    <!-- FILM: one product, one scene per screen: setup, printer, scanner, offline, the halo (assets/js/scene.js) -->
+    <section class="film" aria-labelledby="film-title">
+      <div class="film-pin">
+        <div class="wrap film-grid">
+            <div class="fs" data-s="1"><h2 id="film-title" data-i18n="fm.1.t">المنظومة الكاملة</h2><p data-i18n="fm.1.p">TunisPOS يشغّل طابعة التذاكر وقارئ الباركود ودرج النقود والميزان. المعدات حسب الطلب.</p></div>
+            <div class="fs" data-s="2"><h2 data-i18n="fm.2.t">يطبع في ثانية</h2><p data-i18n="fm.2.p">تذاكر البيع وتذاكر المطبخ على طابعتك الحرارية، باسم محلّك.</p></div>
+            <div class="fs" data-s="3"><h2 data-i18n="fm.3.t">يقرأ كل شيء</h2><p data-i18n="fm.3.p">الباركود والبيع بالوزن: السلعة وسعرها يظهران فورًا على الصندوق.</p></div>
+            <div class="fs" data-s="4"><h2 data-i18n="fm.4.t">لا يتوقف أبدًا</h2><p data-i18n="fm.4.p">مثبّت على حاسوبك بنظام Windows. انقطاع الإنترنت لا يوقف الصندوق أبدًا.</p></div>
+            <div class="fs" data-s="5"><h2 data-i18n="fm.5.t">بيعتك القادمة تبدأ هنا.</h2><p data-i18n="fm.5.p">ابتداءً من 490 دينارًا، يُدفع مرة واحدة، مع التركيب والتدريب.</p>
+              <div class="film-ctas"><a class="btn btn-buy" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span data-i18n="hero.cta1">اطلب عرضًا تجريبيًا على واتساب</span></a><a class="btn btn-gold" href="#essayer" data-i18n="hero.cta-demo">جرّب الصندوق التفاعلي</a></div></div>
+        </div>
+      </div>
+    </section>
+    </div>
 
     <!-- TICKER -->
     <div class="ticker" aria-hidden="true">
@@ -606,26 +628,44 @@
 
     <!-- GALLERY -->
     <section class="section gallery" id="captures">
+      <div class="ring-wrap">
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="g.title">البرنامج الحقيقي، لا نموذج تصميم.</h2>
           <p data-i18n="g.lede">هذه اللقطات مأخوذة من TunisPOS كما يعمل اليوم.</p>
         </div>
       </div>
-      <div class="shots" tabindex="0" aria-label="لقطات الشاشة" data-i18n-aria="g.aria">
+      <div class="shots" data-ring="" tabindex="0" aria-label="لقطات الشاشة" data-i18n-aria="g.aria">
         <figure class="shot"><button type="button" class="shot-btn" data-full="../assets/img/screens/cafe-caisse.png"><img src="../assets/img/screens/cafe-caisse.png" alt="صندوق TunisPOS في وضع المقهى: مشروبات مثبّتة بأسعارها بالدينار" loading="lazy" width="1366" height="768"></button><figcaption data-i18n="g.1">صندوق المقهى: المشروبات الأكثر مبيعًا مثبّتة في الأعلى.</figcaption></figure>
+        <figure class="shot shot-card" aria-hidden="true"><div class="card receipt"><p class="r-center r-strong">CAFÉ EL WAHA</p><p class="r-rule"></p><p class="r-row"><span>2 × Express</span><span>3,600</span></p><p class="r-row"><span>1 × Thé menthe</span><span>1,200</span></p><p class="r-row"><span>2 × Croissant</span><span>2,600</span></p><p class="r-row"><span>1 × Citronnade</span><span>3,000</span></p><p class="r-rule"></p><p class="r-row r-total"><span>TOTAL</span><span>10,400</span></p></div></figure>
         <figure class="shot"><button type="button" class="shot-btn" data-full="../assets/img/screens/tables.png"><img src="../assets/img/screens/tables.png" alt="مخطط القاعة: الطاولة T5 مشغولة من النادل سامي، 21,000 دينار" loading="lazy" width="1366" height="768"></button><figcaption data-i18n="g.2">مخطط القاعة: الطاولة T5 مشغولة من سامي، 21,000 دينار.</figcaption></figure>
         <figure class="shot"><button type="button" class="shot-btn" data-full="../assets/img/screens/epicerie-arabe.png"><img src="../assets/img/screens/epicerie-arabe.png" alt="صندوق البقالة بالعربية مع سلة بقيمة 30,350 دينار" loading="lazy" width="1366" height="768"></button><figcaption data-i18n="g.3">الصندوق نفسه بالعربية، من اليمين إلى اليسار.</figcaption></figure>
+        <figure class="shot shot-card" aria-hidden="true"><div class="card card-net"><svg viewBox="0 0 24 24"><path d="M2.6 9.4a13.8 13.8 0 0 1 18.8 0M5.8 12.7a9.3 9.3 0 0 1 12.4 0M9 15.9a4.8 4.8 0 0 1 6 0" opacity=".35"></path><circle cx="12" cy="19.3" r="1.7"></circle><path class="cut" d="M4 4l16 16"></path></svg><b data-i18n="f1.t">يعمل دون إنترنت</b></div></figure>
         <figure class="shot"><button type="button" class="shot-btn" data-full="../assets/img/screens/imprimantes.png"><img src="../assets/img/screens/imprimantes.png" alt="صفحة الطابعات: طابعة المطبخ وطابعة البار، وأي عائلة تذهب إلى أي قسم" loading="lazy" width="1366" height="900"></button><figcaption data-i18n="g.4">الطابعات: كل عائلة إلى قسمها.</figcaption></figure>
         <figure class="shot"><button type="button" class="shot-btn" data-full="../assets/img/screens/carte-restaurant.png"><img src="../assets/img/screens/carte-restaurant.png" alt="صفحة المطعم: 39 طبقًا من القائمة محمّلة" loading="lazy" width="1366" height="768"></button><figcaption data-i18n="g.5">قائمة المطعم محمّلة: 39 طبقًا بنقرة واحدة.</figcaption></figure>
+        <figure class="shot shot-card" aria-hidden="true"><div class="card card-price"><span data-i18n="sp.from">ابتداءً من</span><b dir="ltr">490<small>DT</small></b><span data-i18n="sp.once">يُدفع مرة واحدة</span></div></figure>
         <figure class="shot"><button type="button" class="shot-btn" data-full="../assets/img/screens/catalogue.png"><img src="../assets/img/screens/catalogue.png" alt="تحميل الكتالوج: 2 934 منتجًا مضافًا وقائمة خطوات الانطلاق" loading="lazy" width="1366" height="768"></button><figcaption data-i18n="g.6">الكتالوج محمّل، مع قائمة خطوات الانطلاق.</figcaption></figure>
+        <figure class="shot shot-card" aria-hidden="true"><div class="card card-type"><p dir="ltr"><b>Aa</b><b lang="ar">أ</b></p><span data-i18n="f2.t">العربية والفرنسية والإنجليزية</span></div></figure>
         <figure class="shot"><button type="button" class="shot-btn" data-full="../assets/img/screens/ventes-serveur.png"><img src="../assets/img/screens/ventes-serveur.png" alt="تقرير المبيعات حسب النادل ليوم واحد" loading="lazy" width="1366" height="768"></button><figcaption data-i18n="g.7">المبيعات حسب النادل، يومًا بيوم.</figcaption></figure>
       </div>
       <div class="wrap shots-nav">
         <button type="button" class="round" data-scroll="-1" aria-label="اللقطة السابقة" data-i18n-aria="g.prev"><span aria-hidden="true">‹</span></button>
         <button type="button" class="round" data-scroll="1" aria-label="اللقطة التالية" data-i18n-aria="g.next"><span aria-hidden="true">›</span></button>
       </div>
+      </div>
     </section>
+
+    <!-- FEATURES STRIP -->
+    <div class="mq">
+      <div class="mq-band">
+        <div class="mq-track">
+          <ul class="mq-list" aria-label="ما يتكفّل به TunisPOS" data-i18n-aria="mq.aria">
+            <li data-i18n="mq.1">قارئ باركود</li><li data-i18n="mq.2">طابعة تذاكر</li><li data-i18n="mq.3">درج نقود</li><li data-i18n="mq.4">البيع بالوزن</li><li data-i18n="mq.5">عدّة صناديق</li><li data-i18n="mq.6">الكريدي للحرفاء</li><li data-i18n="mq.7">المخزون</li><li data-i18n="mq.8">تنبيهات Telegram</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mq-ctl"><button type="button" class="ticker-pause mq-pause" data-i18n="tk.pause">إيقاف الشريط المتحرك</button></div>
+    </div>
 
     <!-- STEPS -->
     <section class="section steps">
@@ -734,9 +774,20 @@
     <!-- PRICING -->
     <section class="section pricing" id="tarifs">
       <div class="wrap">
+        <div class="tile-rule" aria-hidden="true"></div>
         <div class="section-head">
           <h2 data-i18n="p.title">سعر عادل، يُدفع مرة واحدة.</h2>
           <p data-i18n="p.lede">رخصة مدى الحياة لكل نشاط، مع التثبيت والتدريب على الاستعمال. دون اشتراك إلزامي.</p>
+          <div class="tape-print" aria-hidden="true">
+            <div class="tp-slot"></div>
+            <div class="tp-window"><div class="tp-paper">
+              <p class="tp-c tp-b">TUNISPOS</p><p class="tp-c" data-i18n="tp.list">قائمة الأسعار</p><p class="tp-rule"></p>
+              <p class="tp-row"><span data-i18n="p.1.t">بقالة</span><span>490 DT</span></p>
+              <p class="tp-row"><span data-i18n="p.2.t">مقهى</span><span>590 DT</span></p>
+              <p class="tp-row"><span data-i18n="p.3.t">مطعم</span><span>790 DT</span></p>
+              <p class="tp-rule"></p><p class="tp-c tp-b" data-i18n="tp.once">يُدفع مرة واحدة</p><p class="tp-c" data-i18n="tp.nosub">بدون اشتراك</p><p class="tp-rule"></p><p class="tp-c" data-i18n="tp.thanks">شكرًا</p>
+            </div></div>
+          </div>
         </div>
         <div class="plans">
           <article class="plan">
@@ -857,10 +908,12 @@
   </main>
 
   <footer class="footer">
+    <div class="tile-rule tile-rule-dark" aria-hidden="true"></div>
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <a class="brand" href="#top" aria-label="TunisPOS، الصفحة الرئيسية"><img src="../assets/img/icon.svg" alt="" width="30" height="30"><span>Tunis<b>POS</b></span></a>
         <p lang="en">Smart Retail. Tunisian Touch.</p>
+          <p class="sfax"><svg class="door-ico" viewBox="0 0 40 56" aria-hidden="true"><path d="M5 54V22a15 15 0 0 1 30 0v32zM20 7v47M9 54V23a11 11 0 0 1 22 0v31"></path><circle cx="16" cy="33" r="1.6"></circle><circle cx="24" cy="33" r="1.6"></circle><path d="M2 54h36"></path><g class="studs"><circle cx="13" cy="24" r=".9"></circle><circle cx="27" cy="24" r=".9"></circle><circle cx="13" cy="42" r=".9"></circle><circle cx="27" cy="42" r=".9"></circle><circle cx="20" cy="15" r=".9"></circle></g></svg><span data-i18n="mo.3.t">صُنع في صفاقس، تونس</span></p>
         <p class="footer-about" data-i18n="footer.about">برنامج صندوق تونسي للمقاهي والمطاعم والبقالات. رخصة مدى الحياة بداية من 490 دينارًا؛ المعدات حسب الطلب.</p>
       </div>
       <nav class="footer-links footer-trades" aria-label="برنامج الصندوق حسب المهنة" data-i18n-aria="footer.trades">
@@ -873,7 +926,7 @@
         <a href="#tarifs" data-i18n="nav.pricing">الأسعار</a>
         <a href="#questions" data-i18n="nav.faq">أسئلة</a>
         <a href="#captures" data-i18n="nav.shots">لقطات الشاشة</a>
-        <a href="../en/" hreflang="en" lang="en">English</a>
+        <a href="../" hreflang="en" lang="en">English</a>
       </nav>
       <p class="footer-mark" aria-hidden="true">TunisPOS</p>
       <p class="copy">© <span data-year="">2026</span> TunisPOS</p>
@@ -891,9 +944,10 @@
     <button type="button" class="lightbox-close" aria-label="إغلاق" data-i18n-aria="close">×</button>
   </dialog>
 
-  <script src="../assets/js/main.js?v=8d3b57db" defer=""></script>
-  <script src="../assets/js/motion.js?v=4b28827d" defer=""></script>
+  <script src="../assets/js/main.js?v=559e1f96" defer=""></script>
+  <script src="../assets/js/motion.js?v=d5672f85" defer=""></script>
   <script src="../assets/js/demo.js?v=f6b714de" defer=""></script>
+  <script src="../assets/js/depth.js?v=d53b26d5" data-gl="../assets/js/scene.js?v=c140efe5" defer=""></script>
 
 
 </body></html>

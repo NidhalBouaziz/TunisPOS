@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page introuvable · TunisPOS</title>
+  <title>Page not found · TunisPOS</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="https://tunispos.vercel.app/assets/img/icon.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
@@ -13,15 +13,18 @@
     h1 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 600; letter-spacing: -0.03em; margin: 24px 0 12px; }
     p { color: #A9BCD0; margin: 0 0 32px; }
     a { display: inline-block; background: #E21B2D; color: #fff; text-decoration: none; padding: 14px 26px; border-radius: 999px; font-weight: 500; }
+    .alt { margin: 28px 0 0; font-size: .95rem; }
+    a.plain { background: none; padding: 0; color: #fff; text-decoration: underline; }
     a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   </style>
 </head>
 <body>
   <main>
     <img src="https://tunispos.vercel.app/assets/img/icon.svg" alt="TunisPOS" width="64" height="64">
-    <h1>Cette page n'existe pas.</h1>
-    <p>Le lien est peut-être ancien. La page d'accueil vous attend.</p>
-    <a href="https://tunispos.vercel.app/">Retour à l'accueil</a>
+    <h1>This page does not exist.</h1>
+    <p>The link may be old. The home page is waiting for you.</p>
+    <a href="https://tunispos.vercel.app/">Back to the home page</a>
+    <p class="alt" lang="fr">Cette page n'existe pas. <a class="plain" href="https://tunispos.vercel.app/fr">Accueil en français</a></p>
   </main>
 </body>
 </html>

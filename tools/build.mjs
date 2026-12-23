@@ -1,6 +1,6 @@
 // Builds the static pages of the TunisPOS site from tools/template.html.
 //   cd tools && npm install && node build.mjs
-// Output: index.html, ar/index.html, logiciel-caisse-*/index.html, sitemap.xml
+// Output: index.html (English, the home page), fr/index.html, ar/index.html, logiciel-caisse-*/index.html, sitemap.xml
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,7 @@ const site = join(here, '..');
 // project, set it here (with a trailing slash), rebuild, push. Everything else follows from this one line.
 const BASE = process.env.SITE_URL || 'https://tunispos.vercel.app/';
 const BASE_PATH = new URL(BASE).pathname;
-// vercel.json: "trailingSlash": false, so /en/ redirects to /en. Name the final address, not the redirect.
+// vercel.json: "trailingSlash": false, so /fr/ redirects to /fr. Name the final address, not the redirect.
 const pub = (path) => BASE + (BASE.includes('github.io') ? path : path.replace(/\/$/, ''));
 const TODAY = new Date().toISOString().slice(0, 10);
 const template = readFileSync(join(here, 'template.html'), 'utf8');
@@ -27,7 +27,7 @@ const PRICES = [
   { key: 'cafe', name: 'TunisPOS Café', price: '590', desc: 'Licence à vie pour un poste, installation et prise en main incluses. Matériel sur commande.' },
   { key: 'restaurant', name: 'TunisPOS Restaurant', price: '790', desc: 'Licence à vie pour un poste, installation et prise en main incluses. Matériel sur commande.' }
 ];
-// Outside Tunisia (/en/), set by the owner's floor of 500 US dollars (2026-12-21).
+// Outside Tunisia (the English home page), set by the owner's floor of 500 US dollars (2026-12-21).
 const EUR_PRICES = [
   { key: 'shop', name: 'TunisPOS Shop', price: '590' },
   { key: 'cafe', name: 'TunisPOS Café', price: '690' },
@@ -49,12 +49,12 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function headTags(p) {
   const url = pub(p.path);
   const locale = p.lang === 'ar' ? 'ar_TN' : p.lang === 'en' ? 'en_GB' : 'fr_TN';
-  const altLocale = p.lang === 'ar' ? 'fr_TN' : 'ar_TN';
+  const altLocale = p.lang === 'fr' ? 'ar_TN' : 'fr_TN';
   const alternates = p.hreflang
     ? `
-  <link rel="alternate" hreflang="fr" href="${BASE}">
+  <link rel="alternate" hreflang="en" href="${BASE}">
+  <link rel="alternate" hreflang="fr" href="${pub('fr/')}">
   <link rel="alternate" hreflang="ar" href="${pub('ar/')}">
-  <link rel="alternate" hreflang="en" href="${pub('en/')}">
   <link rel="alternate" hreflang="x-default" href="${BASE}">`
     : '';
   // Google Search Console, owner's account (2026-12-21). Removing it cancels the verification.
@@ -129,7 +129,7 @@ function jsonLd(p, doc) {
     software.description = 'Offline point-of-sale software for cafés, restaurants and small shops: tables, kitchen tickets, barcodes and stock, in English, French and Arabic.';
     software.screenshot = ['en-till', 'en-pay', 'en-shift', 'en-bytill'].map((s) => BASE + 'assets/img/screens/' + s + '.png');
     software.featureList = ['Works offline', 'Table plan and waiters', 'Bar and kitchen tickets', 'Split bills', 'Barcodes and sale by weight', 'Excel import', 'English, French and Arabic'];
-    software.offers = EUR_PRICES.map((o) => ({ '@type': 'Offer', name: o.name, price: o.price, priceCurrency: 'EUR', description: 'One payment for one till, with remote help for the installation. Hardware not included.', availability: 'https://schema.org/InStock', url: pub('en/') + '#prices', seller: { '@id': BASE + '#org' } }));
+    software.offers = EUR_PRICES.map((o) => ({ '@type': 'Offer', name: o.name, price: o.price, priceCurrency: 'EUR', description: 'One payment for one till, with remote help for the installation. Hardware not included.', availability: 'https://schema.org/InStock', url: BASE + '#prices', seller: { '@id': BASE + '#org' } }));
   }
   const webpage = {
     '@type': 'WebPage',
@@ -159,7 +159,7 @@ function jsonLd(p, doc) {
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumb',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Accueil', item: BASE },
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: pub('fr/') },
         { '@type': 'ListItem', position: 2, name: p.crumb, item: url }
       ]
     });
@@ -203,18 +203,20 @@ function preselect(doc, trade) {
 // Cache busting: each CSS/JS link carries a fingerprint of its file's content.
 const fingerprints = {};
 function fingerprint(doc) {
-  doc.querySelectorAll('link[rel="stylesheet"][href^="assets/"], script[src^="assets/"]').forEach((el) => {
-    const attr = el.tagName === 'LINK' ? 'href' : 'src';
+  const stamp = (el, attr) => {
     const file = el.getAttribute(attr);
     if (!fingerprints[file]) fingerprints[file] = createHash('sha1').update(readFileSync(join(site, file))).digest('hex').slice(0, 8);
     el.setAttribute(attr, file + '?v=' + fingerprints[file]);
-  });
+  };
+  doc.querySelectorAll('link[rel="stylesheet"][href^="assets/"], script[src^="assets/"]').forEach((el) => stamp(el, el.tagName === 'LINK' ? 'href' : 'src'));
+  // The WebGL module that depth.js imports after the first paint
+  doc.querySelectorAll('[data-gl^="assets/"]').forEach((el) => stamp(el, 'data-gl'));
 }
 
 function rebase(doc) {
-  const local = /^(assets\/|logiciel-caisse-|ar\/|en\/|site\.webmanifest)/;
-  doc.querySelectorAll('[href],[src],[data-full]').forEach((el) => {
-    ['href', 'src', 'data-full'].forEach((a) => {
+  const local = /^(assets\/|logiciel-caisse-|ar\/|fr\/|site\.webmanifest)/;
+  doc.querySelectorAll('[href],[src],[data-full],[data-gl]').forEach((el) => {
+    ['href', 'src', 'data-full', 'data-gl'].forEach((a) => {
       const v = el.getAttribute(a);
       if (v && local.test(v)) el.setAttribute(a, '../' + v);
     });
@@ -232,6 +234,8 @@ for (const p of pages) {
   root.setAttribute('dir', p.lang === 'ar' ? 'rtl' : 'ltr');
 
   if (p.lang === 'ar') translate(doc);
+  // Arabic text uses its own font file: fetch it early, like the Latin one in the template.
+  if (p.lang === 'ar') doc.querySelector('link[rel="preload"][as="font"]').insertAdjacentHTML('afterend', '\n  <link rel="preload" href="assets/fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>');
   if (p.h1) doc.querySelector('.hero-copy h1').textContent = p.h1;
   if (p.lede) doc.querySelector('.hero .lede').textContent = p.lede;
   if (p.trade) preselect(doc, p.trade);
@@ -239,17 +243,17 @@ for (const p of pages) {
     const nav = doc.createElement('nav');
     nav.className = 'crumbs';
     nav.setAttribute('aria-label', "Fil d'Ariane");
-    nav.innerHTML = `<a href="../">Accueil</a> › <span aria-current="page">${esc(p.crumb)}</span>`;
+    nav.innerHTML = `<a href="../fr/">Accueil</a> › <span aria-current="page">${esc(p.crumb)}</span>`;
     const copy = doc.querySelector('.hero-copy');
     copy.insertBefore(nav, copy.firstChild);
     // The page's own "Tout sur…" link would point to itself.
     doc.querySelectorAll(`.more-link[href="logiciel-caisse-${p.trade}/"]`).forEach((a) => a.remove());
   }
 
-  // Language link: French pages lead to the Arabic page and back.
+  // Language link: French pages lead to the Arabic page and back (the English page has its own links).
   const langLink = doc.querySelector('[data-lang-link]');
   if (p.lang === 'ar') {
-    langLink.setAttribute('href', '../');
+    langLink.setAttribute('href', 'fr/');
     langLink.setAttribute('hreflang', 'fr');
     langLink.setAttribute('lang', 'fr');
     langLink.textContent = 'Français';
@@ -264,9 +268,9 @@ for (const p of pages) {
   console.log('built', p.path || '/', '-', p.title.length, 'chars title,', p.description.length, 'chars description');
 }
 
-// Sitemap, with the French and Arabic home pages declared as alternates
+// Sitemap, with the English, French and Arabic home pages declared as alternates
 const xhtml = (href, lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`;
-const homeAlts = [xhtml(BASE, 'fr'), xhtml(pub('ar/'), 'ar'), xhtml(pub('en/'), 'en'), xhtml(BASE, 'x-default')].join('\n');
+const homeAlts = [xhtml(BASE, 'en'), xhtml(pub('fr/'), 'fr'), xhtml(pub('ar/'), 'ar'), xhtml(BASE, 'x-default')].join('\n');
 const urls = pages.map((p) => `  <url>
     <loc>${pub(p.path)}</loc>
     <lastmod>${TODAY}</lastmod>

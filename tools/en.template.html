@@ -12,19 +12,20 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <link rel="stylesheet" href="assets/css/premium.css">
+  <link rel="stylesheet" href="assets/css/depth.css">
   <link rel="stylesheet" href="assets/css/en.css">
-  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("js-motion");</script>
+  <link rel="stylesheet" href="assets/css/noir.css">
+  <script>(function (d) { if (matchMedia("(prefers-reduced-motion: no-preference)").matches) d.classList.add("js-motion"); if (window.WebGL2RenderingContext) d.classList.add("gl"); })(document.documentElement);</script>
 
   <!--LD-JSON-->
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <p class="tn-bar" lang="fr"><span>En Tunisie&nbsp;? Prix en dinars&nbsp;:</span> <a href="fr/" hreflang="fr">Version française</a><span aria-hidden="true"> · </span><a href="ar/" hreflang="ar" lang="ar" dir="rtl">النسخة العربية</a></p>
 
   <svg width="0" height="0" class="sprite" aria-hidden="true">
     <symbol id="i-star" viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.5l-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="currentColor"/></symbol>
@@ -52,7 +53,7 @@
         <a href="#countries">Countries</a>
         <a href="#questions">Questions</a>
         <a href="#about">Who we are</a>
-        <a class="lang-btn" href="../" hreflang="fr" lang="fr">Français</a>
+        <a class="lang-btn" href="fr/" hreflang="fr" lang="fr">Français</a>
         <a class="btn btn-buy btn-sm btn-auto" href="#buy">Buy TunisPOS</a>
       </nav>
     </div>
@@ -60,10 +61,12 @@
   </header>
 
   <main id="main">
+    <div class="gl-zone">
     <section class="hero">
+      <div class="hero-veil" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1>The till that keeps selling offline.</h1>
+          <h1>Every millime. Every sale.</h1>
           <p class="lede">TunisPOS is point-of-sale software for cafés, restaurants and small shops. It runs on your own Windows PC, in English, French or Arabic, in your currency. You pay once, from €590.</p>
           <div class="hero-ctas">
             <a class="btn btn-buy btn-auto" href="#buy">Buy TunisPOS</a>
@@ -71,7 +74,14 @@
           </div>
           <p class="hero-note">The demo is free. No subscription. <a href="#prices">See the prices</a></p>
         </div>
-        <div class="hero-visual en-visual"><img src="assets/img/screens/en-till.png" alt="The TunisPOS till in English: café drinks with euro prices and an open sale" width="1366" height="768" fetchpriority="high"></div>
+        <div class="hero-visual en-visual">
+          <div class="stage">
+            <div class="stage-glow" aria-hidden="true"></div>
+            <div class="en-screen"><img src="assets/img/screens/en-till.png" alt="The TunisPOS till in English: café drinks with euro prices and an open sale" width="1366" height="768" fetchpriority="high"></div>
+            <div class="printer" aria-hidden="true"><div class="printer-slot"></div><div class="paper-window"><div class="receipt receipt-print"><p class="r-center r-strong">SAMPLE CAFÉ</p><p class="r-rule"></p><p class="r-row"><span>2 × Croissant</span><span>€2.60</span></p><p class="r-row"><span>1 × Flat white</span><span>€2.80</span></p><p class="r-row"><span>2 × Espresso</span><span>€4.70</span></p><p class="r-rule"></p><p class="r-row r-total"><span>TOTAL</span><span>€10.10</span></p><p class="r-rule"></p><p class="r-center">Thank you</p></div></div></div>
+            <span class="net" aria-hidden="true"><span class="net-ico"><svg viewBox="0 0 24 24"><path class="a3" d="M2.6 9.4a13.8 13.8 0 0 1 18.8 0"/><path class="a2" d="M5.8 12.7a9.3 9.3 0 0 1 12.4 0"/><path class="a1" d="M9 15.9a4.8 4.8 0 0 1 6 0"/><circle cx="12" cy="19.3" r="1.7"/></svg><i></i></span><span class="net-on">Online</span><span class="net-off">Offline</span></span>
+          </div>
+        </div>
       </div>
       <div class="wrap">
         <ul class="facts">
@@ -83,20 +93,53 @@
       </div>
     </section>
 
+    <!-- FILM: one product, one scene per screen: setup, printer, scanner, offline, the halo (assets/js/scene.js) -->
+    <section class="film" aria-labelledby="film-title">
+      <div class="film-pin">
+        <div class="wrap film-grid">
+            <div class="fs" data-s="1"><h2 id="film-title">The complete setup</h2><p>TunisPOS drives the receipt printer, the barcode scanner, the cash drawer and the scale. We check your models with you before you pay.</p></div>
+            <div class="fs" data-s="2"><h2>Prints in a second</h2><p>Receipts and kitchen tickets on your thermal printer, with your shop's name, your taxes and your currency.</p></div>
+            <div class="fs" data-s="3"><h2>Scans everything</h2><p>Barcodes and sale by weight: the article and its price are on the till at once.</p></div>
+            <div class="fs" data-s="4"><h2>Never offline</h2><p>No internet needed to sell, print or close a shift. A network cut never stops a sale.</p></div>
+            <div class="fs" data-s="5"><h2>Your next sale starts here.</h2><p>From €590, paid once, with remote help for the installation.</p>
+              <div class="film-ctas"><a class="btn btn-buy" href="#buy">Buy TunisPOS</a><a class="btn btn-gold" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Request a live demo</span></a></div></div>
+        </div>
+      </div>
+    </section>
+    </div>
+
     <section class="section gallery" id="screens">
+      <div class="ring-wrap">
       <div class="wrap">
         <div class="section-head">
           <h2>These are the real screens.</h2>
           <p>A sample café, set to English and euros.</p>
         </div>
-        <div class="en-shots">
+        <div class="en-shots" data-ring>
           <figure class="shot"><button class="shot-btn" type="button" data-full="assets/img/screens/en-till.png" aria-label="Enlarge: Till with a sale open"><img src="assets/img/screens/en-till.png" alt="Till with a sale open" width="1366" height="768" loading="lazy"></button><figcaption>Tap the photo or scan the barcode. The total stays the biggest thing on the screen.</figcaption></figure>
+          <figure class="shot shot-card" aria-hidden="true"><div class="card receipt"><p class="r-center r-strong">SAMPLE CAFÉ</p><p class="r-rule"></p><p class="r-row"><span>2 × Croissant</span><span>€2.60</span></p><p class="r-row"><span>1 × Flat white</span><span>€2.80</span></p><p class="r-row"><span>2 × Espresso</span><span>€4.70</span></p><p class="r-rule"></p><p class="r-row r-total"><span>TOTAL</span><span>€10.10</span></p></div></figure>
           <figure class="shot"><button class="shot-btn" type="button" data-full="assets/img/screens/en-pay.png" aria-label="Enlarge: Payment window"><img src="assets/img/screens/en-pay.png" alt="Payment window" width="1366" height="768" loading="lazy"></button><figcaption>Cash, change and split payments in one window.</figcaption></figure>
+          <figure class="shot shot-card" aria-hidden="true"><div class="card card-net"><svg viewBox="0 0 24 24"><path d="M2.6 9.4a13.8 13.8 0 0 1 18.8 0M5.8 12.7a9.3 9.3 0 0 1 12.4 0M9 15.9a4.8 4.8 0 0 1 6 0" opacity=".35"/><circle cx="12" cy="19.3" r="1.7"/><path class="cut" d="M4 4l16 16"/></svg><b>Works without internet</b></div></figure>
           <figure class="shot"><button class="shot-btn" type="button" data-full="assets/img/screens/en-shift.png" aria-label="Enlarge: End of shift window"><img src="assets/img/screens/en-shift.png" alt="End of shift window" width="1366" height="768" loading="lazy"></button><figcaption>Before a cashier leaves, the till shows what is still open, then prints the shift ticket.</figcaption></figure>
+          <figure class="shot shot-card" aria-hidden="true"><div class="card card-price"><span>From</span><b>€590</b><span>paid once</span></div></figure>
           <figure class="shot"><button class="shot-btn" type="button" data-full="assets/img/screens/en-bytill.png" aria-label="Enlarge: Report by till"><img src="assets/img/screens/en-bytill.png" alt="Report by till" width="1366" height="768" loading="lazy"></button><figcaption>The manager sees each shift, till by till, and marks it as checked.</figcaption></figure>
+          <figure class="shot shot-card" aria-hidden="true"><div class="card card-type"><p><b>Aa</b><b lang="ar">أ</b></p><span>English, French, Arabic</span></div></figure>
         </div>
       </div>
+      </div>
     </section>
+
+    <!-- FEATURES STRIP -->
+    <div class="mq">
+      <div class="mq-band">
+        <div class="mq-track">
+          <ul class="mq-list" aria-label="What TunisPOS handles">
+            <li>Barcode scanner</li><li>Ticket printer</li><li>Cash drawer</li><li>Sale by weight</li><li>Several tills</li><li>Customer credit (kridi)</li><li>Stock</li><li>Telegram alerts</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mq-ctl"><button type="button" class="ticker-pause mq-pause">Pause the strip</button></div>
+    </div>
 
     <section class="section steps">
       <div class="wrap">
@@ -112,9 +155,20 @@
 
     <section class="section pricing" id="prices">
       <div class="wrap">
+        <div class="tile-rule" aria-hidden="true"></div>
         <div class="section-head">
           <h2>One price, paid once.</h2>
           <p>These are the prices outside Tunisia, for the software and the remote setup.</p>
+          <div class="tape-print" aria-hidden="true">
+            <div class="tp-slot"></div>
+            <div class="tp-window"><div class="tp-paper">
+              <p class="tp-c tp-b">TUNISPOS</p><p class="tp-c">PRICE LIST</p><p class="tp-rule"></p>
+              <p class="tp-row"><span>Shop</span><span>€590</span></p>
+              <p class="tp-row"><span>Café</span><span>€690</span></p>
+              <p class="tp-row"><span>Restaurant</span><span>€790</span></p>
+              <p class="tp-rule"></p><p class="tp-c tp-b">PAID ONCE</p><p class="tp-c">NO SUBSCRIPTION</p><p class="tp-rule"></p><p class="tp-c">Thank you</p>
+            </div></div>
+          </div>
         </div>
         <div class="plans">
           <article class="plan">
@@ -236,7 +290,7 @@
               <button class="btn btn-navy btn-auto" type="submit" value="mail"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Send by email</span></button>
               <button class="btn btn-wa btn-auto" type="submit" value="wa"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Send by WhatsApp</span></button>
             </div>
-            <p class="order-fine">Your request opens in your email app or WhatsApp, ready to send. Never put card numbers in it. See the <a href="en/privacy">privacy notice</a> and the <a href="en/terms">terms of sale</a>.</p>
+            <p class="order-fine">Your request opens in your email app or WhatsApp, ready to send. Never put card numbers in it. See the <a href="privacy">privacy notice</a> and the <a href="terms">terms of sale</a>.</p>
             <datalist id="countries-list"><option>United Kingdom</option><option>Ireland</option><option>Netherlands</option><option>Luxembourg</option><option>Finland</option><option>Estonia</option><option>Denmark</option><option>Switzerland</option><option>United States</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option></datalist>
           </form>
           <aside class="receipt-wrap" aria-label="Your quote so far">
@@ -299,6 +353,7 @@
     <section class="section about" id="about">
       <div class="wrap about-grid">
         <div class="section-head">
+          <p class="sfax"><svg class="door-ico" viewBox="0 0 40 56" aria-hidden="true"><path d="M5 54V22a15 15 0 0 1 30 0v32zM20 7v47M9 54V23a11 11 0 0 1 22 0v31"/><circle cx="16" cy="33" r="1.6"/><circle cx="24" cy="33" r="1.6"/><path d="M2 54h36"/><g class="studs"><circle cx="13" cy="24" r=".9"/><circle cx="27" cy="24" r=".9"/><circle cx="13" cy="42" r=".9"/><circle cx="27" cy="42" r=".9"/><circle cx="20" cy="15" r=".9"/></g></svg><span>Made in Sfax, Tunisia</span></p>
           <h2>Who you are buying from.</h2>
           <p>TunisPOS is made and sold by Nidhal Bouaziz, a software developer in Sfax, Tunisia. You talk to the person who built it, from the demo to the installation.</p>
           <p class="about-links"><a href="https://bouaziznidhal.me" target="_blank" rel="noopener">Nidhal's portfolio</a> <a href="#" data-wa="demo" target="_blank" rel="noopener">WhatsApp <span dir="ltr" data-phone-text></span></a></p>
@@ -376,6 +431,7 @@
   </main>
 
   <footer class="footer">
+    <div class="tile-rule tile-rule-dark" aria-hidden="true"></div>
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <a class="brand" href="#top"><img src="assets/img/icon.svg" alt="" width="30" height="30"><span>Tunis<b>POS</b></span></a>
@@ -387,10 +443,10 @@
         <a href="#countries">Countries</a>
         <a href="#questions">Questions</a>
         <a href="#buy">Buy</a>
-        <a href="en/privacy">Privacy</a>
-        <a href="en/terms">Terms of sale</a>
-        <a href="../" hreflang="fr" lang="fr">Français</a>
-        <a href="../ar/" hreflang="ar" lang="ar">العربية</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms of sale</a>
+        <a href="fr/" hreflang="fr" lang="fr">Français</a>
+        <a href="ar/" hreflang="ar" lang="ar">العربية</a>
       </nav>
       <p class="footer-mark" aria-hidden="true">TunisPOS</p>
       <p class="copy">© <span data-year>2026</span> TunisPOS</p>
@@ -407,5 +463,6 @@
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/motion.js" defer></script>
   <script src="assets/js/order.js" defer></script>
+  <script src="assets/js/depth.js" data-gl="assets/js/scene.js" defer></script>
 </body>
 </html>

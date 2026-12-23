@@ -1,0 +1,194 @@
+/* TunisPOS v6 "noir": a black studio, champagne gold, one red accent (logo, Buy).
+   Loaded last on every page. The product film lives in assets/js/scene.js; brief in tools/DESIGN-3D.md. */
+
+:root {
+  --gold: #C9A46A;
+  --gold-2: #E6C989;
+  --gold-hair: rgba(201, 164, 106, .22);
+  --noir: #050505;
+  --graphite: #101114;
+  --graphite-2: #17181C;
+  --night: #050505;
+  --navy: #1B1C21;
+  --navy-2: #2A2C33;
+  --ink: #F2EEE6;
+  --slate: #A9A49A;
+  --paper: #0B0B0D;
+  --mist: #08080A;
+  --line: rgba(201, 164, 106, .2);
+  --on-dark: #F2EEE6;
+  --on-dark-2: #B5AFA4;
+  --hair-dark: rgba(201, 164, 106, .16);
+  --shadow-1: 0 0 0 1px rgba(201, 164, 106, .12), 0 24px 50px -30px rgba(0, 0, 0, .9);
+  --shadow-2: 0 0 0 1px rgba(201, 164, 106, .14), 0 50px 90px -40px rgba(0, 0, 0, .95);
+  color-scheme: dark;
+}
+body { background: var(--noir); color: var(--ink); }
+::selection { background: var(--gold); color: #050505; }
+a { color: inherit; }
+.skip { background: var(--gold); color: #050505; }
+
+/* ---------- Type: heavy geometric capitals in solid gold ---------- */
+.hero h1, .section-head h2, .hardware h2, .final h2, .film h2, .demo .section-head h2, .steps .section-head h2 {
+  color: var(--gold-2); text-transform: uppercase; font-weight: 700; letter-spacing: .005em; line-height: .98;
+}
+.hero h1 { font-size: clamp(2.7rem, 6.4vw, 6.2rem); }
+.section-head h2 { font-size: clamp(2.2rem, 4.8vw, 4.3rem); }
+html[lang="ar"] :is(.hero h1, .section-head h2, .hardware h2, .final h2, .film h2) { text-transform: none; letter-spacing: 0; line-height: 1.25; }
+h3 { color: #fff; }
+.section-head p, .lede { color: var(--on-dark-2); }
+.section-head h2 + p { margin-top: 20px; }
+
+/* ---------- Buttons: gold outline; Buy is the one red thing ---------- */
+.btn { border-radius: 999px; }
+.btn-buy, .btn-red { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 14px 34px -14px rgba(226, 27, 45, .7); }
+.btn-buy:hover, .btn-red:hover { background: var(--red-ink); color: #fff; }
+.btn-wa, .btn-gold, .btn-ghost, .btn-line, .btn-navy {
+  background: transparent; color: var(--gold-2); border: 1px solid var(--gold); box-shadow: none;
+}
+.btn-wa:hover, .btn-gold:hover, .btn-ghost:hover, .btn-line:hover, .btn-navy:hover { background: var(--gold); color: #050505; border-color: var(--gold); }
+.btn-wa svg, .btn-gold svg { width: 26px; height: 26px; padding: 4px; margin-inline-start: -8px; border-radius: 50%; background: var(--wa); color: #fff; flex: none; }
+.btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; font-weight: 500; text-decoration: none; }
+
+/* ---------- Bars ---------- */
+.tn-bar { background: #000; color: var(--on-dark-2); border-bottom: 1px solid var(--gold-hair); }
+.tn-bar a { color: var(--gold-2); }
+.nav, .nav.scrolled { background: rgba(5, 5, 5, .78); border-bottom: 1px solid var(--gold-hair); }
+.nav-links > a:not(.btn) { color: #E9E4DA; }
+.lang-btn { border-color: var(--gold-hair) !important; color: var(--gold-2) !important; }
+.wa-float { background: #050505; border: 1px solid var(--gold); color: #fff; }
+.mobile-cta { background: rgba(5, 5, 5, .9) !important; border-color: var(--gold-hair) !important; }
+
+/* ---------- Hero ---------- */
+.hero, .gl .gl-zone { background: radial-gradient(60vw 44vw at 74% 40%, rgba(201, 164, 106, .16), transparent 68%), var(--noir); }
+.gl .gl-zone .hero { background: transparent; }
+.hero::before { opacity: .25; }
+.hero-veil { background: var(--noir); }
+.hero-kicker { color: var(--gold-2); border-color: var(--gold-hair); background: rgba(201, 164, 106, .06); }
+.hero-note { color: var(--on-dark-2); }
+.hero-note a { color: var(--gold-2); }
+.facts { border-top-color: var(--gold-hair); }
+.facts svg { color: var(--gold); }
+.gl .gl-zone .facts::before { background: rgba(5, 5, 5, .62); border-top-color: var(--gold-hair); }
+/* still hero (no WebGL): the real screen in a gold frame, under a halo */
+.hero-visual .stage { position: relative; }
+.stage-glow { background: radial-gradient(closest-side, rgba(230, 201, 137, .28), transparent 70%) !important; }
+.en-screen, .hero-visual .screen { box-shadow: 0 0 0 1px var(--gold), 0 40px 80px -30px rgba(0, 0, 0, .95), 0 0 120px -20px rgba(201, 164, 106, .35); }
+html:not(.gl) .hero-visual::before {
+  content: ""; position: absolute; left: 50%; top: 46%; width: min(92%, 560px); aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; border: 1px solid rgba(230, 201, 137, .7); box-shadow: 0 0 40px rgba(230, 201, 137, .35), inset 0 0 40px rgba(230, 201, 137, .2); pointer-events: none;
+}
+.hero-visual { position: relative; }
+
+/* ---------- The film (scenes 2-6). Still version first: five cards in black and gold ---------- */
+.film { position: relative; background: var(--noir); color: var(--ink); padding-block: clamp(72px, 9vw, 128px); }
+.film-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: clamp(28px, 3vw, 48px); }
+.fs { border-top: 1px solid var(--gold-hair); padding-top: 22px; }
+.film h2 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); margin: 0 0 14px; }
+.fs p:not(.fs-k) { color: var(--on-dark-2); max-width: 38ch; margin: 0; }
+.film-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.fs:last-child { grid-column: 1 / -1; }
+
+/* WebGL on: the canvas tells the story, the words change scene by scene in a sticky frame */
+.gl .film { height: 640vh; padding: 0; background: transparent; z-index: 2; }
+.gl .film-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding-top: 64px; box-sizing: border-box; }
+.gl .film-grid { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+.gl .fs { grid-area: 1 / 1; grid-column: 1; max-width: min(560px, 40vw); border: 0; padding: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+.gl .fs.on, .gl .fs:focus-within { opacity: 1; pointer-events: auto; transition-duration: .7s; }
+.gl .film h2 { font-size: clamp(2.4rem, 4.3vw, 4.5rem); line-height: .96; margin-bottom: 22px; }
+.film h2 { overflow-wrap: normal; hyphens: none; }
+.gl .fs p:not(.fs-k) { font-size: 1.12rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .gl .fs > * { transition: translate .9s cubic-bezier(.2, .8, .2, 1), clip-path .9s cubic-bezier(.2, .8, .2, 1), opacity .6s; }
+  .gl .fs:not(.on) > * { translate: 0 34px; clip-path: inset(0 0 100% 0); opacity: 0; }
+  .gl .fs.on > :nth-child(2) { transition-delay: .08s; }
+  .gl .fs.on > :nth-child(3) { transition-delay: .18s; }
+  .gl .fs.on > :nth-child(4) { transition-delay: .28s; }
+}
+@media (max-width: 920px), (orientation: portrait) {
+  .gl .film-pin { align-items: flex-end; padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
+  .gl .fs { max-width: 100%; }
+  .gl .film h2 { font-size: clamp(2rem, 9.5vw, 3.4rem); margin-bottom: 12px; }
+  .gl .fs p:not(.fs-k) { font-size: 1rem; }
+  .gl .film-pin::before { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(5, 5, 5, .85) 45%); pointer-events: none; }
+  .gl .film-grid { position: relative; }
+}
+html:not(.gl) .gl-stick { display: none; }
+
+/* ---------- Sections: black and graphite, gold hairlines ---------- */
+.section, .metiers, .display-band, .roles, .faq, .pay, .about, .buy, .steps, .seo-copy, .pricing, #countries, .gallery, .ticker, .mq {
+  background: var(--noir); color: var(--ink);
+}
+.roles, .buy, .about, .gallery, .demo, .hardware { background: var(--graphite); }
+.section + .section { border-top: 1px solid rgba(201, 164, 106, .1); }
+.demo { background: radial-gradient(800px 500px at 20% 0%, rgba(201, 164, 106, .12), transparent 70%), var(--graphite); }
+.hardware { background: radial-gradient(700px 520px at 72% 55%, rgba(201, 164, 106, .14), transparent 70%), var(--graphite); }
+.final { background: radial-gradient(900px 500px at 50% 120%, rgba(201, 164, 106, .22), transparent 70%), var(--noir); }
+.steps::before, .steps::after { opacity: .25; }
+.ticker { border-block: 1px solid var(--gold-hair); }
+
+/* cards and panels */
+.plan-paper, .mock, .extras p, .order, .order-done, .pay-grid > *, .about-list > div, details, .tabs, .chip, .panel, .card, .metier, .role, .step-list li {
+  background-color: var(--graphite-2); border-color: var(--gold-hair); color: var(--ink);
+}
+.plan-paper { background: linear-gradient(180deg, #17181c, #0f1013); box-shadow: inset 0 0 0 1px var(--gold-hair); }
+.plan-main .plan-paper { background: linear-gradient(180deg, #1d1a14, #0f0e0b); color: #fff; box-shadow: inset 0 0 0 1px var(--gold), 0 0 80px -30px rgba(201, 164, 106, .5); }
+.plan h3 { text-transform: uppercase; letter-spacing: .08em; font-size: 1.05rem; color: #fff; }
+html[lang="ar"] .plan h3 { letter-spacing: 0; }
+.plan-for, .price-note { color: var(--on-dark-2); }
+.price .amount, .amount { font-family: var(--f-mono); font-weight: 600; color: var(--gold-2); letter-spacing: -.04em; }
+.price .cur { color: var(--gold); }
+.amount.ticking { color: #fff; }
+.stars li::before { background: var(--gold) !important; }
+.plan-tag, .plan-badge, .plan-main .badge { background: var(--gold); color: #050505; }
+.pay-grid .pay-main { background: #15130e; border-color: var(--gold); color: #fff; }
+.chip-on, .pick input:checked + span, .demo-modes button[aria-pressed="true"] { background: var(--gold); color: #050505; border-color: var(--gold); }
+.tabs button[aria-selected="true"] { background: #050505; color: var(--gold-2); box-shadow: inset 0 0 0 1px var(--gold); }
+.tabs button[aria-selected="true"] span { color: var(--gold-2); }
+.hw-switch button[aria-pressed="true"] { background: var(--gold); color: #050505; }
+input, select, textarea { background: #0d0d10 !important; color: var(--ink) !important; border-color: var(--gold-hair) !important; }
+input:focus, select:focus, textarea:focus { border-color: var(--gold) !important; box-shadow: 0 0 0 3px rgba(201, 164, 106, .2) !important; }
+.extras a, .more-link, summary:hover, .about-links a { color: var(--gold-2); }
+summary { color: #fff; }
+details { border-color: var(--gold-hair) !important; }
+.order .btn-wa { background: transparent; border-color: var(--gold); }
+.receipt-wrap::before { background: #000 !important; box-shadow: inset 0 0 0 1px var(--gold-hair); }
+.step-list li::before { background: #050505; color: var(--gold-2); border-color: var(--gold) !important; }
+dt { color: var(--gold-2); text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; }
+html[lang="ar"] dt { letter-spacing: 0; }
+.lightbox { background: rgba(5, 5, 5, .96); }
+
+/* ---------- Thermal pieces, in the new light ---------- */
+.mq { background: var(--noir); }
+.mq-list li::after { color: var(--gold); }
+.mq-band { color: #0b0b0b; }
+.tile-rule { background: rgba(201, 164, 106, .4); }
+.tile-rule-dark { background: rgba(201, 164, 106, .28); }
+.tp-slot { background: linear-gradient(#1c1c20, #050505); box-shadow: 0 12px 26px -12px #000, inset 0 0 0 1px var(--gold-hair); }
+.tp-slot::after { background: var(--gold-2); box-shadow: 0 0 8px var(--gold-2); }
+.tp-paper { filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .7)); }
+.laser::before { box-shadow: 0 0 12px 1px rgba(255, 42, 61, .8); }
+
+/* ---------- Footer and the Sidi Bou Said door ---------- */
+.footer { background: #000; border-top: 1px solid var(--gold-hair); }
+.footer a:hover { color: var(--gold-2); }
+.sfax { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; color: var(--gold-2); font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+html[lang="ar"] .sfax { letter-spacing: 0; font-size: .92rem; }
+.footer .sfax { margin: 16px 0 0; }
+.door-ico { width: 24px; height: 34px; flex: none; fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-linejoin: round; }
+.door-ico circle { fill: var(--gold); stroke: none; }
+
+/* WebGL gallery: darker stage */
+.gl-gallery .gallery { background: #000; }
+/* the words alternate sides with the scenes (printer, offline: on the far side) */
+@media (min-width: 921px) and (orientation: landscape) { .gl .fs:is([data-s="2"], [data-s="4"]) { justify-self: end; } }
+/* paper and app objects keep their own dark ink */
+.receipt, .tp-paper, .mq-band, .demo-till, .demo-pp-box, .mock, .card-net, .en-screen {
+  --ink: #16130f; --slate: #5d574c; --line: rgba(22, 19, 15, .16); --navy: #16130f;
+}
+.receipt { color: #16130f; }
+/* steps: graphite cards, gold numerals; the last one framed in gold */
+.step-list li { background: linear-gradient(160deg, #1a1b20, #0d0d10); box-shadow: inset 0 0 0 1px var(--gold-hair), 0 40px 60px -30px #000; }
+.step-list li:last-child { background: linear-gradient(160deg, #221d13, #0e0c08); box-shadow: inset 0 0 0 1px var(--gold), 0 0 80px -30px rgba(201, 164, 106, .5); }
+.step-list li::before { color: var(--gold-2) !important; font-family: var(--f-mono); font-weight: 600; border: 0 !important; background: none !important; }
+.hardware .hw-scene { filter: saturate(.35) brightness(.95); }

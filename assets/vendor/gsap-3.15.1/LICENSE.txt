@@ -1,0 +1,4 @@
+GSAP 3.15.1 (core and ScrollTrigger), https://gsap.com
+Copyright 2026, GreenSock. All rights reserved.
+Used under the GSAP Standard "no charge" license: https://gsap.com/standard-license
+(the package ships no license file; this is the notice from its source headers and package.json)

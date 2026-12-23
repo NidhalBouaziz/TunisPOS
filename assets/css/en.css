@@ -1,4 +1,4 @@
-/* The English page for shops outside Tunisia (/en/): only what the other pages do not have. */
+/* The English page for shops outside Tunisia (the home page, /): only what the other pages do not have. */
 .en-visual img { width: 100%; border-radius: 16px; box-shadow: var(--shadow-2); }
 .en-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
 .price .cur { align-self: flex-start; font-size: 1.6rem; margin-inline-end: -4px; }
@@ -109,7 +109,7 @@
 
 @media (max-width: 920px) {
   .buy-grid, .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .receipt-wrap { grid-column: 1; grid-row: auto; position: static; max-width: 380px; width: 100%; margin-inline: auto; }
+  .receipt-wrap { grid-column: 1; grid-row: auto; position: relative; top: auto; max-width: 380px; width: 100%; margin-inline: auto; }
   .pay-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
