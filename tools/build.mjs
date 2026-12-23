@@ -12,7 +12,7 @@ const site = join(here, '..');
 // The site's official address, the one in the ads and emails: search engines are told to show this one.
 // Vercel serves it; GitHub Pages keeps a copy that points here. When a domain is bought: add it to the Vercel
 // project, set it here (with a trailing slash), rebuild, push. Everything else follows from this one line.
-const BASE = process.env.SITE_URL || 'https://tunispos.vercel.app/';
+const BASE = process.env.SITE_URL || 'https://tunispos.bouaziznidhal.me/';
 const BASE_PATH = new URL(BASE).pathname;
 // vercel.json: "trailingSlash": false, so /fr/ redirects to /fr. Name the final address, not the redirect.
 const pub = (path) => BASE + (BASE.includes('github.io') ? path : path.replace(/\/$/, ''));

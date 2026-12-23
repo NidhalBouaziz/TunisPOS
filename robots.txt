@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 
-Sitemap: https://tunispos.vercel.app/sitemap.xml
+Sitemap: https://tunispos.bouaziznidhal.me/sitemap.xml

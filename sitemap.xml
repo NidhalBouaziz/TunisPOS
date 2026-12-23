@@ -1,44 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://tunispos.vercel.app/</loc>
+    <loc>https://tunispos.bouaziznidhal.me/</loc>
     <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/fr"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/fr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.bouaziznidhal.me/"/>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tunispos.vercel.app/fr</loc>
+    <loc>https://tunispos.bouaziznidhal.me/fr</loc>
     <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/fr"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/fr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.bouaziznidhal.me/"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tunispos.vercel.app/ar</loc>
+    <loc>https://tunispos.bouaziznidhal.me/ar</loc>
     <lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.vercel.app/fr"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.vercel.app/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/fr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunispos.bouaziznidhal.me/"/>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tunispos.vercel.app/logiciel-caisse-cafe</loc>
-    <lastmod>2026-12-23</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tunispos.vercel.app/logiciel-caisse-restaurant</loc>
+    <loc>https://tunispos.bouaziznidhal.me/logiciel-caisse-cafe</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tunispos.vercel.app/logiciel-caisse-epicerie</loc>
+    <loc>https://tunispos.bouaziznidhal.me/logiciel-caisse-restaurant</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
