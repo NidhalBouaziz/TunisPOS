@@ -248,6 +248,7 @@ ${calc({ price: 490, lang: 'fr', label: 'Votre abonnement par mois', fee: '50 DT
             <li>End of shift, till by till, and the sales reports.</li>
             <li>The backup to a USB stick, with fourteen copies kept.</li>
           </ul>
+          <p>Test it now: open <a href="#try">the till on this page</a>, cut your internet and ring up a sale.</p>
           <h3>What still needs a connection</h3>
           <p>The remote installation, once. And your card machine, which has its own line and stays separate from the till.</p>
           <h3>Pay once, or every month?</h3>

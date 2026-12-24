@@ -34,6 +34,7 @@
     },
     en: {
       demo: 'Hello, I would like a demo of TunisPOS. My country and business: ',
+      tried: 'Hello, I tried the till on your website and I would like a live demo of TunisPOS. My country and business: ',
       epicerie: 'Hello, I am interested in TunisPOS Shop (€590). My country: ',
       paid: 'Hello, I have just paid for TunisPOS. My business and country: ',
       cafe: 'Hello, I am interested in TunisPOS Café (€690). My country: ',

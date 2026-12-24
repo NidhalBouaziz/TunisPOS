@@ -667,7 +667,11 @@ html[lang="ar"] .mock-tickets { direction: ltr; }
 .demo-modes { display: flex; gap: 4px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
 .demo-modes button { font: inherit; font-size: .9rem; border: 0; background: transparent; color: var(--slate); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
 .demo-modes button[aria-pressed="true"] { background: var(--navy); color: #fff; }
-.demo-clock { font-family: var(--f-mono); font-size: .9rem; color: var(--slate); }
+.demo-clock { font-family: var(--f-mono); font-size: .9rem; color: var(--on-dark-2); }
+.demo-net { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; font-size: .86rem; color: var(--on-dark-2); }
+.demo-net::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #2fae68; }
+.demo-net.off { color: var(--gold, #7a4f0f); font-weight: 600; }
+.demo-net.off::before { background: currentColor; }
 .demo-body { display: grid; grid-template-columns: minmax(0, 1fr) 290px; min-height: 470px; }
 .demo-products { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; align-content: start; overflow: hidden; }
 .demo-tile {
@@ -743,6 +747,7 @@ html[lang="ar"] .mock-tickets { direction: ltr; }
 .demo-paper-window { overflow: hidden; margin: -4px 14px 0; padding-bottom: 16px; }
 .demo-receipt { font-size: .74rem; }
 .demo-receipt[hidden] { display: none; }
+html[lang="ar"] .receipt-ar { direction: rtl; font-family: "Readex Pro", Tahoma, sans-serif; font-size: .82rem; }
 .demo-receipt .r-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .demo-receipt.printing { animation: demoPrint 1.7s cubic-bezier(.45, .05, .35, 1) both; }
 @keyframes demoPrint {
@@ -754,6 +759,7 @@ html[lang="ar"] .mock-tickets { direction: ltr; }
 .demo-after { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
 .demo-after[hidden] { display: none; }
 .demo-after-title { font-weight: 500; color: #fff; text-align: center; }
+.demo-after-dare { color: var(--on-dark-2); font-size: .95rem; text-align: center; margin: -4px 0 4px; }
 .demo-new { background: transparent !important; color: var(--on-dark) !important; border-color: rgba(169, 188, 208, .35) !important; }
 .demo-note { margin-top: 26px; color: var(--on-dark-2); font-size: .9rem; }
 
@@ -784,6 +790,7 @@ html[lang="ar"] .mock-tickets { direction: ltr; }
   .demo-modes { width: 100%; }
   .demo-modes button { flex: 1; padding: 7px 6px; }
   .demo-clock { display: none; }
+  .demo-net { margin-inline: 6px 0; }
   .seo-copy .wrap { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {

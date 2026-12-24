@@ -56,7 +56,7 @@
     else if (a.matches('[data-mail]')) hit('email');
   });
   var tried = false;
-  var demo = document.getElementById('essayer');
+  var demo = document.getElementById('essayer') || document.getElementById('try');
   if (demo) demo.addEventListener('click', function () { if (!tried) { tried = true; hit('demo'); } });
   var started = false;
   document.addEventListener('input', function (e) {
