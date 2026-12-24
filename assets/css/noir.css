@@ -196,7 +196,7 @@ html[lang="ar"] .sfax { letter-spacing: 0; font-size: .92rem; }
 /* "Call me back" (French and Arabic pages) */
 .callback { width: 100%; max-width: 860px; margin-top: 44px; padding: 26px; border: 1px solid var(--gold-hair); border-radius: 22px; background: rgba(16, 17, 20, .82); text-align: start; }
 .callback h3 { font-size: 1.15rem; font-weight: 500; color: var(--ink); }
-.cb-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 14px; align-items: end; margin-top: 18px; }
+.cb-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 14px; align-items: end; margin-top: 18px; }
 .cb-fields[hidden] { display: none; }
 .cb-fields label { display: block; min-width: 0; }
 .cb-fields label > span { display: block; margin-bottom: 6px; font-size: .88rem; color: var(--slate); }
