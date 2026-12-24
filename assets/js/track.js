@@ -1,6 +1,6 @@
 /* Orders and anonymous counts (database: Supabase project tunispos-cloud, schema "site").
    The key below is the public one: it can add an order or a count, and can read nothing.
-   A count is only "one more visit today, from Google": no cookie, no identifier, no address. */
+   A count is only "one more visit today, from Google, time zone Africa/Tunis": no cookie, no identifier, no address. */
 (function () {
   'use strict';
   var URL_ = 'https://crzztgjlrjtztsdeplab.supabase.co/rest/v1/rpc/';
@@ -34,7 +34,9 @@
 
   function hit(event) {
     if (!REAL) return;
-    rpc('site_hit', { p_event: event, p_page: location.pathname.replace(/(.)\/$/, '$1'), p_source: source }).catch(function () {});
+    var body = { p_event: event, p_page: location.pathname.replace(/(.)\/$/, '$1'), p_source: source };
+    if (event === 'view') try { body.p_zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* counted without a place */ }
+    rpc('site_hit', body).catch(function () {});
   }
   function order(data) {
     data.source = source;

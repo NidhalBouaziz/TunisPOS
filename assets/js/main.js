@@ -180,6 +180,7 @@
     frame.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
+      if (window.TunisPOSSales) window.TunisPOSSales.hit('film');
       var player = document.createElement('iframe');
       player.src = 'https://www.youtube-nocookie.com/embed/' + frame.dataset.film + '?autoplay=1&rel=0&playsinline=1&hl=' + lang;
       player.title = frame.getAttribute('aria-label');

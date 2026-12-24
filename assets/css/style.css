@@ -748,6 +748,7 @@ html[lang="ar"] .mock-tickets { direction: ltr; }
 .demo-receipt { font-size: .74rem; }
 .demo-receipt[hidden] { display: none; }
 html[lang="ar"] .receipt-ar { direction: rtl; font-family: "Readex Pro", Tahoma, sans-serif; font-size: .82rem; }
+.receipt-ar .r-row span + span { direction: ltr; unicode-bidi: isolate; }
 .demo-receipt .r-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .demo-receipt.printing { animation: demoPrint 1.7s cubic-bezier(.45, .05, .35, 1) both; }
 @keyframes demoPrint {

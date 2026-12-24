@@ -37,14 +37,15 @@ const EUR_PRICES = [
 // The poster and the five-second teaser are ours: YouTube is contacted only when the visitor presses play.
 const FILM = {
   fr: { id: '_7ZyKDAdbe8', date: '2026-12-24', poster: 'assets/img/film-fr.webp', teaser: 'assets/video/teaser-fr.mp4', name: 'TunisPOS : Karim, son épicerie et sa caisse', desc: "Une soirée dans une épicerie tunisienne, en 55 secondes : scanner, vendre au poids, rendre la monnaie, fermer la caisse, avec ou sans internet." },
-  en: { id: 'opQT-NbnW1Y', date: '2026-12-24', poster: 'assets/img/film-en.webp', teaser: 'assets/video/teaser-en.mp4', name: 'TunisPOS: Karim, his shop and his till', desc: 'One evening in a grocery shop, in 55 seconds: scan, sell by weight, give change, close the till, with or without internet.' }
+  en: { id: 'opQT-NbnW1Y', date: '2026-12-24', poster: 'assets/img/film-en.webp', teaser: 'assets/video/teaser-en.mp4', name: 'TunisPOS: Karim, his shop and his till', desc: 'One evening in a grocery shop, in 55 seconds: scan, sell by weight, give change, close the till, with or without internet.' },
+  ar: { id: 'EAV5FWqF20w', date: '2026-12-24', poster: 'assets/img/film-ar.webp', teaser: 'assets/video/teaser-ar.mp4', name: 'TunisPOS: كريم وحانوته وكاسته', desc: 'سهرية في حانوت تونسي، في 55 ثانية: مسح الباركود، البيع بالميزان، إرجاع الصرف وغلق الصندوق، بالإنترنت أو من دونه.' }
 };
 const REEL = {
   fr: { h: 'Karim, en une minute.', p: 'Une soirée dans une épicerie, du premier cri au café. Les écrans du film sont ceux de la vraie caisse.', play: 'Voir le film', len: '55 s', aria: 'Voir le film TunisPOS, 55 secondes', note: 'Voir le film' },
   en: { h: 'Karim, in one minute.', p: 'One evening in a grocery shop, from the first shout to the coffee. The screens in the film are the real till.', play: 'Watch the film', len: '55 s', aria: 'Watch the TunisPOS film, 55 seconds', note: 'Watch the film' },
-  ar: { h: 'كريم، في دقيقة واحدة.', p: 'أمسية في حانوت، من أول «يا كريم!» إلى فنجان القهوة. الشاشات في الفيلم هي شاشات الصندوق الحقيقية. الفيلم بالفرنسية.', play: 'شاهد الفيلم', len: '55 ث', aria: 'شاهد فيلم TunisPOS، 55 ثانية', note: 'شاهد الفيلم' }
+  ar: { h: 'كريم، في دقيقة واحدة.', p: 'أمسية في حانوت، من أول «يا كريم!» إلى فنجان القهوة. الشاشات في الفيلم هي شاشات الصندوق الحقيقية.', play: 'شاهد الفيلم', len: '55 ث', aria: 'شاهد فيلم TunisPOS، 55 ثانية', note: 'شاهد الفيلم' }
 };
-const filmOf = (p) => { const f = FILM[p.lang === 'en' ? 'en' : 'fr']; return f.id ? f : null; };
+const filmOf = (p) => (FILM[p.lang].id ? FILM[p.lang] : FILM.fr.id ? FILM.fr : null);
 function reel(p) {
   const f = filmOf(p), t = REEL[p.lang];
   return !f ? '' : `<section class="section reel" id="reel" aria-labelledby="reel-title">
@@ -180,7 +181,7 @@ function jsonLd(p, doc) {
   const film = filmOf(p);
   if (film) {
     webpage.video = { '@id': url + '#film' };
-    graph.push({ '@type': 'VideoObject', '@id': url + '#film', name: film.name, description: film.desc, thumbnailUrl: [BASE + film.poster, `https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`], uploadDate: film.date + 'T18:00:00+01:00', duration: 'PT55S', embedUrl: 'https://www.youtube.com/embed/' + film.id, url: 'https://www.youtube.com/watch?v=' + film.id, inLanguage: p.lang === 'en' ? 'en' : 'fr', publisher: { '@id': BASE + '#org' } });
+    graph.push({ '@type': 'VideoObject', '@id': url + '#film', name: film.name, description: film.desc, thumbnailUrl: [BASE + film.poster, `https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`], uploadDate: film.date + 'T18:00:00+01:00', duration: 'PT55S', embedUrl: 'https://www.youtube.com/embed/' + film.id, url: 'https://www.youtube.com/watch?v=' + film.id, inLanguage: Object.keys(FILM).find((k) => FILM[k] === film), publisher: { '@id': BASE + '#org' } });
   }
   if (p.crumb) {
     webpage.breadcrumb = { '@id': url + '#breadcrumb' };
