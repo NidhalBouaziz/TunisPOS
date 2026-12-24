@@ -5,7 +5,8 @@
   'use strict';
   var URL_ = 'https://crzztgjlrjtztsdeplab.supabase.co/rest/v1/rpc/';
   var KEY = 'sb_publishable_U2dDlErhTLsP2FWCmh1V7Q_miXa0ehY';
-  var REAL = location.hostname === 'tunispos.bouaziznidhal.me' && !navigator.webdriver;
+  // People only: automated browsers and robots that say so are not counted.
+  var REAL = location.hostname === 'tunispos.bouaziznidhal.me' && !navigator.webdriver && !/bot|crawl|spider|headless|lighthouse|google-|inspectiontool|preview/i.test(navigator.userAgent);
   var HOSTS = [['google.', 'google'], ['bing.', 'bing'], ['duckduckgo.', 'duckduckgo'], ['yandex.', 'yandex'], ['youtu', 'youtube'], ['facebook.', 'facebook'], ['instagram.', 'instagram'],
     ['whatsapp.', 'whatsapp'], ['wa.me', 'whatsapp'], ['producthunt.', 'producthunt'], ['g2.com', 'g2'], ['capterra.', 'capterra'], ['getapp.', 'getapp'], ['softwareadvice.', 'softwareadvice'],
     ['crozdesk.', 'crozdesk'], ['saashub.', 'saashub'], ['alternativeto.', 'alternativeto'], ['sourceforge.', 'sourceforge'], ['gumroad.', 'gumroad'], ['tayara.', 'tayara'], ['afariat.', 'afariat'],

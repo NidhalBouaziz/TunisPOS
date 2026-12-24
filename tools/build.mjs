@@ -112,7 +112,7 @@ function jsonLd(p, doc) {
     url: BASE,
     logo: BASE + 'assets/img/apple-touch-icon.png',
     slogan: 'Smart Retail. Tunisian Touch.',
-    email: 'bouaziz.nidhal99@gmail.com',
+    email: 'contact@bouaziznidhal.me',
     areaServed: { '@type': 'Country', name: 'Tunisie' },
     contactPoint: {
       '@type': 'ContactPoint',

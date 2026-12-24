@@ -8,8 +8,8 @@
   var CONTACT = {
     phone: '21646298360',            // WhatsApp, international format without "+"
     phoneDisplay: '+216 46 298 360',
-    mailUser: 'bouaziz.nidhal99',
-    mailDomain: 'gmail.com'
+    mailUser: 'contact',
+    mailDomain: 'bouaziznidhal.me'
   };
   var email = CONTACT.mailUser + '@' + CONTACT.mailDomain;
 
