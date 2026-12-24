@@ -12,7 +12,7 @@ Static HTML, CSS and JavaScript, hosted on Vercel. Every push to `main` redeploy
 | `/` | English home page for shops outside Tunisia, in euros (`tools/en.template.html`, `EUR_PRICES` in `build.mjs`, `assets/css/en.css`); a bar at the top sends Tunisian visitors to `/fr/` and `/ar/` |
 | `/fr/` | French home page, in dinars |
 | `/ar/` | Arabic home page (right to left) |
-| `/privacy`, `/terms` | English legal pages, written by hand (`privacy.html`, `terms.html`) |
+| `/privacy`, `/terms`, `/thank-you`, `/confidentialite` | Legal pages in English and French and the page after a card payment, written by hand; the build only refreshes their file versions. Their layout is the `.legal-*` part of `noir.css` |
 | `/thank-you` | Where a buyer lands after paying by card, not indexed (`thank-you.html`) |
 | `/arabic-english-epos/`, `/offline-pos-software/` | English landing pages (`pages.mjs`, `heroImg` changes the screen in the hero) |
 | `/caisse-epicerie-arabe/` | Arabic landing page for grocers, twin of `/logiciel-caisse-epicerie/` |
@@ -33,7 +33,7 @@ node build.mjs
 
 - `tools/template.html`: the page, in French
 - `tools/i18n-ar.json`: the Arabic text, by `data-i18n` key
-- `tools/pages.mjs`: titles, descriptions, headlines and articles of each page
+- `tools/pages.mjs`: titles, descriptions, headlines and articles of each page. `articleFirst: true` puts the article right after the opening; `heroImg` is also what the 3D till shows on its screen
 - `tools/build.mjs`: writes the pages, SEO tags, structured data (JSON-LD), `sitemap.xml` and cache-busting fingerprints
 
 After a push is live, `node tools/indexnow.mjs` tells Bing and the search engines that share its list which pages changed. Google needs Search Console instead.

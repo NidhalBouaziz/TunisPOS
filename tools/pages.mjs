@@ -199,6 +199,7 @@ export const articles = {
               <tr><th scope="row">Écran tactile tout-en-un, 15 pouces<span>Seulement si vous n'avez pas de PC</span></th><td>1 300 à 1 500 DT</td></tr>
             </tbody>
           </table>
+          <p>Pour comparer : le même jour, un grand vendeur en ligne tunisien affichait un logiciel de caisse pour magasin à 1 295 DT, sur commande. Sa page ne disait pas si l'installation était comprise : posez la question.</p>
           <p>Ces prix changent. Le matériel que nous fournissons est sur devis, au prix du jour. Un PC, une imprimante ou une douchette que vous avez déjà peut servir : dites-nous le modèle, on vérifie.</p>
           <h3>Deux budgets complets</h3>
           <table class="cost">
