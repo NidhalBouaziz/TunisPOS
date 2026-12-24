@@ -13,6 +13,10 @@ Static HTML, CSS and JavaScript, hosted on Vercel. Every push to `main` redeploy
 | `/fr/` | French home page, in dinars |
 | `/ar/` | Arabic home page (right to left) |
 | `/privacy`, `/terms` | English legal pages, written by hand (`privacy.html`, `terms.html`) |
+| `/thank-you` | Where a buyer lands after paying by card, not indexed (`thank-you.html`) |
+| `/arabic-english-epos/`, `/offline-pos-software/` | English landing pages (`pages.mjs`, `heroImg` changes the screen in the hero) |
+| `/caisse-epicerie-arabe/` | Arabic landing page for grocers, twin of `/logiciel-caisse-epicerie/` |
+| `/prix-caisse-enregistreuse-tunisie/` | What a till costs in Tunisia. Hardware prices read online on 2026-12-24: read them again before changing the date |
 | `/logiciel-caisse-cafe/` | Café landing page |
 | `/logiciel-caisse-restaurant/` | Restaurant landing page |
 | `/logiciel-caisse-epicerie/` | Grocery landing page |
@@ -44,6 +48,7 @@ After a push is live, `node tools/indexnow.mjs` tells Bing and the search engine
 - `assets/css/noir.css`: the v6 black-and-gold skin, loaded last on every page.
 - `assets/vendor/`: three.js r188 (subset), GSAP 3.15.1 + ScrollTrigger, Lenis 1.3.32, each with its licence. Bundled once with esbuild; edit only to upgrade.
 - `assets/fonts/`: Readex Pro and IBM Plex Mono, self-hosted (SIL Open Font License), declared at the top of `style.css`
+- The film: `FILM` in `tools/build.mjs` holds the YouTube ids. Our own poster (`assets/img/film-*.webp`) and five-second teaser (`assets/video/`) show first; the player loads from YouTube only on play.
 - `assets/js/demo.js`: the playable till ("Essayez la caisse")
 
 ## Change prices

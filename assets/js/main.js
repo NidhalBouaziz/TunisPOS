@@ -35,6 +35,7 @@
     en: {
       demo: 'Hello, I would like a demo of TunisPOS. My country and business: ',
       epicerie: 'Hello, I am interested in TunisPOS Shop (€590). My country: ',
+      paid: 'Hello, I have just paid for TunisPOS. My business and country: ',
       cafe: 'Hello, I am interested in TunisPOS Café (€690). My country: ',
       restaurant: 'Hello, I am interested in TunisPOS Restaurant (€790). My country: ',
       pay: 'Hello, bank transfer is not convenient for me. Can we discuss another way to pay for TunisPOS? My country: ',
@@ -162,6 +163,46 @@
     }, { threshold: 0.15 });
     ['.hero-copy', '.final'].forEach(function (s) { var el = document.querySelector(s); if (el) io.observe(el); });
   }
+
+  // ---- The film: a five-second teaser once it is on screen, and the YouTube player only when asked ----
+  document.querySelectorAll('[data-film]').forEach(function (frame) {
+    var loop = frame.querySelector('.reel-loop');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+    if (loop && !calm && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, io) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        loop.src = loop.dataset.src;
+        loop.play().catch(function () { /* the poster stays */ });
+      }, { threshold: 0.45 }).observe(frame);
+    }
+    frame.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var player = document.createElement('iframe');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + frame.dataset.film + '?autoplay=1&rel=0&playsinline=1&hl=' + lang;
+      player.title = frame.getAttribute('aria-label');
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.replaceWith(player);
+      player.focus();
+    });
+  });
+
+  // ---- Landing pages: what a monthly fee costs against one payment ----
+  document.querySelectorAll('[data-calc]').forEach(function (box) {
+    var input = box.querySelector('input'), fee = box.querySelector('output'), out = box.querySelector('.calc-out'), price = +box.dataset.price, en = box.dataset.lang === 'en';
+    var money = function (n) { var t = String(n).replace(/\B(?=(\d{3})+$)/g, en ? ',' : '\u202f'); return en ? '€' + t : t + '\u00a0DT'; };
+    var show = function () {
+      var m = +input.value, months = Math.ceil(price / m), kept = money(m * 36 - price);
+      fee.textContent = money(m);
+      out.innerHTML = en ? 'TunisPOS has paid for itself after <b>' + months + ' months</b>. After three years you have kept <b>' + kept + '</b>.'
+        : 'TunisPOS est amorti en <b>' + months + ' mois</b>. Au bout de trois ans, vous avez gardé <b>' + kept + '</b>.';
+    };
+    input.addEventListener('input', show);
+    show();
+  });
 
   document.querySelectorAll('[data-year]').forEach(function (s) { s.textContent = new Date().getFullYear(); });
 

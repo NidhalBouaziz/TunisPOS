@@ -33,6 +33,30 @@ const EUR_PRICES = [
   { key: 'cafe', name: 'TunisPOS Café', price: '690' },
   { key: 'restaurant', name: 'TunisPOS Restaurant', price: '790' }
 ];
+// The film, on YouTube (channel @tunispos). No id: the film section is left out of that language's pages.
+// The poster and the five-second teaser are ours: YouTube is contacted only when the visitor presses play.
+const FILM = {
+  fr: { id: '_7ZyKDAdbe8', date: '2026-12-24', poster: 'assets/img/film-fr.webp', teaser: 'assets/video/teaser-fr.mp4', name: 'TunisPOS : Karim, son épicerie et sa caisse', desc: "Une soirée dans une épicerie tunisienne, en 55 secondes : scanner, vendre au poids, rendre la monnaie, fermer la caisse, avec ou sans internet." },
+  en: { id: 'opQT-NbnW1Y', date: '2026-12-24', poster: 'assets/img/film-en.webp', teaser: 'assets/video/teaser-en.mp4', name: 'TunisPOS: Karim, his shop and his till', desc: 'One evening in a grocery shop, in 55 seconds: scan, sell by weight, give change, close the till, with or without internet.' }
+};
+const REEL = {
+  fr: { h: 'Karim, en une minute.', p: 'Une soirée dans une épicerie, du premier cri au café. Les écrans du film sont ceux de la vraie caisse.', play: 'Voir le film', len: '55 s', aria: 'Voir le film TunisPOS, 55 secondes', note: 'Voir le film' },
+  en: { h: 'Karim, in one minute.', p: 'One evening in a grocery shop, from the first shout to the coffee. The screens in the film are the real till.', play: 'Watch the film', len: '55 s', aria: 'Watch the TunisPOS film, 55 seconds', note: 'Watch the film' },
+  ar: { h: 'كريم، في دقيقة واحدة.', p: 'أمسية في حانوت، من أول «يا كريم!» إلى فنجان القهوة. الشاشات في الفيلم هي شاشات الصندوق الحقيقية. الفيلم بالفرنسية.', play: 'شاهد الفيلم', len: '55 ث', aria: 'شاهد فيلم TunisPOS، 55 ثانية', note: 'شاهد الفيلم' }
+};
+const filmOf = (p) => { const f = FILM[p.lang === 'en' ? 'en' : 'fr']; return f.id ? f : null; };
+function reel(p) {
+  const f = filmOf(p), t = REEL[p.lang];
+  return !f ? '' : `<section class="section reel" id="reel" aria-labelledby="reel-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="reel-title">${t.h}</h2><p>${t.p}</p></div>
+        <a class="reel-frame" href="https://www.youtube.com/watch?v=${f.id}" data-film="${f.id}" target="_blank" rel="noopener" aria-label="${t.aria}">
+          <video class="reel-loop" muted playsinline preload="none" poster="${f.poster}" data-src="${f.teaser}" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
+          <span class="reel-btn"><i aria-hidden="true"></i><b>${t.play}</b><span dir="auto">${t.len}</span></span>
+        </a>
+      </div>
+    </section>`;
+}
 const SCREENS = ['cafe-caisse', 'tables', 'epicerie-caisse', 'imprimantes', 'carte-restaurant', 'catalogue', 'ventes-serveur'];
 const ALT_AR = {
   'cafe-caisse': 'صندوق TunisPOS في وضع المقهى: مشروبات مثبّتة بأسعارها بالدينار',
@@ -56,7 +80,7 @@ function headTags(p) {
   <link rel="alternate" hreflang="fr" href="${pub('fr/')}">
   <link rel="alternate" hreflang="ar" href="${pub('ar/')}">
   <link rel="alternate" hreflang="x-default" href="${BASE}">`
-    : '';
+    : (p.alts || []).map(([l, path]) => `\n  <link rel="alternate" hreflang="${l}" href="${pub(path)}">`).join('');
   // Google Search Console, owner's account (2026-12-21). Removing it cancels the verification.
   const google = p.path === '' ? '\n  <meta name="google-site-verification" content="m4fUV2Shi4Z7Az6-66fgy8asFmHubM82-iwFpWdcF5Q">' : '';
   return `<title>${esc(p.title)}</title>
@@ -153,19 +177,27 @@ function jsonLd(p, doc) {
     }))
   };
   const graph = [org, website, software, webpage, faq];
+  const film = filmOf(p);
+  if (film) {
+    webpage.video = { '@id': url + '#film' };
+    graph.push({ '@type': 'VideoObject', '@id': url + '#film', name: film.name, description: film.desc, thumbnailUrl: [BASE + film.poster, `https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`], uploadDate: film.date + 'T18:00:00+01:00', duration: 'PT55S', embedUrl: 'https://www.youtube.com/embed/' + film.id, url: 'https://www.youtube.com/watch?v=' + film.id, inLanguage: p.lang === 'en' ? 'en' : 'fr', publisher: { '@id': BASE + '#org' } });
+  }
   if (p.crumb) {
     webpage.breadcrumb = { '@id': url + '#breadcrumb' };
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumb',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Accueil', item: pub('fr/') },
+        { '@type': 'ListItem', position: 1, name: HOME[p.lang].name, item: pub(HOME[p.lang].path) },
         { '@type': 'ListItem', position: 2, name: p.crumb, item: url }
       ]
     });
   }
   return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)}\n  </script>`;
 }
+
+// Breadcrumbs of the landing pages
+const HOME = { fr: { name: 'Accueil', path: 'fr/', aria: "Fil d'Ariane" }, ar: { name: 'الصفحة الرئيسية', path: 'ar/', aria: 'مسار الصفحة' }, en: { name: 'Home', path: '', aria: 'Breadcrumb' } };
 
 function translate(doc) {
   doc.querySelectorAll('[data-i18n]').forEach((el) => { const v = AR[el.dataset.i18n]; if (v) el.textContent = v; });
@@ -216,9 +248,10 @@ function fingerprint(doc) {
 }
 
 function rebase(doc) {
-  const local = /^(assets\/|logiciel-caisse-|ar\/|fr\/|site\.webmanifest)/;
-  doc.querySelectorAll('[href],[src],[data-full],[data-gl]').forEach((el) => {
-    ['href', 'src', 'data-full', 'data-gl'].forEach((a) => {
+  const local = /^(assets\/|logiciel-caisse-|caisse-epicerie-|prix-caisse-|arabic-english-|offline-pos-|(?:privacy|confidentialite)(?:$|#)|terms$|ar\/|fr\/|site\.webmanifest)/;
+  const attrs = ['href', 'src', 'poster', 'data-src', 'data-full', 'data-gl'];
+  doc.querySelectorAll(attrs.map((a) => `[${a}]`).join()).forEach((el) => {
+    attrs.forEach((a) => {
       const v = el.getAttribute(a);
       if (v && local.test(v)) el.setAttribute(a, '../' + v);
     });
@@ -228,7 +261,8 @@ function rebase(doc) {
 for (const p of pages) {
   let html = (p.lang === 'en' ? enTemplate : template)
     .replace('<!--SEO-HEAD-->', headTags(p))
-    .replace('<!--SEO-ARTICLE-->', p.article ? articles[p.article] : '');
+    .replace('<!--REEL-->', () => reel(p))
+    .replace('<!--SEO-ARTICLE-->', () => (p.article && !p.articleFirst ? articles[p.article] : ''));
   const dom = new JSDOM(html);
   const doc = dom.window.document;
   const root = doc.documentElement;
@@ -241,16 +275,25 @@ for (const p of pages) {
   if (p.h1) doc.querySelector('.hero-copy h1').textContent = p.h1;
   if (p.lede) doc.querySelector('.hero .lede').textContent = p.lede;
   if (p.trade) preselect(doc, p.trade);
+  // A guide answers first: its text comes right after the headline, before the 3D scene.
+  if (p.articleFirst) doc.querySelector('section.hero').insertAdjacentHTML('afterend', '\n\n    ' + articles[p.article]);
   if (p.crumb) {
     const nav = doc.createElement('nav');
     nav.className = 'crumbs';
-    nav.setAttribute('aria-label', "Fil d'Ariane");
-    nav.innerHTML = `<a href="../fr/">Accueil</a> › <span aria-current="page">${esc(p.crumb)}</span>`;
+    const home = HOME[p.lang];
+    nav.setAttribute('aria-label', home.aria);
+    nav.innerHTML = `<a href="../${home.path}">${home.name}</a> <span aria-hidden="true">${p.lang === 'ar' ? '‹' : '›'}</span> <span aria-current="page">${esc(p.crumb)}</span>`;
     const copy = doc.querySelector('.hero-copy');
     copy.insertBefore(nav, copy.firstChild);
     // The page's own "Tout sur…" link would point to itself.
-    doc.querySelectorAll(`.more-link[href="logiciel-caisse-${p.trade}/"]`).forEach((a) => a.remove());
+    if (p.trade) doc.querySelectorAll(`.more-link[href="logiciel-caisse-${p.trade}/"]`).forEach((a) => a.remove());
+    doc.querySelectorAll(`.footer-links a[href="${p.path}"]`).forEach((a) => a.setAttribute('aria-current', 'page'));
   }
+  // English landing pages have no trade tabs: another screen in the hero is enough.
+  if (p.heroImg) { const img = doc.querySelector('.en-screen img'); img.setAttribute('src', p.heroImg.src); img.setAttribute('alt', p.heroImg.alt); }
+  if (filmOf(p)) doc.querySelector('.hero-note').insertAdjacentHTML('beforeend', ` <a class="to-reel" href="#reel">${REEL[p.lang].note}</a>`);
+  // Arabic pages lead to the Arabic grocery page.
+  if (p.lang === 'ar') doc.querySelectorAll('a[href="logiciel-caisse-epicerie/"]').forEach((a) => { a.setAttribute('href', 'caisse-epicerie-arabe/'); if (p.path === 'caisse-epicerie-arabe/') a.setAttribute('aria-current', 'page'); });
 
   // Language link: French pages lead to the Arabic page and back (the English page has its own links).
   const langLink = doc.querySelector('[data-lang-link]');
@@ -260,6 +303,9 @@ for (const p of pages) {
     langLink.setAttribute('lang', 'fr');
     langLink.textContent = 'Français';
   }
+  // A page that exists in both languages leads straight to its twin.
+  const twin = p.alts && p.alts.find(([l]) => l !== p.lang);
+  if (twin) langLink.setAttribute('href', twin[1]);
   fingerprint(doc);
   if (p.path) rebase(doc);
 
@@ -276,8 +322,14 @@ const homeAlts = [xhtml(BASE, 'en'), xhtml(pub('fr/'), 'fr'), xhtml(pub('ar/'), 
 const urls = pages.map((p) => `  <url>
     <loc>${pub(p.path)}</loc>
     <lastmod>${TODAY}</lastmod>
-${p.hreflang ? homeAlts + '\n' : ''}    <priority>${p.path === '' ? '1.0' : '0.8'}</priority>
+${p.hreflang ? homeAlts + '\n' : (p.alts || []).map(([l, path]) => xhtml(pub(path), l) + '\n').join('')}    <priority>${p.path === '' ? '1.0' : '0.8'}</priority>
   </url>`).join('\n');
+// The hand-written pages carry the same fingerprints, so a visitor never gets yesterday's styles.
+for (const name of ['privacy.html', 'confidentialite.html', 'terms.html', 'thank-you.html']) {
+  const file = join(site, name);
+  writeFileSync(file, readFileSync(file, 'utf8').replace(/(assets\/[^"?]+\.(?:css|js))\?v=[^"]*/g, (m, asset) => asset + '?v=' + createHash('sha1').update(readFileSync(join(site, asset))).digest('hex').slice(0, 8)));
+}
+
 writeFileSync(join(site, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}

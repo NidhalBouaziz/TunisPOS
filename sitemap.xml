@@ -40,6 +40,30 @@
   <url>
     <loc>https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/caisse-epicerie-arabe"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/caisse-epicerie-arabe</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/caisse-epicerie-arabe"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/prix-caisse-enregistreuse-tunisie</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/arabic-english-epos</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/offline-pos-software</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

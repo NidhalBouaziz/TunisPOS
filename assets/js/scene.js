@@ -142,7 +142,8 @@ async function startFilm(zone, film) {
   const screen = at(new Mesh(new PlaneGeometry(1.5, 0.844), screenMat), 0, 0.03, 0.0434); head.add(screen);
   // dark glass over the screen: a little reflection of the room, deeper blacks
   head.add(at(new Mesh(new PlaneGeometry(1.5, 0.844), new MeshPhysicalMaterial({ color: 0x000000, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.16, clearcoat: 1, envMapIntensity: 2.5, depthWrite: false })), 0, 0.03, 0.0438));
-  const src = new URL('../img/screens/' + ({ fr: 'cafe-caisse.png', ar: 'epicerie-arabe.png' }[LANG] || 'en-till.png'), import.meta.url).href;
+  const own = document.querySelector('.en-screen img'); // a page may bring its own screen, for example the till in Arabic
+  const src = own ? own.src : new URL('../img/screens/' + ({ fr: 'cafe-caisse.png', ar: 'epicerie-arabe.png' }[LANG] || 'en-till.png'), import.meta.url).href;
   new TextureLoader().load(src, (t) => { t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.minFilter = LinearMipmapLinearFilter; screenMat.map = t; screenMat.needsUpdate = true; });
   const overlay = (w, h, tex, x, y) => { const m = at(new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, toneMapped: false, depthWrite: false })), x, y, 0.046); head.add(m); return m; };
   const toast = overlay(0.74, 0.185, canvasTex(512, 128, (g, w, h) => {
@@ -333,10 +334,13 @@ async function startFilm(zone, film) {
   }
 
   let on = true, t0 = performance.now(), first = true;
+  const cover = zone.querySelector('.seo-copy');
   const Q = new Vector3();
   function frame(now) {
     if (!on) return;
     requestAnimationFrame(frame);
+    // Guide pages: their text slides over the scene. While it fills the screen there is nothing to draw.
+    if (cover && !first) { const r = cover.getBoundingClientRect(); if (r.top <= 0 && r.bottom >= innerHeight) return; }
     const t = (now - t0) / 1000, live = !CALM && !SMALL;
     const sRaw = progress();
     let s = sRaw, fade = 1;

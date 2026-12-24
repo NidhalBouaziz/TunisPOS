@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="assets/css/premium.css?v=7f99b16b">
   <link rel="stylesheet" href="assets/css/depth.css?v=1f58955d">
   <link rel="stylesheet" href="assets/css/en.css?v=53a6b103">
-  <link rel="stylesheet" href="assets/css/noir.css?v=e41b8d06">
+  <link rel="stylesheet" href="assets/css/noir.css?v=3169f4a0">
   <script>(function (d) { if (matchMedia("(prefers-reduced-motion: no-preference)").matches) d.classList.add("js-motion"); if (window.WebGL2RenderingContext) d.classList.add("gl"); })(document.documentElement);</script>
 
   <!--LD-JSON-->
@@ -162,7 +162,10 @@
       "about": {
         "@id": "https://tunispos.bouaziznidhal.me/#software"
       },
-      "primaryImageOfPage": "https://tunispos.bouaziznidhal.me/assets/img/og.png"
+      "primaryImageOfPage": "https://tunispos.bouaziznidhal.me/assets/img/og.png",
+      "video": {
+        "@id": "https://tunispos.bouaziznidhal.me/#film"
+      }
     },
     {
       "@type": "FAQPage",
@@ -250,6 +253,24 @@
           }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://tunispos.bouaziznidhal.me/#film",
+      "name": "TunisPOS: Karim, his shop and his till",
+      "description": "One evening in a grocery shop, in 55 seconds: scan, sell by weight, give change, close the till, with or without internet.",
+      "thumbnailUrl": [
+        "https://tunispos.bouaziznidhal.me/assets/img/film-en.webp",
+        "https://i.ytimg.com/vi/opQT-NbnW1Y/maxresdefault.jpg"
+      ],
+      "uploadDate": "2026-12-24T18:00:00+01:00",
+      "duration": "PT55S",
+      "embedUrl": "https://www.youtube.com/embed/opQT-NbnW1Y",
+      "url": "https://www.youtube.com/watch?v=opQT-NbnW1Y",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://tunispos.bouaziznidhal.me/#org"
+      }
     }
   ]
 }
@@ -304,7 +325,7 @@
             <a class="btn btn-buy btn-auto" href="#buy">Buy TunisPOS</a>
             <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Request a live demo</span></a>
           </div>
-          <p class="hero-note">The demo is free. No subscription. <a href="#prices">See the prices</a></p>
+          <p class="hero-note">The demo is free. No subscription. <a href="#prices">See the prices</a> <a class="to-reel" href="#reel">Watch the film</a></p>
         </div>
         <div class="hero-visual en-visual">
           <div class="stage">
@@ -329,16 +350,27 @@
     <section class="film" aria-labelledby="film-title">
       <div class="film-pin">
         <div class="wrap film-grid">
-            <div class="fs" data-s="1"><h2 id="film-title">The complete setup</h2><p>TunisPOS drives the receipt printer, the barcode scanner, the cash drawer and the scale. We check your models with you before you pay.</p></div>
+            <div class="fs" data-s="1"><h2 id="film-title">The complete setup</h2><p>TunisPOS drives the receipt printer, the barcode scanner and the cash drawer, and sells by weight. We check your models with you before you pay.</p></div>
             <div class="fs" data-s="2"><h2>Prints in a second</h2><p>Receipts and kitchen tickets on your thermal printer, with your shop's name, your taxes and your currency.</p></div>
             <div class="fs" data-s="3"><h2>Scans everything</h2><p>Barcodes and sale by weight: the article and its price are on the till at once.</p></div>
-            <div class="fs" data-s="4"><h2>Never offline</h2><p>No internet needed to sell, print or close a shift. A network cut never stops a sale.</p></div>
-            <div class="fs" data-s="5"><h2>Your next sale starts here.</h2><p>From €590, paid once, with remote help for the installation.</p>
+            <div class="fs" data-s="4"><h2>Internet down? Still selling.</h2><p>No internet needed to sell, print or close a shift. A network cut never stops a sale.</p></div>
+            <div class="fs" data-s="5"><h2>Your turn to sell.</h2><p>From €590, paid once, with remote help for the installation.</p>
               <div class="film-ctas"><a class="btn btn-buy" href="#buy">Buy TunisPOS</a><a class="btn btn-gold" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Request a live demo</span></a></div></div>
         </div>
       </div>
     </section>
     </div>
+
+    <section class="section reel" id="reel" aria-labelledby="reel-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="reel-title">Karim, in one minute.</h2><p>One evening in a grocery shop, from the first shout to the coffee. The screens in the film are the real till.</p></div>
+        <a class="reel-frame" href="https://www.youtube.com/watch?v=opQT-NbnW1Y" data-film="opQT-NbnW1Y" target="_blank" rel="noopener" aria-label="Watch the TunisPOS film, 55 seconds">
+          <video class="reel-loop" muted="" playsinline="" preload="none" poster="assets/img/film-en.webp" data-src="assets/video/teaser-en.mp4" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
+          <span class="reel-btn"><i aria-hidden="true"></i><b>Watch the film</b><span dir="auto">55 s</span></span>
+        </a>
+      </div>
+    </section>
+    
 
     <section class="section gallery" id="screens">
       <div class="ring-wrap">
@@ -675,7 +707,10 @@
         <a href="#countries">Countries</a>
         <a href="#questions">Questions</a>
         <a href="#buy">Buy</a>
+        <a href="arabic-english-epos/">Arabic and English till</a>
+        <a href="offline-pos-software/">Offline POS, paid once</a>
         <a href="privacy">Privacy</a>
+        <a href="privacy#credits">Photo credits</a>
         <a href="terms">Terms of sale</a>
         <a href="fr/" hreflang="fr" lang="fr">Français</a>
         <a href="ar/" hreflang="ar" lang="ar">العربية</a>
@@ -692,11 +727,11 @@
 
   <dialog class="lightbox" aria-label="Enlarged screen"><button class="lightbox-close" type="button" aria-label="Close">×</button><img src="assets/img/screens/en-till.png" alt=""></dialog>
 
-  <script src="assets/js/main.js?v=559e1f96" defer=""></script>
+  <script src="assets/js/main.js?v=98f6f1d1" defer=""></script>
   <script src="assets/js/motion.js?v=d5672f85" defer=""></script>
   <script src="assets/js/track.js?v=45dfab89" defer=""></script>
   <script src="assets/js/order.js?v=2c9a48e7" defer=""></script>
-  <script src="assets/js/depth.js?v=d53b26d5" data-gl="assets/js/scene.js?v=c140efe5" defer=""></script>
+  <script src="assets/js/depth.js?v=d53b26d5" data-gl="assets/js/scene.js?v=092eeb44" defer=""></script>
 
 
 </body></html>

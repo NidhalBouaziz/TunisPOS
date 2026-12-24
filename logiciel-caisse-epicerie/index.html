@@ -4,6 +4,8 @@
   <title>Logiciel de caisse épicerie et supérette en Tunisie | TunisPOS</title>
   <meta name="description" content="Caisse épicerie : 2 934 articles prêts, vente au kilo, import Excel, étiquettes et stock. Logiciel 490 DT, matériel sur commande.">
   <link rel="canonical" href="https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie">
+  <link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie">
+  <link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/caisse-epicerie-arabe">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TunisPOS">
   <meta property="og:locale" content="fr_TN">
@@ -32,7 +34,7 @@
   <link rel="stylesheet" href="../assets/css/motion.css?v=200b8f45">
   <link rel="stylesheet" href="../assets/css/premium.css?v=7f99b16b">
   <link rel="stylesheet" href="../assets/css/depth.css?v=1f58955d">
-  <link rel="stylesheet" href="../assets/css/noir.css?v=e41b8d06">
+  <link rel="stylesheet" href="../assets/css/noir.css?v=3169f4a0">
   <script>(function (d) { if (matchMedia("(prefers-reduced-motion: no-preference)").matches) d.classList.add("js-motion"); if (window.WebGL2RenderingContext) d.classList.add("gl"); })(document.documentElement);</script>
 
   <!--LD-JSON-->
@@ -166,6 +168,9 @@
         "@id": "https://tunispos.bouaziznidhal.me/#software"
       },
       "primaryImageOfPage": "https://tunispos.bouaziznidhal.me/assets/img/og.png",
+      "video": {
+        "@id": "https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie#film"
+      },
       "breadcrumb": {
         "@id": "https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie#breadcrumb"
       }
@@ -234,6 +239,24 @@
       ]
     },
     {
+      "@type": "VideoObject",
+      "@id": "https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie#film",
+      "name": "TunisPOS : Karim, son épicerie et sa caisse",
+      "description": "Une soirée dans une épicerie tunisienne, en 55 secondes : scanner, vendre au poids, rendre la monnaie, fermer la caisse, avec ou sans internet.",
+      "thumbnailUrl": [
+        "https://tunispos.bouaziznidhal.me/assets/img/film-fr.webp",
+        "https://i.ytimg.com/vi/_7ZyKDAdbe8/maxresdefault.jpg"
+      ],
+      "uploadDate": "2026-12-24T18:00:00+01:00",
+      "duration": "PT55S",
+      "embedUrl": "https://www.youtube.com/embed/_7ZyKDAdbe8",
+      "url": "https://www.youtube.com/watch?v=_7ZyKDAdbe8",
+      "inLanguage": "fr",
+      "publisher": {
+        "@id": "https://tunispos.bouaziznidhal.me/#org"
+      }
+    },
+    {
       "@type": "BreadcrumbList",
       "@id": "https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie#breadcrumb",
       "itemListElement": [
@@ -298,7 +321,7 @@
         <a href="#materiel" data-i18n="nav.hw">Matériel</a>
         <a href="#tarifs" data-i18n="nav.pricing">Tarifs</a>
         <a href="#questions" data-i18n="nav.faq">Questions</a>
-        <a class="lang-btn" data-lang-link="" href="../ar/" hreflang="ar" lang="ar">العربية</a>
+        <a class="lang-btn" data-lang-link="" href="../caisse-epicerie-arabe/" hreflang="ar" lang="ar">العربية</a>
         <a class="btn btn-wa btn-sm" href="#" data-wa="demo" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#i-wa"></use></svg><span data-i18n="nav.cta">Demander une démo</span>
         </a>
@@ -313,7 +336,7 @@
     <section class="hero">
       <div class="hero-veil" aria-hidden="true"></div>
       <div class="wrap hero-grid">
-        <div class="hero-copy"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../fr/">Accueil</a> › <span aria-current="page">Logiciel de caisse épicerie</span></nav>
+        <div class="hero-copy"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../fr/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Logiciel de caisse épicerie</span></nav>
           <p class="hero-kicker"><svg aria-hidden="true"><use href="#i-star"></use></svg><span data-i18n="hero.kicker">Logiciel de caisse fait en Tunisie</span></p>
           <h1 data-i18n="hero.title">La caisse d'épicerie qui ouvre avec 2 934 articles.</h1>
           <p class="lede" data-i18n="hero.lede">Vente au kilo, import Excel, étiquettes et stock avec 2 934 articles prêts. Licence à vie à 490 DT ; matériel sur commande. Fonctionne hors ligne.</p>
@@ -321,7 +344,7 @@
             <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span data-i18n="hero.cta1">Demander une démo sur WhatsApp</span></a>
             <a class="btn btn-ghost" href="#essayer" data-i18n="hero.cta-demo">Essayer la caisse interactive</a>
           </div>
-          <p class="hero-note" data-i18n="hero.note">Démo gratuite, sans engagement. Logiciel dès 490 DT, payé une fois.</p>
+          <p class="hero-note" data-i18n="hero.note">Démo gratuite, sans engagement. Logiciel dès 490 DT, payé une fois. <a class="to-reel" href="#reel">Voir le film</a></p>
         </div>
 
         <div class="hero-visual" aria-label="Aperçu de la caisse TunisPOS en mode café" role="img" data-i18n-aria="hero.visual">
@@ -398,11 +421,11 @@
     <section class="film" aria-labelledby="film-title">
       <div class="film-pin">
         <div class="wrap film-grid">
-            <div class="fs" data-s="1"><h2 id="film-title" data-i18n="fm.1.t">Le poste complet</h2><p data-i18n="fm.1.p">TunisPOS pilote l'imprimante ticket, la douchette, le tiroir-caisse et la balance. Matériel sur devis.</p></div>
+            <div class="fs" data-s="1"><h2 id="film-title" data-i18n="fm.1.t">Le poste complet</h2><p data-i18n="fm.1.p">TunisPOS pilote l'imprimante ticket, la douchette et le tiroir-caisse, et vend au poids. Matériel sur devis.</p></div>
             <div class="fs" data-s="2"><h2 data-i18n="fm.2.t">Imprime en une seconde</h2><p data-i18n="fm.2.p">Tickets de caisse et bons de cuisine sur votre imprimante thermique, au nom de votre commerce.</p></div>
             <div class="fs" data-s="3"><h2 data-i18n="fm.3.t">Scanne tout</h2><p data-i18n="fm.3.p">Code-barres et vente au kilo : l'article et son prix s'affichent tout de suite.</p></div>
             <div class="fs" data-s="4"><h2 data-i18n="fm.4.t">Jamais à l'arrêt</h2><p data-i18n="fm.4.p">Installé sur votre PC Windows. Une coupure d'internet ne bloque jamais la caisse.</p></div>
-            <div class="fs" data-s="5"><h2 data-i18n="fm.5.t">Votre prochaine vente commence ici.</h2><p data-i18n="fm.5.p">Dès 490 DT, payé une seule fois. Installation et prise en main incluses.</p>
+            <div class="fs" data-s="5"><h2 data-i18n="fm.5.t">À vous de vendre.</h2><p data-i18n="fm.5.p">Dès 490 DT, payé une seule fois. Installation et prise en main incluses.</p>
               <div class="film-ctas"><a class="btn btn-buy" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span data-i18n="hero.cta1">Demander une démo sur WhatsApp</span></a><a class="btn btn-gold" href="#essayer" data-i18n="hero.cta-demo">Essayer la caisse interactive</a></div></div>
         </div>
       </div>
@@ -418,6 +441,16 @@
       </div>
     </div>
     <div class="ticker-ctl"><button type="button" class="ticker-pause" aria-pressed="false" data-i18n="tk.pause">Mettre en pause le défilement</button></div>
+
+    <section class="section reel" id="reel" aria-labelledby="reel-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="reel-title">Karim, en une minute.</h2><p>Une soirée dans une épicerie, du premier cri au café. Les écrans du film sont ceux de la vraie caisse.</p></div>
+        <a class="reel-frame" href="https://www.youtube.com/watch?v=_7ZyKDAdbe8" data-film="_7ZyKDAdbe8" target="_blank" rel="noopener" aria-label="Voir le film TunisPOS, 55 secondes">
+          <video class="reel-loop" muted="" playsinline="" preload="none" poster="../assets/img/film-fr.webp" data-src="../assets/video/teaser-fr.mp4" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
+          <span class="reel-btn"><i aria-hidden="true"></i><b>Voir le film</b><span dir="auto">55 s</span></span>
+        </a>
+      </div>
+    </section>
 
     <!-- METIERS -->
     <section class="section metiers" id="metiers">
@@ -946,6 +979,7 @@
             <label><span data-i18n="cb.trade">Votre commerce</span><select name="product"><option value="shop" data-i18n="cb.shop">Épicerie ou magasin</option><option value="cafe" data-i18n="cb.cafe">Café</option><option value="restaurant" data-i18n="cb.resto">Restaurant</option></select></label>
             <button class="btn btn-ghost" type="submit" data-i18n="cb.send">Appelez-moi</button>
           </div>
+          <p class="cb-note"><span data-i18n="cb.note">Votre numéro sert seulement à vous rappeler.</span> <a href="../confidentialite" hreflang="fr" data-i18n="footer.privacy">Confidentialité</a></p>
           <p class="cb-msg" role="status"></p>
         </form>
         <p class="contact-line"><span dir="ltr" data-phone-text=""></span> · <span data-mail-text=""></span></p>
@@ -965,13 +999,16 @@
       <nav class="footer-links footer-trades" aria-label="Logiciel de caisse par métier" data-i18n-aria="footer.trades">
         <a href="../logiciel-caisse-cafe/" data-i18n="footer.cafe">Caisse café</a>
         <a href="../logiciel-caisse-restaurant/" data-i18n="footer.resto">Caisse restaurant</a>
-        <a href="../logiciel-caisse-epicerie/" data-i18n="footer.epi">Caisse épicerie</a>
+        <a href="../logiciel-caisse-epicerie/" data-i18n="footer.epi" aria-current="page">Caisse épicerie</a>
+        <a href="../prix-caisse-enregistreuse-tunisie/" hreflang="fr" data-i18n="footer.prix">Prix d'une caisse</a>
       </nav>
       <nav class="footer-links" aria-label="Pied de page" data-i18n-aria="footer.aria">
         <a href="#metiers" data-i18n="nav.modules">Modules</a>
         <a href="#tarifs" data-i18n="nav.pricing">Tarifs</a>
         <a href="#questions" data-i18n="nav.faq">Questions</a>
         <a href="#captures" data-i18n="nav.shots">Captures</a>
+        <a href="../confidentialite" hreflang="fr" data-i18n="footer.privacy">Confidentialité</a>
+        <a href="../confidentialite#credits" hreflang="fr" data-i18n="footer.credits">Crédits photo</a>
         <a href="../" hreflang="en" lang="en">English</a>
       </nav>
       <p class="footer-mark" aria-hidden="true">TunisPOS</p>
@@ -990,11 +1027,11 @@
     <button type="button" class="lightbox-close" aria-label="Fermer" data-i18n-aria="close">×</button>
   </dialog>
 
-  <script src="../assets/js/main.js?v=559e1f96" defer=""></script>
+  <script src="../assets/js/main.js?v=98f6f1d1" defer=""></script>
   <script src="../assets/js/motion.js?v=d5672f85" defer=""></script>
   <script src="../assets/js/track.js?v=45dfab89" defer=""></script>
   <script src="../assets/js/demo.js?v=f6b714de" defer=""></script>
-  <script src="../assets/js/depth.js?v=d53b26d5" data-gl="../assets/js/scene.js?v=c140efe5" defer=""></script>
+  <script src="../assets/js/depth.js?v=d53b26d5" data-gl="../assets/js/scene.js?v=092eeb44" defer=""></script>
 
 
 </body></html>
