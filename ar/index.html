@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="../assets/css/motion.css?v=200b8f45">
   <link rel="stylesheet" href="../assets/css/premium.css?v=7f99b16b">
   <link rel="stylesheet" href="../assets/css/depth.css?v=1f58955d">
-  <link rel="stylesheet" href="../assets/css/noir.css?v=6ea505e9">
+  <link rel="stylesheet" href="../assets/css/noir.css?v=d8343c35">
   <script>(function (d) { if (matchMedia("(prefers-reduced-motion: no-preference)").matches) d.classList.add("js-motion"); if (window.WebGL2RenderingContext) d.classList.add("gl"); })(document.documentElement);</script>
 
   <!--LD-JSON-->
@@ -902,6 +902,16 @@
           <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span data-i18n="z.cta1">راسلنا على واتساب</span></a>
           <a class="btn btn-ghost" href="#" data-mail=""><svg aria-hidden="true"><use href="#i-mail"></use></svg><span data-i18n="z.cta2">أرسل بريدًا إلكترونيًا</span></a>
         </div>
+        <form class="callback" id="callback" novalidate="" data-missing="اكتب اسمك ورقم هاتفك." data-done="وصلنا طلبك وسنتصل بك. رقم الطلب:" data-failed="لم يصل الطلب. راسلنا على واتساب." data-i18n-cb="">
+          <h3 data-i18n="cb.title">أو اترك رقمك ونتصل بك.</h3>
+          <div class="cb-fields">
+            <label><span data-i18n="cb.name">اسمك</span><input name="name" autocomplete="name" required="" maxlength="80"></label>
+            <label><span data-i18n="cb.phone">رقم الهاتف</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" required="" minlength="8" maxlength="30" pattern="[0-9+() .\-]{8,30}"></label>
+            <label><span data-i18n="cb.trade">نشاطك</span><select name="product"><option value="shop" data-i18n="cb.shop">بقالة أو محل</option><option value="cafe" data-i18n="cb.cafe">مقهى</option><option value="restaurant" data-i18n="cb.resto">مطعم</option></select></label>
+            <button class="btn btn-ghost" type="submit" data-i18n="cb.send">اتصلوا بي</button>
+          </div>
+          <p class="cb-msg" role="status"></p>
+        </form>
         <p class="contact-line" dir="ltr"><span dir="ltr" data-phone-text=""></span> · <span data-mail-text=""></span></p>
       </div>
     </section>
@@ -946,6 +956,7 @@
 
   <script src="../assets/js/main.js?v=559e1f96" defer=""></script>
   <script src="../assets/js/motion.js?v=d5672f85" defer=""></script>
+  <script src="../assets/js/track.js?v=45dfab89" defer=""></script>
   <script src="../assets/js/demo.js?v=f6b714de" defer=""></script>
   <script src="../assets/js/depth.js?v=d53b26d5" data-gl="../assets/js/scene.js?v=c140efe5" defer=""></script>
 

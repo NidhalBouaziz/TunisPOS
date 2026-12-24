@@ -1,5 +1,5 @@
 /* The order form of the English page (/#buy).
-   No server: the request is written into an email or a WhatsApp message that the visitor sends.
+   "Send my request" saves it (track.js); if that fails, it opens in the visitor's email app instead.
    The email subject starts with "TunisPOS order", which the owner's inbox check looks for. */
 (function () {
   'use strict';
@@ -93,25 +93,46 @@
     return ok;
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!check()) return;
-    var via = (e.submitter && e.submitter.value) || 'mail';
-    var c = contact();
-    text = compose();
-    var where = done.querySelector('[data-done-where]');
-    if (via === 'wa') {
-      window.open('https://wa.me/' + c.phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-      where.textContent = 'It opened in WhatsApp. Press Send there, and it reaches us.';
-    } else {
-      var subject = 'TunisPOS order: ' + NAMES[product().value] + ', ' + val('country');
-      location.href = 'mailto:' + c.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-      where.textContent = 'It opened in your email app. Press Send there, and it reaches us.';
-    }
+  var sent = '';
+  function save() {
+    if (sent) return Promise.resolve(sent);
+    if (!window.TunisPOSSales) return Promise.reject(new Error('no script'));
+    return window.TunisPOSSales.order({
+      product: product().value, tills: String(tills()), name: val('name'), email: val('email'), phone: form.querySelector('input[name="reach"]:checked').value === 'Email' ? '' : val('phone'),
+      business: val('business'), kind: val('kind'), country: val('country'), reach: form.querySelector('input[name="reach"]:checked').value, note: val('note')
+    }).then(function (ref) { sent = ref; return ref; });
+  }
+  function finish(title, where) {
+    done.querySelector('[data-done-title]').textContent = title;
+    done.querySelector('[data-done-where]').textContent = where;
     form.hidden = true;
     done.hidden = false;
     receipt.classList.add('sent');
     done.focus();
+  }
+  form.addEventListener('input', function () { sent = ''; });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!check()) return;
+    var via = (e.submitter && e.submitter.value) || 'send';
+    var c = contact();
+    text = compose();
+    if (via === 'wa') {
+      window.open('https://wa.me/' + c.phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      save().catch(function () {});
+      finish('Your request is in WhatsApp. Press Send.', 'It opened in WhatsApp. Press Send there, and it reaches us.');
+      return;
+    }
+    var buttons = form.querySelectorAll('button[type="submit"]');
+    buttons.forEach(function (b) { b.disabled = true; });
+    save().then(function (ref) {
+      finish('We have your request.', 'Your reference is ' + ref + '. We answer within one working day.');
+    }, function () {
+      var subject = 'TunisPOS order: ' + NAMES[product().value] + ', ' + val('country');
+      location.href = 'mailto:' + c.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      finish('Your request is ready. Press Send.', 'We could not save it from here, so it opened in your email app. Press Send there, and it reaches us. Nothing opened? Copy the text below.');
+    }).then(function () { buttons.forEach(function (b) { b.disabled = false; }); });
   });
 
   done.querySelector('[data-edit]').addEventListener('click', function () {

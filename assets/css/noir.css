@@ -192,3 +192,20 @@ html[lang="ar"] .sfax { letter-spacing: 0; font-size: .92rem; }
 .step-list li:last-child { background: linear-gradient(160deg, #221d13, #0e0c08); box-shadow: inset 0 0 0 1px var(--gold), 0 0 80px -30px rgba(201, 164, 106, .5); }
 .step-list li::before { color: var(--gold-2) !important; font-family: var(--f-mono); font-weight: 600; border: 0 !important; background: none !important; }
 .hardware .hw-scene { filter: saturate(.35) brightness(.95); }
+
+/* "Call me back" (French and Arabic pages) */
+.callback { width: 100%; max-width: 860px; margin-top: 44px; padding: 26px; border: 1px solid var(--gold-hair); border-radius: 22px; background: rgba(16, 17, 20, .82); text-align: start; }
+.callback h3 { font-size: 1.15rem; font-weight: 500; color: var(--ink); }
+.cb-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 14px; align-items: end; margin-top: 18px; }
+.cb-fields[hidden] { display: none; }
+.cb-fields label { display: block; min-width: 0; }
+.cb-fields label > span { display: block; margin-bottom: 6px; font-size: .88rem; color: var(--slate); }
+.cb-fields :is(input, select) { width: 100%; height: 54px; padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: #0B0B0D; color: var(--ink); font: inherit; font-size: 1rem; }
+html[lang="ar"] .cb-fields input[dir="ltr"] { text-align: right; }
+.cb-fields :is(input, select):focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.cb-fields [aria-invalid="true"] { border-color: #FF7A7A; }
+.final .cb-msg { margin: 0; max-width: none; font-size: 1rem; }
+.final .cb-msg:not(:empty) { margin-top: 14px; }
+.final .cb-msg[data-state="ok"] { color: var(--gold-2); }
+.final .cb-msg[data-state="bad"] { color: #FF9C9C; }
+@media (max-width: 860px) { .cb-fields { grid-template-columns: minmax(0, 1fr); } .cb-fields .btn { width: 100%; } .callback { padding: 20px; } }

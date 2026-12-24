@@ -180,6 +180,8 @@ function translate(doc) {
     const key = img.getAttribute('src').split('/').pop().replace('.png', '');
     if (ALT_AR[key] && img.getAttribute('alt')) img.setAttribute('alt', ALT_AR[key]);
   });
+  const cb = doc.querySelector('[data-i18n-cb]');
+  if (cb) ['missing', 'done', 'failed'].forEach((k) => cb.setAttribute('data-' + k, AR['cb.' + k]));
   const contact = doc.querySelector('.contact-line');
   if (contact) contact.setAttribute('dir', 'ltr');
 }

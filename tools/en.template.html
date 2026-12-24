@@ -287,10 +287,10 @@
             </div>
             <p class="order-error" role="alert" hidden>Fill in the boxes marked in red, then send again.</p>
             <div class="order-send">
-              <button class="btn btn-navy btn-auto" type="submit" value="mail"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Send by email</span></button>
+              <button class="btn btn-navy btn-auto" type="submit" value="send"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Send my request</span></button>
               <button class="btn btn-wa btn-auto" type="submit" value="wa"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Send by WhatsApp</span></button>
             </div>
-            <p class="order-fine">Your request opens in your email app or WhatsApp, ready to send. Never put card numbers in it. See the <a href="privacy">privacy notice</a> and the <a href="terms">terms of sale</a>.</p>
+            <p class="order-fine">Your request reaches us at once, and you pay nothing here. Never put card numbers in it. See the <a href="privacy">privacy notice</a> and the <a href="terms">terms of sale</a>.</p>
             <datalist id="countries-list"><option>United Kingdom</option><option>Ireland</option><option>Netherlands</option><option>Luxembourg</option><option>Finland</option><option>Estonia</option><option>Denmark</option><option>Switzerland</option><option>United States</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option></datalist>
           </form>
           <aside class="receipt-wrap" aria-label="Your quote so far">
@@ -308,15 +308,15 @@
             </div>
           </aside>
           <div class="order-done" id="order-done" tabindex="-1" hidden>
-            <h3>Your request is ready. Press Send.</h3>
-            <p data-done-where>It opened in your email app. Press Send there, and it reaches us.</p>
+            <h3 data-done-title>We have your request.</h3>
+            <p data-done-where></p>
             <ol>
               <li>We check that TunisPOS suits your country and your trade.</li>
               <li>You get a written quote by email, with the payment details, within one working day.</li>
               <li>We show you the till live, with a few of your own products, if you want to see it first.</li>
               <li>Once the payment has arrived, we install it with you by remote session.</li>
             </ol>
-            <p class="order-fallback">Nothing opened? Copy the text and send it to <span data-mail-text></span> or on WhatsApp to <span dir="ltr" data-phone-text></span>.</p>
+            <p class="order-fallback">Want to add something? Write to <span data-mail-text></span> or on WhatsApp to <span dir="ltr" data-phone-text></span>.</p>
             <div class="order-send">
               <button class="btn btn-line btn-auto" type="button" data-copy>Copy the text</button>
               <button class="link-btn" type="button" data-edit>Change my request</button>
@@ -462,6 +462,7 @@
 
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/track.js" defer></script>
   <script src="assets/js/order.js" defer></script>
   <script src="assets/js/depth.js" data-gl="assets/js/scene.js" defer></script>
 </body>
