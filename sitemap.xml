@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tunispos.bouaziznidhal.me/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/fr"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/ar"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://tunispos.bouaziznidhal.me/fr</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/fr"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/ar"/>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://tunispos.bouaziznidhal.me/ar</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/fr"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/ar"/>
@@ -29,41 +29,88 @@
   </url>
   <url>
     <loc>https://tunispos.bouaziznidhal.me/logiciel-caisse-cafe</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tunispos.bouaziznidhal.me/logiciel-caisse-restaurant</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/caisse-epicerie-arabe"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tunispos.bouaziznidhal.me/caisse-epicerie-arabe</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/caisse-epicerie-arabe"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tunispos.bouaziznidhal.me/prix-caisse-enregistreuse-tunisie</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tunispos.bouaziznidhal.me/arabic-english-epos</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/arabic-english-epos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/arabic-pos"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tunispos.bouaziznidhal.me/offline-pos-software</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/epos-one-off-payment</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/switch-pos-keep-products</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/pos-for-windows-pc</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/pos-for-windows-pc"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/caisse-pc-windows"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/caisse-pc-windows</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/pos-for-windows-pc"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/caisse-pc-windows"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/butcher-epos-by-weight</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/butcher-epos-by-weight"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/caisse-vente-au-poids"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/caisse-vente-au-poids</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/butcher-epos-by-weight"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/caisse-vente-au-poids"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/arabic-pos</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/arabic-english-epos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/arabic-pos"/>
     <priority>0.8</priority>
   </url>
 </urlset>

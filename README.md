@@ -1,9 +1,9 @@
 # TunisPOS website
 
-Marketing site for TunisPOS, the point-of-sale software for Tunisian cafés, restaurants and grocery stores.
-Live: https://tunispos.vercel.app
+Marketing site for TunisPOS, the point-of-sale software for cafés, restaurants and shops, in Tunisia (dinars) and abroad (euros).
+Live: https://tunispos.bouaziznidhal.me (the old tunispos.vercel.app redirects there)
 
-Static HTML, CSS and JavaScript, hosted on Vercel. Every push to `main` redeploys it, and also a copy on GitHub Pages (https://nidhalbouaziz.github.io/TunisPOS/) that names the Vercel address as the original.
+Static HTML, CSS and JavaScript, hosted on Vercel. Every push to `main` redeploys it, and also a copy on GitHub Pages (https://nidhalbouaziz.github.io/TunisPOS/) that names the live address as the original.
 
 ## Pages
 
@@ -15,6 +15,11 @@ Static HTML, CSS and JavaScript, hosted on Vercel. Every push to `main` redeploy
 | `/privacy`, `/terms`, `/thank-you`, `/confidentialite` | Legal pages in English and French and the page after a card payment, written by hand; the build only refreshes their file versions. Their layout is the `.legal-*` part of `noir.css` |
 | `/thank-you` | Where a buyer lands after paying by card, not indexed (`thank-you.html`) |
 | `/arabic-english-epos/`, `/offline-pos-software/` | English landing pages (`pages.mjs`, `heroImg` changes the screen in the hero) |
+| `/epos-one-off-payment/` | For the United Kingdom: its till to try sells in pounds (`money: 'gbp'`) |
+| `/switch-pos-keep-products/` | For a shop that leaves Loyverse, Square or another monthly till. What it promises is what the program's import does since 1.0.32: sizes, goods by weight, VAT, stock |
+| `/butcher-epos-by-weight/`, `/caisse-vente-au-poids/` | For butchers, nut and spice shops: by weight, by amount, scale labels. The till is not wired to a scale, and the page says so |
+| `/pos-for-windows-pc/`, `/caisse-pc-windows/` | For people who search "Loyverse for PC": what works on a computer, and TunisPOS. What they say of Loyverse and Square was read on their sites on 2026-12-25 |
+| `/arabic-pos/` | For Arab shops outside Tunisia, in euros: the English template with the words of `tools/i18n-ar-abroad.json` (`from: 'en'`). Its text is standard Arabic, not Tunisian. The build stops and lists what is missing when an English sentence changed |
 | `/caisse-epicerie-arabe/` | Arabic landing page for grocers, twin of `/logiciel-caisse-epicerie/` |
 | `/prix-caisse-enregistreuse-tunisie/` | What a till costs in Tunisia. Hardware prices read online on 2026-12-24: read them again before changing the date |
 | `/logiciel-caisse-cafe/` | Café landing page |
@@ -33,10 +38,15 @@ node build.mjs
 
 - `tools/template.html`: the page, in French
 - `tools/i18n-ar.json`: the Arabic text, by `data-i18n` key
-- `tools/pages.mjs`: titles, descriptions, headlines and articles of each page. `articleFirst: true` puts the article right after the opening; `heroImg` is also what the 3D till shows on its screen
-- `tools/build.mjs`: writes the pages, SEO tags, structured data (JSON-LD), `sitemap.xml` and cache-busting fingerprints
+- `tools/pages.mjs`: titles, descriptions, headlines and articles of each page. `articleFirst: true` puts the article right after the opening; `heroImg` is also what the 3D till shows on its screen; a French page takes the till of its `trade` or `tab`
+- `tools/og.cjs`: the picture a shared link shows, one for each page, in `assets/img/share/`. Run it after a change of a title or a screenshot: `node tools/og.cjs [page path]`
+- `tools/build.mjs`: writes the pages, SEO tags, structured data (JSON-LD), `sitemap.xml`, `llms.txt` (the facts for AI assistants) and cache-busting fingerprints
 
 After a push is live, `node tools/indexnow.mjs` tells Bing and the search engines that share its list which pages changed. Google needs Search Console instead.
+
+## Logo
+
+The cart in a ring of gold light. One script draws it everywhere (website, program, setup, sales room): `node tools/release/build-brand-assets.cjs --web <this folder>` in the program's repository. Here it writes `assets/img/logo.svg` (no tile, for dark grounds), `icon.svg`, `apple-touch-icon.png`, `logo-512.png` and `favicon.ico`. Never edit these files by hand.
 
 ## Other files
 

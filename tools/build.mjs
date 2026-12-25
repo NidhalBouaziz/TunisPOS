@@ -20,6 +20,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const template = readFileSync(join(here, 'template.html'), 'utf8');
 const enTemplate = readFileSync(join(here, 'en.template.html'), 'utf8');
 const AR = JSON.parse(readFileSync(join(here, 'i18n-ar.json'), 'utf8'));
+const AR_ABROAD = JSON.parse(readFileSync(join(here, 'i18n-ar-abroad.json'), 'utf8'));
 const { pages, articles } = await import('./pages.mjs');
 
 const PRICES = [
@@ -61,20 +62,23 @@ function reel(p) {
 const SCREENS = ['cafe-caisse', 'tables', 'epicerie-caisse', 'imprimantes', 'carte-restaurant', 'catalogue', 'ventes-serveur'];
 const ALT_AR = {
   'cafe-caisse': 'صندوق TunisPOS في وضع المقهى: مشروبات مثبّتة بأسعارها بالدينار',
-  tables: 'مخطط القاعة: الطاولة T5 مشغولة من النادل سامي، 21,000 دينار',
-  'epicerie-arabe': 'صندوق البقالة بالعربية مع سلة بقيمة 30,350 دينار',
+  tables: 'مخطط القاعة: ثلاث طاولات مشغولة، مع النادل والمدة والمبلغ لكل واحدة',
+  'epicerie-arabe': 'صندوق البقالة بالعربية مع سلة بقيمة 18,500 دينار، منها 250 غ من اللوز',
   imprimantes: 'صفحة الطابعات: طابعة المطبخ وطابعة البار، وأي عائلة تذهب إلى أي قسم',
-  'carte-restaurant': 'صفحة المطعم: 39 طبقًا من القائمة محمّلة',
-  catalogue: 'تحميل الكتالوج: 2 934 منتجًا مضافًا وقائمة خطوات الانطلاق',
+  'carte-restaurant': 'صندوق المطعم: أطباق القائمة بصورها وعملية بيع بقيمة 27,000 دينار',
+  catalogue: 'استيراد قائمة مزوّد: 370 منتجًا من 371 مرتّبة في 8 عائلات',
   'ventes-serveur': 'تقرير المبيعات حسب النادل ليوم واحد'
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// The picture a link shows on WhatsApp, Facebook and the rest: one for each page, drawn by tools/og.cjs.
+const share = (p) => `assets/img/share/${p.path.replace(/\/$/, '') || 'home'}.jpg`;
+
 function headTags(p) {
   const url = pub(p.path);
-  const locale = p.lang === 'ar' ? 'ar_TN' : p.lang === 'en' ? 'en_GB' : 'fr_TN';
-  const altLocale = p.lang === 'fr' ? 'ar_TN' : 'fr_TN';
+  const locale = p.from ? 'ar_AR' : p.lang === 'ar' ? 'ar_TN' : p.lang === 'en' ? 'en_GB' : 'fr_TN';
+  const altLocale = p.from ? 'en_GB' : p.lang === 'fr' ? 'ar_TN' : 'fr_TN';
   const alternates = p.hreflang
     ? `
   <link rel="alternate" hreflang="en" href="${BASE}">
@@ -94,14 +98,14 @@ function headTags(p) {
   <meta property="og:title" content="${esc(p.ogTitle || p.title)}">
   <meta property="og:description" content="${esc(p.description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${BASE}assets/img/og.png">
+  <meta property="og:image" content="${BASE}${share(p)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(p.lang === 'ar' ? 'صندوق TunisPOS يحسب حتى المليم' : p.lang === 'en' ? 'TunisPOS, point of sale' : 'TunisPOS, la caisse qui compte en millimes')}">
+  <meta property="og:image:alt" content="${esc('TunisPOS: ' + (p.h1 || (p.lang === 'ar' ? 'الصندوق الذي يحسب حتى المليم' : p.lang === 'en' ? 'Every cent. Every sale.' : 'La caisse qui compte en millimes')))}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(p.ogTitle || p.title)}">
   <meta name="twitter:description" content="${esc(p.description)}">
-  <meta name="twitter:image" content="${BASE}assets/img/og.png">`;
+  <meta name="twitter:image" content="${BASE}${share(p)}">`;
 }
 
 function jsonLd(p, doc) {
@@ -111,7 +115,7 @@ function jsonLd(p, doc) {
     '@id': BASE + '#org',
     name: 'TunisPOS',
     url: BASE,
-    logo: BASE + 'assets/img/apple-touch-icon.png',
+    logo: BASE + 'assets/img/logo-512.png',
     slogan: 'Smart Retail. Tunisian Touch.',
     email: 'contact@bouaziznidhal.me',
     areaServed: { '@type': 'Country', name: 'Tunisie' },
@@ -133,7 +137,7 @@ function jsonLd(p, doc) {
     operatingSystem: 'Windows 10, Windows 11',
     inLanguage: ['fr', 'ar', 'en'],
     description: 'Logiciel de caisse pour cafés, restaurants et épiceries en Tunisie : tables et serveurs, ticket cuisine, code-barres et stock, en dinars à trois décimales, sans internet.',
-    screenshot: SCREENS.map((s) => BASE + 'assets/img/screens/' + s + '.png'),
+    screenshot: SCREENS.map((s) => BASE + 'assets/img/screens/' + s + '.webp'),
     featureList: ['Plan de salle et serveurs', 'Ticket bar et ticket cuisine', 'Addition partagée', 'Code-barres et vente au kilo', 'Import Excel', 'Étiquettes EAN-13', 'Inventaire et dates de péremption', 'Interface en français, arabe et anglais', 'Fonctionne sans internet'],
     publisher: { '@id': BASE + '#org' },
     offers: PRICES.map((o) => ({
@@ -147,12 +151,14 @@ function jsonLd(p, doc) {
       seller: { '@id': BASE + '#org' }
     }))
   };
-  if (p.lang === 'en') {
+  if (p.lang === 'en' || p.from === 'en') {
     delete org.areaServed;
     org.contactPoint.areaServed = undefined;
+    website.inLanguage = ['en', 'ar', 'fr'];
     org.contactPoint.availableLanguage = ['English', 'French', 'Arabic'];
     software.description = 'Offline point-of-sale software for cafés, restaurants and small shops: tables, kitchen tickets, barcodes and stock, in English, French and Arabic.';
-    software.screenshot = ['en-till', 'en-pay', 'en-shift', 'en-bytill'].map((s) => BASE + 'assets/img/screens/' + s + '.png');
+    if (p.from) software.description = 'برنامج كاشير يعمل بدون إنترنت للمتاجر والمقاهي والمطاعم: باركود وبيع بالوزن ومخزون وطاولات وطلبات مطبخ، بالعربية والإنجليزية والفرنسية.';
+    software.screenshot = ['en-till', 'en-pay', 'en-shift', 'en-bytill'].map((s) => BASE + 'assets/img/screens/' + s + '.webp');
     software.featureList = ['Works offline', 'Table plan and waiters', 'Bar and kitchen tickets', 'Split bills', 'Barcodes and sale by weight', 'Excel import', 'English, French and Arabic'];
     software.offers = EUR_PRICES.map((o) => ({ '@type': 'Offer', name: o.name, price: o.price, priceCurrency: 'EUR', description: 'One payment for one till, with remote help for the installation. Hardware not included.', availability: 'https://schema.org/InStock', url: BASE + '#prices', seller: { '@id': BASE + '#org' } }));
   }
@@ -165,7 +171,7 @@ function jsonLd(p, doc) {
     inLanguage: p.lang,
     isPartOf: { '@id': BASE + '#website' },
     about: { '@id': BASE + '#software' },
-    primaryImageOfPage: BASE + 'assets/img/og.png'
+    primaryImageOfPage: BASE + share(p)
   };
   const faq = {
     '@type': 'FAQPage',
@@ -189,7 +195,7 @@ function jsonLd(p, doc) {
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumb',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: HOME[p.lang].name, item: pub(HOME[p.lang].path) },
+        { '@type': 'ListItem', position: 1, name: homeOf(p).name, item: pub(homeOf(p).path) },
         { '@type': 'ListItem', position: 2, name: p.crumb, item: url }
       ]
     });
@@ -198,6 +204,7 @@ function jsonLd(p, doc) {
 }
 
 // Breadcrumbs of the landing pages
+const homeOf = (p) => (p.from ? { ...HOME.ar, path: '' } : HOME[p.lang]); // the Arabic page for abroad belongs to the English home page
 const HOME = { fr: { name: 'Accueil', path: 'fr/', aria: "Fil d'Ariane" }, ar: { name: 'الصفحة الرئيسية', path: 'ar/', aria: 'مسار الصفحة' }, en: { name: 'Home', path: '', aria: 'Breadcrumb' } };
 
 function translate(doc) {
@@ -210,13 +217,32 @@ function translate(doc) {
   set('.lightbox', 'aria-label', 'لقطة شاشة مكبّرة');
   set('.hero-visual', 'aria-label', AR['hero.visual']);
   doc.querySelectorAll('img[src*="screens/"]').forEach((img) => {
-    const key = img.getAttribute('src').split('/').pop().replace('.png', '');
+    const key = img.getAttribute('src').split('/').pop().replace('.webp', '');
     if (ALT_AR[key] && img.getAttribute('alt')) img.setAttribute('alt', ALT_AR[key]);
   });
   const cb = doc.querySelector('[data-i18n-cb]');
   if (cb) ['missing', 'done', 'failed'].forEach((k) => cb.setAttribute('data-' + k, AR['cb.' + k]));
   const contact = doc.querySelector('.contact-line');
   if (contact) contact.setAttribute('dir', 'ltr');
+}
+
+// The English page in Arabic, for shops abroad: every sentence and label must be in i18n-ar-abroad.json, or the build stops.
+function translateAbroad(doc) {
+  const missing = new Set(), clean = (s) => s.trim().replace(/\s+/g, ' ');
+  const say = (text) => { const v = AR_ABROAD[clean(text)]; if (v === undefined) missing.add(clean(text)); return v ?? text; };
+  const walk = (el) => {
+    if (['SCRIPT', 'STYLE', 'SVG'].includes(el.tagName.toUpperCase()) || el.closest('.seo-copy, .reel')) return; // these two are written in Arabic already
+    if ([...el.childNodes].some((n) => n.nodeType === 3 && /\p{L}/u.test(n.textContent))) {
+      if (el.tagName === 'OPTION' && el.closest('select') && el.value !== '') el.setAttribute('value', el.value); // the order arrives in English
+      el.innerHTML = say(el.innerHTML);
+    } else [...el.children].forEach(walk);
+  };
+  walk(doc.body);
+  doc.body.querySelectorAll('[aria-label],[alt],[placeholder]').forEach((el) => ['aria-label', 'alt', 'placeholder'].forEach((a) => { const v = el.getAttribute(a); if (v && /[a-z]{2}/i.test(v) && !el.closest('.seo-copy, .reel')) el.setAttribute(a, say(v)); }));
+  if (missing.size) throw new Error('i18n-ar-abroad.json lacks:\n' + [...missing].join('\n'));
+  const bar = doc.querySelector('.tn-bar');
+  bar.setAttribute('lang', 'ar');
+  doc.documentElement.setAttribute('data-money', 'eur'); // the till to try counts in euros
 }
 
 function preselect(doc, trade) {
@@ -249,18 +275,19 @@ function fingerprint(doc) {
 }
 
 function rebase(doc) {
-  const local = /^(assets\/|logiciel-caisse-|caisse-epicerie-|prix-caisse-|arabic-english-|offline-pos-|(?:privacy|confidentialite)(?:$|#)|terms$|ar\/|fr\/|site\.webmanifest)/;
+  const folders = pages.map((p) => p.path).filter(Boolean);
+  const local = (v) => /^(assets\/|favicon\.ico|site\.webmanifest|(?:privacy|confidentialite|terms)(?:$|#))/.test(v) || folders.some((f) => v === f || v.startsWith(f + '#'));
   const attrs = ['href', 'src', 'poster', 'data-src', 'data-full', 'data-gl'];
   doc.querySelectorAll(attrs.map((a) => `[${a}]`).join()).forEach((el) => {
     attrs.forEach((a) => {
       const v = el.getAttribute(a);
-      if (v && local.test(v)) el.setAttribute(a, '../' + v);
+      if (v && local(v)) el.setAttribute(a, '../' + v);
     });
   });
 }
 
 for (const p of pages) {
-  let html = (p.lang === 'en' ? enTemplate : template)
+  let html = ((p.from || p.lang) === 'en' ? enTemplate : template)
     .replace('<!--SEO-HEAD-->', headTags(p))
     .replace('<!--REEL-->', () => reel(p))
     .replace('<!--SEO-ARTICLE-->', () => (p.article && !p.articleFirst ? articles[p.article] : ''));
@@ -270,18 +297,25 @@ for (const p of pages) {
   root.setAttribute('lang', p.lang);
   root.setAttribute('dir', p.lang === 'ar' ? 'rtl' : 'ltr');
 
-  if (p.lang === 'ar') translate(doc);
+  if (p.from) translateAbroad(doc); else if (p.lang === 'ar') translate(doc);
   // Arabic text uses its own font file: fetch it early, like the Latin one in the template.
   if (p.lang === 'ar') doc.querySelector('link[rel="preload"][as="font"]').insertAdjacentHTML('afterend', '\n  <link rel="preload" href="assets/fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>');
   if (p.h1) doc.querySelector('.hero-copy h1').textContent = p.h1;
+  if (p.money === 'gbp') {
+    doc.documentElement.setAttribute('data-money', 'gbp');
+    doc.querySelectorAll('#try .demo-total, #try .demo-pp-amount').forEach((el) => { el.textContent = '£0.00'; });
+  }
   if (p.lede) doc.querySelector('.hero .lede').textContent = p.lede;
-  if (p.trade) preselect(doc, p.trade);
+  if (p.trade || p.tab) preselect(doc, p.trade || p.tab);
+  // The till in the hero is the one of the page's trade (Arabic pages show the Arabic grocery).
+  const heroTill = p.lang === 'fr' && { restaurant: 'carte-restaurant', epicerie: 'epicerie-caisse' }[p.trade || p.tab];
+  if (heroTill) doc.querySelector('.hero-visual').setAttribute('data-screen', heroTill);
   // A guide answers first: its text comes right after the headline, before the 3D scene.
   if (p.articleFirst) doc.querySelector('section.hero').insertAdjacentHTML('afterend', '\n\n    ' + articles[p.article]);
   if (p.crumb) {
     const nav = doc.createElement('nav');
     nav.className = 'crumbs';
-    const home = HOME[p.lang];
+    const home = homeOf(p);
     nav.setAttribute('aria-label', home.aria);
     nav.innerHTML = `<a href="../${home.path}">${home.name}</a> <span aria-hidden="true">${p.lang === 'ar' ? '‹' : '›'}</span> <span aria-current="page">${esc(p.crumb)}</span>`;
     const copy = doc.querySelector('.hero-copy');
@@ -294,11 +328,15 @@ for (const p of pages) {
   if (p.heroImg) { const img = doc.querySelector('.en-screen img'); img.setAttribute('src', p.heroImg.src); img.setAttribute('alt', p.heroImg.alt); }
   if (filmOf(p)) doc.querySelector('.hero-note').insertAdjacentHTML('beforeend', ` <a class="to-reel" href="#reel">${REEL[p.lang].note}</a>`);
   // Arabic pages lead to the Arabic grocery page.
-  if (p.lang === 'ar') doc.querySelectorAll('a[href="logiciel-caisse-epicerie/"]').forEach((a) => { a.setAttribute('href', 'caisse-epicerie-arabe/'); if (p.path === 'caisse-epicerie-arabe/') a.setAttribute('aria-current', 'page'); });
+  if (p.lang === 'ar' && !p.from) doc.querySelectorAll('a[href="logiciel-caisse-epicerie/"]').forEach((a) => { a.setAttribute('href', 'caisse-epicerie-arabe/'); if (p.path === 'caisse-epicerie-arabe/') a.setAttribute('aria-current', 'page'); });
 
   // Language link: French pages lead to the Arabic page and back (the English page has its own links).
-  const langLink = doc.querySelector('[data-lang-link]');
-  if (p.lang === 'ar') {
+  const langLink = doc.querySelector('[data-lang-link]') || doc.querySelector('.nav .lang-btn');
+  if (p.from) {
+    langLink.setAttribute('hreflang', 'en');
+    langLink.setAttribute('lang', 'en');
+    langLink.textContent = 'English';
+  } else if (p.lang === 'ar') {
     langLink.setAttribute('href', 'fr/');
     langLink.setAttribute('hreflang', 'fr');
     langLink.setAttribute('lang', 'fr');
@@ -306,7 +344,12 @@ for (const p of pages) {
   }
   // A page that exists in both languages leads straight to its twin.
   const twin = p.alts && p.alts.find(([l]) => l !== p.lang);
-  if (twin) langLink.setAttribute('href', twin[1]);
+  if (twin) {
+    langLink.setAttribute('href', twin[1]);
+    langLink.setAttribute('hreflang', twin[0]);
+    langLink.setAttribute('lang', twin[0]);
+    langLink.textContent = { en: 'English', fr: 'Français', ar: 'العربية' }[twin[0]];
+  }
   fingerprint(doc);
   if (p.path) rebase(doc);
 
@@ -347,3 +390,38 @@ Sitemap: ${BASE}sitemap.xml
 `);
 writeFileSync(join(site, '404.html'), readFileSync(join(here, '404.template.html'), 'utf8').replaceAll('{{BASE}}', BASE));
 console.log('robots.txt, 404.html');
+
+// llms.txt: the facts an AI assistant needs to answer "which till?", from the same prices, countries and pages as the site.
+const abroad = readFileSync(join(here, 'en.template.html'), 'utf8').split('id="countries"')[1].split('</section>')[0];
+const countries = [...abroad.matchAll(/<h3>([^<]+)<\/h3>\s*<p>([^<]+)<\/p>/g)].map(([, h, t]) => `- ${h}: ${t}`);
+if (countries.length !== 3) throw new Error('llms.txt: the country list of the English page has changed shape');
+const listed = (lang) => pages.filter((p) => p.lang === lang).map((p) => `- [${p.title.replace(' | TunisPOS', '')}](${pub(p.path)}): ${p.description}`).join('\n');
+writeFileSync(join(site, 'llms.txt'), `# TunisPOS
+
+> Point-of-sale software for the shop's own Windows 10 or 11 PC. It sells, prints and closes a shift without internet, in English, French and Arabic. One payment for one till, no subscription.
+
+- For: grocers, butchers and other food shops, small shops, cafés and restaurants.
+- Runs on: a PC with 64-bit Windows 10 or 11. Not on an iPad, a phone or a Mac.
+- Currencies: euro, pound sterling, US dollar and Tunisian dinar, chosen during the setup.
+- Does: barcode scanner, receipt printer, cash drawer, several tills in one shop, sale by weight or by amount, scale labels, stock and expiry dates, sales paid in part with the rest later, shelf labels, tables and kitchen tickets, a cash count for each cashier at the end of the shift, product lists from Excel, Loyverse or Square.
+- Price outside Tunisia, one till, with remote help for the installation, hardware not included: ${EUR_PRICES.map((o) => o.name.replace('TunisPOS ', '') + ' €' + o.price).join(', ')}.
+- Price in Tunisia, one till, installation and training included: ${PRICES.map((o) => o.name.replace('TunisPOS ', '') + ' ' + o.price + ' DT').join(', ')}.
+- Order, or ask for a free live demo: ${BASE}#buy or WhatsApp +216 46 298 360. No free trial download.
+
+## Countries
+
+${countries.join('\n')}
+
+## In English
+
+${listed('en')}
+
+## En français
+
+${listed('fr')}
+
+## بالعربية
+
+${listed('ar')}
+`);
+console.log('llms.txt');

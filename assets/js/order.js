@@ -10,6 +10,18 @@
   var error = form.querySelector('.order-error');
   var phoneField = form.querySelector('[data-phone-field]');
   var NAMES = { shop: 'Shop', cafe: 'Café', restaurant: 'Restaurant' };
+  // What the visitor reads. The order itself always reaches us in English.
+  var AR = document.documentElement.lang === 'ar';
+  var SHOWN = AR ? { shop: 'متجر', cafe: 'مقهى', restaurant: 'مطعم' } : NAMES;
+  var T = AR ? {
+    till: '، كاشير واحد', more: function (n) { return n === 1 ? 'كاشير إضافي' : 'أجهزة كاشير إضافية: ' + n; }, quote: ' + عرض سعر', who: 'إلى: ', you: 'محلك',
+    wa: ['طلبك في واتساب. اضغط إرسال.', 'فُتح في واتساب. اضغط إرسال هناك، فيصلنا.'], got: 'وصلنا طلبك.', ref: function (r) { return 'رقم طلبك ' + r + '. نرد خلال يوم عمل واحد.'; },
+    mail: ['طلبك جاهز. اضغط إرسال.', 'لم نستطع حفظه من هنا، ففُتح في تطبيق البريد. اضغط إرسال هناك، فيصلنا. لم يُفتح شيء؟ انسخ النص أدناه.'], copied: 'تم النسخ', copy: 'انسخ هذا النص:'
+  } : {
+    till: ', 1 till', more: function (n) { return n + ' more till' + (n > 1 ? 's' : ''); }, quote: ' + quote', who: 'For: ', you: 'your business',
+    wa: ['Your request is in WhatsApp. Press Send.', 'It opened in WhatsApp. Press Send there, and it reaches us.'], got: 'We have your request.', ref: function (r) { return 'Your reference is ' + r + '. We answer within one working day.'; },
+    mail: ['Your request is ready. Press Send.', 'We could not save it from here, so it opened in your email app. Press Send there, and it reaches us. Nothing opened? Copy the text below.'], copied: 'Copied', copy: 'Copy this text:'
+  };
   var text = '';
 
   function contact() { return window.TunisPOSContact || {}; }
@@ -31,7 +43,7 @@
     var p = product();
     var n = tills();
     var price = Number(p.dataset.price);
-    var line = 'TunisPOS ' + NAMES[p.value] + ', 1 till';
+    var line = 'TunisPOS ' + SHOWN[p.value] + T.till;
     var row = receipt.querySelector('[data-r="product"]');
     row.firstElementChild.textContent = line;
     row.lastElementChild.textContent = money(price);
@@ -39,11 +51,11 @@
     var extra = receipt.querySelector('[data-r="extra"]');
     var wasHidden = extra.hidden;
     extra.hidden = n < 2;
-    extra.firstElementChild.textContent = (n - 1) + ' more till' + (n > 2 ? 's' : '');
+    extra.firstElementChild.textContent = T.more(n - 1);
     if (wasHidden && !extra.hidden) bump(extra);
-    set('total', money(price) + (n > 1 ? ' + quote' : ''));
+    set('total', money(price) + (n > 1 ? T.quote : ''));
     var who = [val('business'), val('country')].filter(Boolean).join(', ');
-    set('for', 'For: ' + (who || 'your business'));
+    set('for', T.who + (who || T.you));
     var reach = form.querySelector('input[name="reach"]:checked').value;
     phoneField.hidden = reach === 'Email';
     form.elements.phone.required = reach !== 'Email';
@@ -73,6 +85,7 @@
       'Business: ' + val('business'),
       'Kind of business: ' + val('kind'),
       'Country: ' + val('country'),
+      'Page: ' + location.pathname + (AR ? ' (Arabic)' : ''),
       'Reply by: ' + form.querySelector('input[name="reach"]:checked').value + (val('phone') ? ' (' + val('phone') + ')' : '')
     ];
     if (val('note')) lines.push('', 'More: ' + val('note'));
@@ -121,17 +134,17 @@
     if (via === 'wa') {
       window.open('https://wa.me/' + c.phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
       save().catch(function () {});
-      finish('Your request is in WhatsApp. Press Send.', 'It opened in WhatsApp. Press Send there, and it reaches us.');
+      finish(T.wa[0], T.wa[1]);
       return;
     }
     var buttons = form.querySelectorAll('button[type="submit"]');
     buttons.forEach(function (b) { b.disabled = true; });
     save().then(function (ref) {
-      finish('We have your request.', 'Your reference is ' + ref + '. We answer within one working day.');
+      finish(T.got, T.ref(ref));
     }, function () {
       var subject = 'TunisPOS order: ' + NAMES[product().value] + ', ' + val('country');
       location.href = 'mailto:' + c.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-      finish('Your request is ready. Press Send.', 'We could not save it from here, so it opened in your email app. Press Send there, and it reaches us. Nothing opened? Copy the text below.');
+      finish(T.mail[0], T.mail[1]);
     }).then(function () { buttons.forEach(function (b) { b.disabled = false; }); });
   });
 
@@ -147,9 +160,9 @@
     var c = contact();
     var full = text + '\n\nSend to: ' + c.email + ' or WhatsApp ' + c.phoneDisplay;
     (navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject()).then(function () {
-      b.textContent = 'Copied';
+      b.textContent = T.copied;
     }, function () {
-      window.prompt('Copy this text:', full);
+      window.prompt(T.copy, full);
     });
   });
 

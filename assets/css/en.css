@@ -83,6 +83,9 @@
 .r-total b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
 .r-for { color: var(--slate); font-size: .85rem; overflow-wrap: anywhere; }
 .r-foot { margin-top: 14px; text-align: center; font-size: .8rem; color: var(--slate); }
+/* The Arabic page for shops abroad: the quote reads right to left. */
+html[lang="ar"] #receipt { direction: rtl; font-family: "Readex Pro", Tahoma, sans-serif; line-height: 1.7; }
+html[lang="ar"] #receipt .r-total b { font-size: 1.15rem; white-space: nowrap; }
 
 /* ---------- Paying ---------- */
 .pay { background: var(--paper); }

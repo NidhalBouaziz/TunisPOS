@@ -262,6 +262,7 @@ html[lang="ar"] .cb-fields input[dir="ltr"] { text-align: right; }
 .calc input:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 4px; border-radius: 8px; }
 .seo-body .calc-out { margin: 0; font-size: 1.1rem; }
 .calc-out b { color: var(--gold-2); font-weight: 600; white-space: nowrap; }
+.seo-body .seo-fine { margin-top: 26px; font-size: .9rem; color: var(--slate); }
 .footer-links a[aria-current] { color: var(--gold-2); }
 @media (max-width: 420px) { .cost td { padding-inline-start: 12px; } .cost th span { font-size: .9rem; } }
 
@@ -270,6 +271,8 @@ html[lang="ar"] .cb-fields input[dir="ltr"] { text-align: right; }
 .legal-top { border-bottom: 1px solid var(--gold-hair); }
 .legal-top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
 .legal-top .brand { color: #fff; }
+.brand b { color: var(--gold-2); }
+.nav .brand img { margin-block: -4px; }
 .legal-back { text-align: end; }
 @media (max-width: 420px) { .legal-back { font-size: .86rem; white-space: nowrap; } }
 .legal { flex: 1; max-width: 800px; padding-block: clamp(48px, 9vw, 104px) 80px; }

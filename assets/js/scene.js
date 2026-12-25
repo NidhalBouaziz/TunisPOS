@@ -35,7 +35,7 @@ if (!CALM) {
 
 /* ---------- Words for the textures drawn on the objects ---------- */
 const TXT = {
-  en: { shop: 'YOUR CAFÉ', no: 'Receipt 0042', items: [['Croissant x2', '2.60'], ['Flat white', '2.80'], ['Espresso x2', '4.70']], total: ['TOTAL', '€10.10'], bye: 'Thank you', toast: ['Olive oil 1 L', '€8.90'], paid: 'PAID', kg: '0.452 kg' },
+  en: { shop: 'YOUR CAFÉ', no: 'Receipt 0042', items: [['Espresso x2', '4.40'], ['Latte', '3.40'], ['Croissant', '1.80']], total: ['TOTAL', '€9.60'], bye: 'Thank you', toast: ['Olive oil 1 L', '€8.90'], paid: 'PAID', kg: '0.452 kg' },
   fr: { shop: 'VOTRE COMMERCE', no: 'Ticket n° 0042', items: [['Café express x2', '3,000'], ['Croissant', '1,200'], ["Huile d'olive 1 L", '18,500']], total: ['TOTAL', '22,700 DT'], bye: 'Merci de votre visite', toast: ["Huile d'olive 1 L", '18,500 DT'], paid: 'PAYÉ', kg: '0,452 kg' },
   ar: { shop: 'محلّك', no: 'تذكرة رقم 0042', items: [['قهوة ×2', '3.000'], ['كرواسون', '1.200'], ['زيت زيتون 1 ل', '18.500']], total: ['المجموع', '22.700 DT'], bye: 'شكرًا لزيارتكم', toast: ['زيت زيتون 1 ل', '18.500 DT'], paid: 'مدفوع', kg: '0.452 kg' }
 }[LANG] || null;
@@ -142,8 +142,8 @@ async function startFilm(zone, film) {
   const screen = at(new Mesh(new PlaneGeometry(1.5, 0.844), screenMat), 0, 0.03, 0.0434); head.add(screen);
   // dark glass over the screen: a little reflection of the room, deeper blacks
   head.add(at(new Mesh(new PlaneGeometry(1.5, 0.844), new MeshPhysicalMaterial({ color: 0x000000, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.16, clearcoat: 1, envMapIntensity: 2.5, depthWrite: false })), 0, 0.03, 0.0438));
-  const own = document.querySelector('.en-screen img'); // a page may bring its own screen, for example the till in Arabic
-  const src = own ? own.src : new URL('../img/screens/' + ({ fr: 'cafe-caisse.png', ar: 'epicerie-arabe.png' }[LANG] || 'en-till.png'), import.meta.url).href;
+  const own = document.querySelector('.en-screen img'), named = document.querySelector('.hero-visual[data-screen]'); // a page may bring its own screen: the till in Arabic, the till of its trade
+  const src = own ? own.src : new URL('../img/screens/' + (named ? named.dataset.screen : { fr: 'cafe-caisse', ar: 'epicerie-arabe' }[LANG] || 'en-till') + '.webp', import.meta.url).href;
   new TextureLoader().load(src, (t) => { t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.minFilter = LinearMipmapLinearFilter; screenMat.map = t; screenMat.needsUpdate = true; });
   const overlay = (w, h, tex, x, y) => { const m = at(new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, toneMapped: false, depthWrite: false })), x, y, 0.046); head.add(m); return m; };
   const toast = overlay(0.74, 0.185, canvasTex(512, 128, (g, w, h) => {

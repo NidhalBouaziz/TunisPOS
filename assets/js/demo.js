@@ -9,7 +9,8 @@
 
   var root = document.documentElement;
   var lang = root.lang === 'ar' || root.lang === 'en' ? root.lang : 'fr';
-  var EUR = lang === 'en';
+  var EUR = lang === 'en' || root.dataset.money === 'eur'; // two decimals; the Arabic page for shops abroad counts in euros too
+  var SIGN = root.dataset.money === 'gbp' ? '£' : '€';       // the page for the United Kingdom sells in pounds
   var motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var T = {
@@ -54,36 +55,36 @@
   // Prices are examples. kg items add a weighed quantity in grams.
   var CATALOG = EUR ? {
     cafe: [
-      { id: 'espresso', n: 'Espresso', p: 2350, i: 'cup', c: '#6b3f1d' },
-      { id: 'flat', n: 'Flat white', p: 2800, i: 'cup', c: '#6b3f1d' },
-      { id: 'cappuccino', n: 'Cappuccino', p: 3100, i: 'cup', c: '#6b3f1d' },
-      { id: 'americano', n: 'Americano', p: 2600, i: 'cup', c: '#6b3f1d' },
-      { id: 'tea', n: 'Mint tea', p: 2200, i: 'glass', c: '#2f6b3a', f: '#cfe8c9' },
-      { id: 'lemonade', n: 'Lemonade', p: 3200, i: 'glass', c: '#8a6a00', f: '#fbe7a1' },
-      { id: 'orange', n: 'Fresh orange juice', p: 3900, i: 'glass', c: '#a3480c', f: '#ffcf99' },
-      { id: 'water', n: 'Water 0.5 L', p: 1500, i: 'bottle', c: '#2b5a8a' },
-      { id: 'croissant', n: 'Croissant', p: 1300, i: 'croissant', c: '#8a5a12' }
+      { id: 'espresso', n: 'Espresso', a: 'إسبريسو', p: 2350, i: 'cup', c: '#6b3f1d' },
+      { id: 'flat', n: 'Flat white', a: 'قهوة بالحليب', p: 2800, i: 'cup', c: '#6b3f1d' },
+      { id: 'cappuccino', n: 'Cappuccino', a: 'كابتشينو', p: 3100, i: 'cup', c: '#6b3f1d' },
+      { id: 'americano', n: 'Americano', a: 'أمريكانو', p: 2600, i: 'cup', c: '#6b3f1d' },
+      { id: 'tea', n: 'Mint tea', a: 'شاي بالنعناع', p: 2200, i: 'glass', c: '#2f6b3a', f: '#cfe8c9' },
+      { id: 'lemonade', n: 'Lemonade', a: 'ليمونادة', p: 3200, i: 'glass', c: '#8a6a00', f: '#fbe7a1' },
+      { id: 'orange', n: 'Fresh orange juice', a: 'عصير برتقال', p: 3900, i: 'glass', c: '#a3480c', f: '#ffcf99' },
+      { id: 'water', n: 'Water 0.5 L', a: 'ماء 0.5 لتر', p: 1500, i: 'bottle', c: '#2b5a8a' },
+      { id: 'croissant', n: 'Croissant', a: 'كرواسون', p: 1300, i: 'croissant', c: '#8a5a12' }
     ],
     restaurant: [
-      { id: 'soup', n: 'Chickpea soup', p: 5500, i: 'bowl', c: '#8a4a12', f: '#f6d7a8' },
-      { id: 'brik', n: 'Egg brik', p: 4900, i: 'plate', c: '#8a5a12', f: '#f4c26b' },
-      { id: 'salad', n: 'Tunisian salad', p: 6900, i: 'plate', c: '#2f6b3a', f: '#9fd08f' },
-      { id: 'ojja', n: 'Ojja with merguez', p: 11500, i: 'bowl', c: '#9a2b1d', f: '#f29a7c' },
-      { id: 'couscous', n: 'Chicken couscous', p: 14500, i: 'plate', c: '#8a6a00', f: '#f1d58a' },
-      { id: 'breaded', n: 'Breaded chicken', p: 13900, i: 'plate', c: '#8a5a12', f: '#e0a85a' },
-      { id: 'sandwich', n: 'Tuna sandwich', p: 6500, i: 'sandwich', c: '#6b3f1d' },
-      { id: 'lemonade', n: 'Lemonade', p: 3200, i: 'glass', c: '#8a6a00', f: '#fbe7a1' },
-      { id: 'water15', n: 'Water 1.5 L', p: 2900, i: 'bottle', c: '#2b5a8a' }
+      { id: 'soup', n: 'Chickpea soup', a: 'شوربة حمص', p: 5500, i: 'bowl', c: '#8a4a12', f: '#f6d7a8' },
+      { id: 'brik', n: 'Egg brik', a: 'بريك بالبيض', p: 4900, i: 'plate', c: '#8a5a12', f: '#f4c26b' },
+      { id: 'salad', n: 'Tunisian salad', a: 'سلطة تونسية', p: 6900, i: 'plate', c: '#2f6b3a', f: '#9fd08f' },
+      { id: 'ojja', n: 'Ojja with merguez', a: 'عجة بالمرقاز', p: 11500, i: 'bowl', c: '#9a2b1d', f: '#f29a7c' },
+      { id: 'couscous', n: 'Chicken couscous', a: 'كسكسي بالدجاج', p: 14500, i: 'plate', c: '#8a6a00', f: '#f1d58a' },
+      { id: 'breaded', n: 'Breaded chicken', a: 'دجاج مقرمش', p: 13900, i: 'plate', c: '#8a5a12', f: '#e0a85a' },
+      { id: 'sandwich', n: 'Tuna sandwich', a: 'ساندويتش تونة', p: 6500, i: 'sandwich', c: '#6b3f1d' },
+      { id: 'lemonade', n: 'Lemonade', a: 'ليمونادة', p: 3200, i: 'glass', c: '#8a6a00', f: '#fbe7a1' },
+      { id: 'water15', n: 'Water 1.5 L', a: 'ماء 1.5 لتر', p: 2900, i: 'bottle', c: '#2b5a8a' }
     ],
     epicerie: [
       { id: 'scan', scan: true, i: 'scan', c: '#102A43' },
-      { id: 'pasta', n: 'Spaghetti 500 g', p: 1250, i: 'pack', c: '#8a6a00', f: '#fbe7a1' },
-      { id: 'coffee', n: 'Coffee 250 g', p: 4200, i: 'pack', c: '#5a3417', f: '#c79a72' },
-      { id: 'milk', n: 'Milk 1 L', p: 1350, i: 'carton', c: '#2b5a8a', f: '#dcebfa' },
-      { id: 'sugar', n: 'Sugar 1 kg', p: 1600, i: 'pack', c: '#56606b', f: '#ffffff' },
-      { id: 'oil', n: 'Olive oil 1 L', p: 9900, i: 'bottle', c: '#4c6b1e' },
-      { id: 'harissa', n: 'Harissa 380 g', p: 2450, i: 'jar', c: '#9a1d1d', f: '#e2493b' },
-      { id: 'apples', n: 'Apples', p: 2400, kg: 1500, i: 'apple', c: '#7a1f17' }
+      { id: 'pasta', n: 'Spaghetti 500 g', a: 'سباغيتي 500 غ', p: 1250, i: 'pack', c: '#8a6a00', f: '#fbe7a1' },
+      { id: 'coffee', n: 'Coffee 250 g', a: 'قهوة 250 غ', p: 4200, i: 'pack', c: '#5a3417', f: '#c79a72' },
+      { id: 'milk', n: 'Milk 1 L', a: 'حليب 1 لتر', p: 1350, i: 'carton', c: '#2b5a8a', f: '#dcebfa' },
+      { id: 'sugar', n: 'Sugar 1 kg', a: 'سكر 1 كغ', p: 1600, i: 'pack', c: '#56606b', f: '#ffffff' },
+      { id: 'oil', n: 'Olive oil 1 L', a: 'زيت زيتون 1 لتر', p: 9900, i: 'bottle', c: '#4c6b1e' },
+      { id: 'harissa', n: 'Harissa 380 g', a: 'هريسة 380 غ', p: 2450, i: 'jar', c: '#9a1d1d', f: '#e2493b' },
+      { id: 'apples', n: 'Apples', a: 'تفاح', p: 2400, kg: 1500, i: 'apple', c: '#7a1f17' }
     ]
   } : {
     cafe: [
@@ -120,9 +121,9 @@
     ]
   };
   var SCANNABLE = EUR ? [
-    { id: 'water', n: 'Water 1.5 L', p: 850, code: '2000000415000' },
+    { id: 'water', n: 'Water 1.5 L', a: 'ماء 1.5 لتر', p: 850, code: '2000000415000' },
     { id: 'biscuits', n: 'Biscuits 200 g', a: 'بسكويت 200 غ', p: 1750, code: '2000000420080' },
-    { id: 'tomato', n: 'Tomato paste 400 g', p: 1950, code: '2000000440026' }
+    { id: 'tomato', n: 'Tomato paste 400 g', a: 'معجون طماطم 400 غ', p: 1950, code: '2000000440026' }
   ] : [
     { id: 'eau15s', n: 'Eau minérale 1,5 L', a: 'ماء معدني 1,5 ل', p: 850, code: '6191513500515' },
     { id: 'biscuit', n: 'Biscuits 200 g', a: 'بسكويت 200 غ', p: 1350, code: '6194002011288' },
@@ -135,7 +136,7 @@
     if (EUR) return neg + (m / 1000).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return neg + String(Math.floor(m / 1000)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + String(m % 1000).padStart(3, '0');
   }
-  function money(m) { return EUR ? num(m).replace(/^(−?)/, '$1€') : num(m) + ' TND'; }
+  function money(m) { return EUR ? num(m).replace(/^(−?)/, '$1' + SIGN) : num(m) + ' TND'; }
   function price(m) { return EUR ? money(m) : num(m); }   // where the dinar column needs no currency
   function kgText(g) { return (g / 1000).toFixed(3).replace('.', EUR ? '.' : ',') + ' ⁨' + T.kg + '⁩'; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -309,7 +310,7 @@
       var b = el('button', 'demo-cash-btn');
       b.type = 'button';
       b.setAttribute('aria-pressed', 'false');
-      b.appendChild(el('span', null, i === 0 ? T.exact : EUR ? '€' + amount / 1000 : amount / 1000 + ' DT'));
+      b.appendChild(el('span', null, i === 0 ? T.exact : EUR ? SIGN + amount / 1000 : amount / 1000 + ' DT'));
       b.appendChild(el('small', null, price(amount)));
       b.addEventListener('click', function () {
         given = amount;

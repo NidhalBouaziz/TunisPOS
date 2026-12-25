@@ -1,0 +1,43 @@
+# TunisPOS
+
+> Point-of-sale software for the shop's own Windows 10 or 11 PC. It sells, prints and closes a shift without internet, in English, French and Arabic. One payment for one till, no subscription.
+
+- For: grocers, butchers and other food shops, small shops, cafés and restaurants.
+- Runs on: a PC with 64-bit Windows 10 or 11. Not on an iPad, a phone or a Mac.
+- Currencies: euro, pound sterling, US dollar and Tunisian dinar, chosen during the setup.
+- Does: barcode scanner, receipt printer, cash drawer, several tills in one shop, sale by weight or by amount, scale labels, stock and expiry dates, sales paid in part with the rest later, shelf labels, tables and kitchen tickets, a cash count for each cashier at the end of the shift, product lists from Excel, Loyverse or Square.
+- Price outside Tunisia, one till, with remote help for the installation, hardware not included: Shop €590, Café €690, Restaurant €790.
+- Price in Tunisia, one till, installation and training included: Épicerie 490 DT, Café 590 DT, Restaurant 790 DT.
+- Order, or ask for a free live demo: https://tunispos.bouaziznidhal.me/#buy or WhatsApp +216 46 298 360. No free trial download.
+
+## Countries
+
+- Not for sale in: France, Germany, Austria, Italy, Spain, Portugal, Sweden, Norway, Poland, Greece, Hungary, Czechia, Croatia, Slovenia, Lithuania, Latvia, Saudi Arabia, and cafés and restaurants in Belgium.
+- No certified till required: The United Kingdom: HMRC asks for proper records, not an approved till. Ask your accountant before you pay all the same.
+- Ask your accountant first: Ireland, the Netherlands, Luxembourg, Finland, Estonia, Denmark, Switzerland, shops in Belgium, the United States, Canada, Australia, the United Arab Emirates and Oman. We may be able to sell there, once you have confirmed that an ordinary till is allowed for your trade.
+
+## In English
+
+- [Offline POS for cafés, restaurants and shops, paid once](https://tunispos.bouaziznidhal.me/): Windows POS software that works offline, in English, French and Arabic. Pay once from €590, no monthly subscription, remote setup included.
+- [Arabic and English EPOS for halal and Arab food shops](https://tunispos.bouaziznidhal.me/arabic-english-epos): Till software in Arabic and English for halal butchers, bakeries and grocers in the UK. Works offline, sells by weight, paid once: €590.
+- [Offline POS software for Windows, one-time purchase](https://tunispos.bouaziznidhal.me/offline-pos-software): Point of sale that runs on your own Windows PC without internet. No monthly fee and no cloud account: one payment from €590, remote setup included.
+- [EPOS with a one-off payment, no monthly fee](https://tunispos.bouaziznidhal.me/epos-one-off-payment): Buy your till software once: from €590, about £495, for one till. It runs on your own Windows PC, works offline, and we set it up with you.
+- [Switch till and keep your products, paid once](https://tunispos.bouaziznidhal.me/switch-pos-keep-products): Leaving Loyverse, Square or another monthly till? Export your product list and TunisPOS reads the file. Works offline on Windows, from €590, paid once.
+- [Loyverse on a Windows PC: what works, what doesn't](https://tunispos.bouaziznidhal.me/pos-for-windows-pc): Loyverse and Square sell from phones and tablets. See what works on a computer, and a till made for Windows: offline, paid once from €590.
+- [Halal butcher EPOS: weight, amount, scale labels](https://tunispos.bouaziznidhal.me/butcher-epos-by-weight): Till software for halal butchers and food shops: sell by weight or by amount, scan scale labels, work in Arabic and English. Offline, paid once, from €590.
+
+## En français
+
+- [Logiciel de caisse Tunisie : café, restaurant, épicerie](https://tunispos.bouaziznidhal.me/fr): TunisPOS, logiciel de caisse tunisien pour cafés, restaurants et épiceries. Licence à vie dès 490 DT, matériel sur commande.
+- [Logiciel de caisse café en Tunisie : tables, serveurs](https://tunispos.bouaziznidhal.me/logiciel-caisse-cafe): Caisse café tunisien : tables, serveurs, ticket bar et addition partagée. Logiciel 590 DT, matériel sur commande, hors ligne.
+- [Logiciel de caisse restaurant Tunisie : ticket cuisine](https://tunispos.bouaziznidhal.me/logiciel-caisse-restaurant): Caisse restaurant : tickets cuisine et bar, carte tunisienne de 39 plats, tables et addition partagée. Logiciel 790 DT, matériel sur commande.
+- [Logiciel de caisse épicerie et supérette en Tunisie](https://tunispos.bouaziznidhal.me/logiciel-caisse-epicerie): Caisse épicerie : 2 934 articles prêts, vente au kilo, import Excel, étiquettes et stock. Logiciel 490 DT, matériel sur commande.
+- [Prix d'une caisse enregistreuse en Tunisie (2026)](https://tunispos.bouaziznidhal.me/prix-caisse-enregistreuse-tunisie): Logiciel, imprimante ticket, douchette, tiroir : les prix relevés en Tunisie en décembre 2026, et deux budgets complets pour un commerce.
+- [Loyverse sur PC : ce qui marche, ce qui manque](https://tunispos.bouaziznidhal.me/caisse-pc-windows): La caisse Loyverse tourne sur téléphone et tablette, pas sur un PC. Ce qui marche sur un ordinateur, et une caisse faite pour Windows dès 490 DT.
+- [Caisse pour boucherie et fruits secs en Tunisie](https://tunispos.bouaziznidhal.me/caisse-vente-au-poids): Caisse pour boucherie, volaille, fruits secs et épices : au poids, au montant ou avec l'étiquette de la balance. Sans internet, 490 DT payés une fois.
+
+## بالعربية
+
+- [برنامج صندوق في تونس للمقاهي والمطاعم والبقالات](https://tunispos.bouaziznidhal.me/ar): TunisPOS برنامج صندوق تونسي للمقاهي والمطاعم والبقالات. الأسعار للبرنامج فقط؛ المعدات متاحة بشكل منفصل. يعمل دون إنترنت، بالعربية والفرنسية.
+- [برنامج كاسة للحانوت والعطار في تونس](https://tunispos.bouaziznidhal.me/caisse-epicerie-arabe): برنامج كاسة بالعربية للحانوت والعطار: باركود، بيع بالميزان، مخزون وتذكرة. يعمل دون إنترنت. 490 دينارًا تُدفع مرة واحدة، مع التركيب والتدريب.
+- [برنامج كاشير عربي وإنجليزي بدون إنترنت، يُدفع مرة واحدة](https://tunispos.bouaziznidhal.me/arabic-pos): برنامج كاشير للبقالات والملاحم والمقاهي والمطاعم العربية خارج تونس: يعمل بدون إنترنت، بالعربية والإنجليزية، مع البيع بالوزن. 590 يورو تُدفع مرة واحدة.

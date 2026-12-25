@@ -47,6 +47,17 @@
 
   var root = document.documentElement;
   var lang = root.lang === 'ar' || root.lang === 'en' ? root.lang : 'fr';
+  // The Arabic page for shops abroad talks in euros.
+  if (lang === 'ar' && root.dataset.money === 'eur') WA_MSG.ar = {
+    demo: 'مرحبًا، أريد عرضًا مباشرًا لبرنامج الكاشير TunisPOS. بلدي ونشاطي: ',
+    tried: 'مرحبًا، جرّبت الكاشير على موقعكم وأريد عرضًا مباشرًا لبرنامج TunisPOS. بلدي ونشاطي: ',
+    epicerie: 'مرحبًا، يهمّني TunisPOS للمتجر (590 يورو). بلدي: ',
+    cafe: 'مرحبًا، يهمّني TunisPOS للمقهى (690 يورو). بلدي: ',
+    restaurant: 'مرحبًا، يهمّني TunisPOS للمطعم (790 يورو). بلدي: ',
+    pay: 'مرحبًا، التحويل البنكي لا يناسبني. هل توجد طريقة أخرى لدفع ثمن TunisPOS؟ بلدي: ',
+    mailSubject: 'TunisPOS: طلب عرض مباشر',
+    paySubject: 'TunisPOS: طريقة دفع أخرى'
+  };
 
   // Old links used ?lang=ar on the French page: send them to the Arabic page.
   if (lang === 'fr' && new URLSearchParams(location.search).get('lang') === 'ar') {
@@ -195,7 +206,7 @@
   // ---- Landing pages: what a monthly fee costs against one payment ----
   document.querySelectorAll('[data-calc]').forEach(function (box) {
     var input = box.querySelector('input'), fee = box.querySelector('output'), out = box.querySelector('.calc-out'), price = +box.dataset.price, en = box.dataset.lang === 'en';
-    var money = function (n) { var t = String(n).replace(/\B(?=(\d{3})+$)/g, en ? ',' : '\u202f'); return en ? '€' + t : t + '\u00a0DT'; };
+    var money = function (n) { var t = String(n).replace(/\B(?=(\d{3})+$)/g, en ? ',' : '\u202f'); return en ? (box.dataset.cur || '€') + t : t + '\u00a0DT'; };
     var show = function () {
       var m = +input.value, months = Math.ceil(price / m), kept = money(m * 36 - price);
       fee.textContent = money(m);
