@@ -22,7 +22,9 @@ const enTemplate = readFileSync(join(here, 'en.template.html'), 'utf8');
 const AR = JSON.parse(readFileSync(join(here, 'i18n-ar.json'), 'utf8'));
 const AR_ABROAD = JSON.parse(readFileSync(join(here, 'i18n-ar-abroad.json'), 'utf8'));
 const { pages, articles } = await import('./pages.mjs');
-const { tool, toolNote } = await import('./labels.mjs');
+const TOOLS = { labels: await import('./labels.mjs'), scale: await import('./scale.mjs') };
+// French writes a space before : ; ? ! and inside « »: it must never end a line.
+const french = (html, lang) => (lang === 'fr' ? html.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : html);
 
 const PRICES = [
   { key: 'epicerie', name: 'TunisPOS Épicerie', price: '490', desc: 'Licence à vie pour un poste, installation et prise en main incluses. Matériel sur commande.' },
@@ -321,14 +323,15 @@ for (const p of pages) {
     root.classList.add('tool-page');
     const main = doc.getElementById('main'), hero = doc.querySelector('section.hero');
     hero.querySelectorAll('.hero-visual, .facts, .hero-ctas, .hero-kicker').forEach((el) => el.remove());
-    main.innerHTML = '\n    ' + hero.outerHTML + '\n\n    ' + tool(p.lang) + '\n  ';
-    doc.querySelector('.hero-note').innerHTML = toolNote(p.lang) + '<span class="tool-langs">' + p.alts.filter(([l]) => l !== p.lang).map(([l, path]) => `<a href="${path}" hreflang="${l}" lang="${l}">${{ en: 'English', fr: 'Français', ar: 'العربية' }[l]}</a>`).join('') + '</span>';
+    main.innerHTML = '\n    ' + hero.outerHTML + '\n\n    ' + french(TOOLS[p.tool].tool(p.lang), p.lang) + '\n  ';
+    doc.querySelector('.hero-note').innerHTML = french(TOOLS[p.tool].toolNote(p.lang), p.lang) + '<span class="tool-langs">' + p.alts.filter(([l]) => l !== p.lang).map(([l, path]) => `<a href="${path}" hreflang="${l}" lang="${l}">${{ en: 'English', fr: 'Français', ar: 'العربية' }[l]}</a>`).join('') + '</span>';
     doc.querySelectorAll('script[src^="assets/js/"]').forEach((s) => { if (/(demo|order|depth)\.js$/.test(s.getAttribute('src'))) s.remove(); });
-    doc.querySelector('script[src="assets/js/track.js"]').insertAdjacentHTML('beforebegin', '<script src="assets/js/labels.js" defer></script>\n  ');
-    doc.querySelector('link[href="assets/css/noir.css"]').insertAdjacentHTML('afterend', '\n  <link rel="stylesheet" href="assets/css/labels.css">');
+    doc.querySelector('script[src="assets/js/track.js"]').insertAdjacentHTML('beforebegin', `<script src="assets/js/${p.tool}.js" defer></script>\n  `);
+    doc.querySelector('link[href="assets/css/noir.css"]').insertAdjacentHTML('afterend', '\n  <link rel="stylesheet" href="assets/css/labels.css">' + (p.tool === 'labels' ? '' : `\n  <link rel="stylesheet" href="assets/css/${p.tool}.css">`));
     doc.querySelectorAll('a[href^="#"]').forEach((a) => { const id = a.getAttribute('href').slice(1); if (id && !doc.getElementById(id)) a.setAttribute('href', (homeOf(p).path || '../') + '#' + id); });
   }
-  if (p.lang === 'ar') doc.querySelectorAll('a[href="free-price-label-maker/"], a[href="etiquettes-prix-gratuites/"]').forEach((a) => { a.setAttribute('href', 'arabic-price-labels/'); a.removeAttribute('hreflang'); });
+  // The Arabic pages lead to the Arabic tools.
+  if (p.lang === 'ar') for (const [path, ...from] of [['arabic-price-labels/', 'free-price-label-maker/', 'etiquettes-prix-gratuites/'], ['arabic-scale-barcode/', 'scale-barcode-reader/', 'code-barres-balance/']]) from.forEach((f) => doc.querySelectorAll(`a[href="${f}"]`).forEach((a) => { a.setAttribute('href', path); a.removeAttribute('hreflang'); }));
   if (p.crumb) {
     const nav = doc.createElement('nav');
     nav.className = 'crumbs';
@@ -373,6 +376,7 @@ for (const p of pages) {
   doc.querySelector('head').insertAdjacentHTML('beforeend', '  ' + jsonLd(p, doc) + '\n');
   const out = join(site, p.path, 'index.html');
   mkdirSync(dirname(out), { recursive: true });
+  if (p.lang === 'fr') for (let t, walk = doc.createTreeWalker(doc.body, 4); (t = walk.nextNode());) if (!/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName)) { const said = french(t.data, 'fr'); if (said !== t.data) t.data = said; }
   writeFileSync(out, dom.serialize() + '\n');
   console.log('built', p.path || '/', '-', p.title.length, 'chars title,', p.description.length, 'chars description');
 }

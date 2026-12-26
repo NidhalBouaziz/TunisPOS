@@ -220,7 +220,7 @@
   "What equipment do I need?": "ما الأجهزة التي أحتاجها؟",
   "A PC with 64-bit Windows 10 or 11. A receipt printer, a cash drawer, a barcode scanner and a touch screen are useful. Tell us which models you have and we check them with you before you pay. We don't ship hardware abroad.": "حاسوب بنظام Windows 10 أو 11 (64 بت). وتفيدك طابعة إيصالات ودرج نقود وقارئ باركود وشاشة لمس. أخبرنا بما عندك ونتأكد معك قبل أن تدفع. لا نشحن الأجهزة إلى الخارج.",
   "Does it come with my products?": "هل تأتي سلعي جاهزة فيه؟",
-  "Bring your own list. TunisPOS reads the Excel or CSV file your supplier or your present till gives you, sorts the products into families, and shows every line before it saves anything. <a href=\"switch-pos-keep-products/\">See how it works</a>. The ready-made shop catalogue is Tunisian.": "أحضر قائمتك. يقرأ TunisPOS ملف Excel أو CSV الذي يعطيك إياه المورّد أو كاشيرك الحالي، ويرتّب المنتجات في عائلات، ويعرض كل سطر قبل أن يحفظ شيئًا. <a href=\"switch-pos-keep-products/\">شاهد كيف يعمل ذلك (بالإنجليزية)</a>. الكتالوج الجاهز للمتاجر تونسي.",
+  "Bring your own list. TunisPOS reads the Excel or CSV file your supplier or your present till gives you, sorts the products into categories, and shows every line before it saves anything. <a href=\"switch-pos-keep-products/\">See how it works</a>. The ready-made shop catalogue is Tunisian.": "أحضر قائمتك. يقرأ TunisPOS ملف Excel أو CSV الذي يعطيك إياه المورّد أو كاشيرك الحالي، ويرتّب المنتجات في أصناف، ويعرض كل سطر قبل أن يحفظ شيئًا. <a href=\"switch-pos-keep-products/\">شاهد كيف يعمل ذلك (بالإنجليزية)</a>. الكتالوج الجاهز للمتاجر تونسي.",
   "Can I see it before I pay?": "هل يمكنني رؤيته قبل الدفع؟",
   "Yes. We show you the till live by video call, in English, Arabic or French, with a few of your own products.": "نعم. نعرض عليك الكاشير مباشرة في مكالمة فيديو، بالعربية أو الإنجليزية أو الفرنسية، مع بعض سلعك.",
   "How do I pay?": "كيف أدفع؟",
@@ -275,5 +275,6 @@
   "Close": "إغلاق",
   "Loyverse on a Windows PC?": "Loyverse على حاسوب Windows؟",
   "Till for butchers, by weight": "كاشير للجزارين، بالوزن",
-  "Free price label maker": "ملصقات أسعار مجانية"
+  "Free price label maker": "ملصقات أسعار مجانية",
+  "Scale barcode reader": "قارئ باركود الميزان"
 }

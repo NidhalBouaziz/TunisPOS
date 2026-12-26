@@ -131,7 +131,7 @@ export const pages = [
     title: 'Switch till and keep your products, paid once | TunisPOS',
     description: 'Leaving Loyverse, Square or another monthly till? Export your product list and TunisPOS reads the file. Works offline on Windows, from €590, paid once.',
     h1: 'Change till. Keep your products.',
-    lede: 'Export the list from the till you have now. TunisPOS reads the file, sorts the products into families and shows you every line before it saves anything. One payment from €590, no monthly fee.'
+    lede: 'Export the list from the till you have now. TunisPOS reads the file, sorts the products into categories and shows you every line before it saves anything. One payment from €590, no monthly fee.'
   },
   // For people who look for the till they know on a computer. What it says of Loyverse and Square stands on their own
   // sites (read 2026-12-25): read them again before changing the date.
@@ -236,6 +236,40 @@ export const pages = [
     description: 'الصق قائمة منتجاتك، اختر ورقة الملصقات واطبع ملصقات الأسعار مع الباركود. مجاني، بلا تسجيل، وقائمتك لا تغادر حاسوبك.',
     h1: 'ملصقات أسعار مجانية، مع باركود.',
     lede: 'الصق قائمتك من Excel، أو افتح ملف المنتجات المصدَّر من Loyverse أو Square. اختر ورقة الملصقات واطبع. قائمتك لا تغادر حاسوبك.'
+  },
+  // The second free tool (2026-12-26): what the barcode of a shop scale says, and which till reads it. Words and page in scale.mjs, machine in assets/js/scale.js.
+  {
+    path: 'scale-barcode-reader/',
+    lang: 'en',
+    tool: 'scale',
+    alts: [['en', 'scale-barcode-reader/'], ['fr', 'code-barres-balance/'], ['ar', 'arabic-scale-barcode/']],
+    crumb: 'Scale barcode reader',
+    title: 'Scale barcode reader: weight or price in the label | TunisPOS',
+    description: 'Type or scan the barcode your shop scale prints. See the product number, the weight or the price inside, and whether Square, Loyverse or your till can read it.',
+    h1: 'What does your scale label say?',
+    lede: 'Scan the barcode your scale prints, or type its digits. You see the product number, the weight or the price inside it, and what to set so your till understands it.'
+  },
+  {
+    path: 'code-barres-balance/',
+    lang: 'fr',
+    tool: 'scale',
+    alts: [['en', 'scale-barcode-reader/'], ['fr', 'code-barres-balance/'], ['ar', 'arabic-scale-barcode/']],
+    crumb: 'Lire un code-barres de balance',
+    title: 'Code-barres de balance : lire le poids ou le prix | TunisPOS',
+    description: "Tapez ou scannez le code-barres de votre balance : numéro de l'article, poids ou prix, et le réglage à faire pour que votre caisse le comprenne. Gratuit.",
+    h1: "Que dit l'étiquette de votre balance ?",
+    lede: "Scannez le code-barres que votre balance imprime, ou tapez ses chiffres. Vous voyez le numéro de l'article, le poids ou le prix, et le réglage qui manque à votre caisse."
+  },
+  {
+    path: 'arabic-scale-barcode/',
+    lang: 'ar',
+    tool: 'scale',
+    alts: [['en', 'scale-barcode-reader/'], ['fr', 'code-barres-balance/'], ['ar', 'arabic-scale-barcode/']],
+    crumb: 'قارئ باركود الميزان',
+    title: 'قارئ باركود الميزان: الوزن أو السعر داخل الملصق | TunisPOS',
+    description: 'اكتب أو امسح باركود الملصق الذي يطبعه ميزانك: ترى رقم المنتج والوزن أو السعر داخله، وكيف تضبط كاستك لتفهمه. مجاني وبلا تسجيل.',
+    h1: 'ماذا يقول ملصق ميزانك؟',
+    lede: 'امسح الباركود الذي يطبعه ميزانك، أو اكتب أرقامه. ترى رقم المنتج، والوزن أو السعر الموجود فيه، وما يجب ضبطه لتفهمه كاستك.'
   }
 ];
 
@@ -402,7 +436,7 @@ ${calc({ price: 495, lang: 'en', cur: '£', label: 'Your monthly till fee', fee:
 
   // Export steps: help.loyverse.com/help/exporting-data-from-loyverse-account and squareup.com/help/us/en/article/5153 (read 2026-12-25).
   switching: article('Bring your product list across', `
-          <p>The hard part of changing till is typing hundreds of products again. You don't have to. TunisPOS reads the file your present till gives you: names, sizes, barcodes, prices, costs, families, stock, VAT, and which goods you sell by the kilo.</p>
+          <p>The hard part of changing till is typing hundreds of products again. You don't have to. TunisPOS reads the file your present till gives you: names, sizes, barcodes, prices, costs, categories, stock, VAT, and which goods you sell by the kilo.</p>
           <h3>1. Export your products</h3>
           <ul>
             <li><strong>From Loyverse:</strong> open the item list in the Back Office and press Export. You get a CSV file: give it to TunisPOS as it is. <a href="https://help.loyverse.com/help/exporting-data-from-loyverse-account" target="_blank" rel="noopener">Loyverse explains it here</a>.</li>
@@ -411,10 +445,10 @@ ${calc({ price: 495, lang: 'en', cur: '£', label: 'Your monthly till fee', fee:
             <li><strong>No till yet?</strong> Your wholesaler's price list does the same job.</li>
           </ul>
           <h3>2. Look before you save</h3>
-          <p>TunisPOS first shows what it understood: how many products it will create, which ones it already has, which lines it refuses, and why. No families in your list? It sorts food, drinks and household goods by their names. Nothing is saved until you say so.</p>
-          <figure class="seo-shot"><img src="assets/img/screens/en-import.webp" alt="A product export in TunisPOS before it is saved: what will be created, and the families it goes to" width="1366" height="768" loading="lazy"><figcaption>A sample list as Loyverse exports it, read by TunisPOS. This is the check before anything is saved.</figcaption></figure>
+          <p>TunisPOS first shows what it understood: how many products it will create, which ones it already has, which lines it refuses, and why. No categories in your list? It sorts food, drinks and household goods by their names. Nothing is saved until you say so.</p>
+          <figure class="seo-shot"><img src="assets/img/screens/en-import.webp" alt="A product export in TunisPOS before it is saved: the products it will create, and the categories they go to" width="1366" height="768" loading="lazy"><figcaption>A sample list as Loyverse exports it, read by TunisPOS. This is the check before anything is saved.</figcaption></figure>
           <h3>3. Tax, labels, first sale</h3>
-          <p>Check the VAT, family by family, print the shelf labels, and sell. We do this part with you, by remote session.</p>
+          <p>Check the VAT, category by category, print the shelf labels, and sell. We do this part with you, by remote session.</p>
           <h3>What stays in the old till</h3>
           <p>Your past sales, your customers and your product photos. Save its reports for your accountant before you close the account.</p>
           <h3>When you should stay where you are</h3>
@@ -430,7 +464,7 @@ ${calc({ price: 495, lang: 'en', cur: '£', label: 'Your monthly till fee', fee:
           <h3>By amount</h3>
           <p>"Ten pounds of mince, please." Press By amount, type 10, and the till shows the weight to put on the scale. The customer pays exactly £10.00.</p>
           <h3>With the labels your scale prints</h3>
-          <p>If your scale prints a barcode label, the till reads the article and the weight or the price from it. Send us a photo of one label: we set the format with you, before you pay.</p>
+          <p>If your scale prints a barcode label, the till reads the product and the weight or the price from it, British labels with a check digit before the price included. <a href="scale-barcode-reader/">Type the digits of one of your labels</a> to see what is in it. Or send us a photo: we set the format with you, before you pay.</p>
           <h3>What it doesn't do</h3>
           <p>The till isn't connected to the scale by a cable. The weight comes from the label, or the cashier types it. Your scale stays the one you have.</p>
           <h3>Made for a counter with two languages</h3>
@@ -450,7 +484,7 @@ ${calc({ price: 495, lang: 'en', cur: '£', label: 'Your monthly till fee', fee:
           <h3>Au montant</h3>
           <p>« Donne-moi cinq dinars d'amandes. » Appuyez sur « Par montant », tapez 5 : la caisse affiche le poids à mettre sur la balance, et le client paie 5,000 DT tout rond.</p>
           <h3>Avec l'étiquette de la balance</h3>
-          <p>Si votre balance imprime une étiquette à code-barres, la caisse y lit l'article et le poids ou le prix. Envoyez-nous la photo d'une étiquette : nous réglons le format avec vous.</p>
+          <p>Si votre balance imprime une étiquette à code-barres, la caisse y lit l'article et le poids ou le prix. <a href="code-barres-balance/">Tapez les chiffres d'une de vos étiquettes</a> pour voir ce qu'elle contient. Ou envoyez-nous une photo : nous réglons le format avec vous.</p>
           <h3>Ce qu'elle ne fait pas</h3>
           <p>La caisse n'est pas reliée à la balance par un câble. Le poids vient de l'étiquette, ou le caissier le tape. Vous gardez votre balance.</p>
           <h3>Au quotidien</h3>

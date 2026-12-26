@@ -182,7 +182,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "C’est vraiment gratuit ?",
+          "name": "C’est vraiment gratuit ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Oui. Pas de compte, pas de filigrane, pas de limite. Nous faisons un logiciel de caisse, et c’est par cette page que certains commerçants nous trouvent."
@@ -190,15 +190,15 @@
         },
         {
           "@type": "Question",
-          "name": "Où va ma liste ?",
+          "name": "Où va ma liste ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nulle part. La page travaille dans votre navigateur et n’envoie vos articles à personne. Ils restent sur cet ordinateur, donc vous les retrouvez demain. « Repartir de zéro » les efface."
+            "text": "Nulle part. La page travaille dans votre navigateur et n’envoie vos articles à personne. Ils restent sur cet ordinateur, donc vous les retrouvez demain. « Repartir de zéro » les efface."
           }
         },
         {
           "@type": "Question",
-          "name": "Quels codes-barres sont possibles ?",
+          "name": "Quels codes-barres sont possibles ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "EAN-13, EAN-8 et UPC-A pour les produits qui ont déjà un numéro, et Code 128 pour vos propres codes avec des lettres. Avec 12 chiffres qui ne sont pas un UPC, la page calcule le 13e."
@@ -209,12 +209,12 @@
           "name": "Mon article n’a pas de code-barres.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Laissez la case vide : le prix prend la place. Ou donnez-lui votre propre code, par exemple A-102, et enregistrez ce code dans votre caisse."
+            "text": "Laissez la case vide : le prix prend la place. Ou donnez-lui votre propre code, par exemple A-102, et enregistrez ce code dans votre caisse."
           }
         },
         {
           "@type": "Question",
-          "name": "Puis-je utiliser ma liste Loyverse ou Square ?",
+          "name": "Puis-je utiliser ma liste Loyverse ou Square ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Oui. Exportez les articles dans un fichier CSV et ouvrez-le ici. La page trouve seule le nom, le prix et le code-barres."
@@ -222,18 +222,26 @@
         },
         {
           "@type": "Question",
-          "name": "Et avec une imprimante d’étiquettes ?",
+          "name": "Et avec une imprimante d’étiquettes ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choisissez « Imprimante d’étiquettes » avec la taille de votre rouleau, puis cette imprimante dans la fenêtre d’impression."
+            "text": "Choisissez « Imprimante d’étiquettes » avec la taille de votre rouleau, puis cette imprimante dans la fenêtre d’impression."
           }
         },
         {
           "@type": "Question",
-          "name": "Puis-je écrire en arabe ?",
+          "name": "Puis-je écrire en arabe ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Oui. Les noms en arabe, en français ou dans les deux langues s’impriment dans le bon sens."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Et les étiquettes de ma balance ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Leur code-barres contient le poids ou le prix. Le lecteur de code-barres de balance montre ce que dit la vôtre, et quelle caisse la comprend."
           }
         }
       ]
@@ -353,7 +361,7 @@
     <section class="lm-sec" id="labels" aria-label="Imprimer les étiquettes">
       <div class="wrap">
         <div class="lm" data-labels="">
-          <script type="application/json" data-words="">{"money":"TND","sheet":"a24","row":"Article","cols":{"name":"Article","price":"Prix","note":"Petite ligne","code":"Code-barres"},"offer":"Promo","offerTitle":"Imprimer celle-ci en promotion, sur fond jaune","remove":"Retirer cet article","lastDigit":"Un chiffre est faux dans ce code-barres : avec les autres, le dernier devrait être %s.","badCode":"Un lecteur ne sait pas lire certains de ces caractères.","longCode":"Trop long pour une étiquette : 22 caractères au plus.","wideCode":"Trop long pour cette taille, donc il n’est pas imprimé. Choisissez une étiquette plus large.","more":"Il en reste %n : imprimez ceux-ci, puis ouvrez le reste.","one":"1 étiquette","many":"%n étiquettes","onOne":"sur une planche","onMany":"sur %n planches","onRoll":"pour l’imprimante d’étiquettes","read":"%n articles lus. Vérifiez les premiers.","perKilo":"le kg","nothing":"Rien à lire ici. Copiez les cellules de votre liste, ou choisissez un fichier CSV.","excel":"Ce fichier ne se lit pas ici. Enregistrez-le en .xlsx ou en .csv, ou copiez ses cellules et collez-les dans le tableau.","rows":[["Semoule fine 1 kg","1,450","","2000000000015"],["Dattes Deglet Nour 1 kg","12,500","","2000000000022",1],["Huile d’olive 1 L","18,900","","2000000000039"],["Lait demi-écrémé 1 L","1,400","","2000000000046"],["Amandes","42,000","le kg",""],["Thon à l’huile 160 g","4,250","26,563 le kg","2000000000060"]]}</script>
+          <script type="application/json" data-words="">{"money":"TND","sheet":"a24","row":"Article","cols":{"name":"Article","price":"Prix","note":"Petite ligne","code":"Code-barres"},"offer":"Promo","offerTitle":"Imprimer celle-ci en promotion, sur fond jaune","remove":"Retirer cet article","lastDigit":"Un chiffre est faux dans ce code-barres : avec les autres, le dernier devrait être %s.","badCode":"Un lecteur ne sait pas lire certains de ces caractères.","longCode":"Trop long pour une étiquette : 22 caractères au plus.","wideCode":"Trop long pour cette taille, donc il n’est pas imprimé. Choisissez une étiquette plus large.","more":"Il en reste %n : imprimez ceux-ci, puis ouvrez le reste.","one":"1 étiquette","many":"%n étiquettes","onOne":"sur une planche","onMany":"sur %n planches","onRoll":"pour l’imprimante d’étiquettes","read":"%n articles lus. Vérifiez les premiers.","perKilo":"le kg","nothing":"Rien à lire ici. Copiez les cellules de votre liste, ou choisissez un fichier CSV.","excel":"Ce fichier ne se lit pas ici. Enregistrez-le en .xlsx ou en .csv, ou copiez ses cellules et collez-les dans le tableau.","rows":[["Semoule fine 1 kg","1,450","","2000000000015"],["Dattes Deglet Nour 1 kg","12,500","","2000000000022",1],["Huile d’olive 1 L","18,900","","2000000000039"],["Lait demi-écrémé 1 L","1,400","","2000000000046"],["Amandes","42,000","le kg",""],["Thon à l’huile 160 g","4,250","26,563 le kg","2000000000060"]]}</script>
           <div class="lm-box lm-set">
             <label class="lm-sheet"><span>Planche d’étiquettes</span><select data-set="sheet"><optgroup label="Planches A4"><option value="a24" selected="">A4, 24 étiquettes, 70 × 37 mm</option><option value="a24g">A4, 24 étiquettes, 63,5 × 33,9 mm</option><option value="a21">A4, 21 étiquettes, 63,5 × 38,1 mm</option><option value="a14">A4, 14 étiquettes, 99,1 × 38,1 mm</option><option value="a40">A4, 40 étiquettes, 45,7 × 25,4 mm</option><option value="a65">A4, 65 étiquettes, 38,1 × 21,2 mm</option></optgroup><optgroup label="US Letter"><option value="l30">US Letter, 30 étiquettes, 66,7 × 25,4 mm</option></optgroup><optgroup label="Imprimante d’étiquettes"><option value="r58">Imprimante d’étiquettes, 58 × 40 mm</option><option value="r50">Imprimante d’étiquettes, 50 × 30 mm</option></optgroup></select></label>
             <label><span>Monnaie</span><select data-set="money"><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option><option value="USD">$ USD</option><option value="TND" selected="">DT TND</option><option value="MAD">MAD</option><option value="DZD">DZD</option><option value="EGP">EGP</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="NONE">Sans signe de monnaie</option></select></label>
@@ -372,10 +380,10 @@
             <p class="lm-tip lm-sample" data-sample="">Ces six articles sont un exemple. Collez votre liste et ils disparaissent.</p>
           </div>
           <div class="lm-side">
-            <div class="lm-go"><button class="lm-print" type="button" data-print="">Imprimer les étiquettes</button><p><b data-count="" role="status"></b>Dans la fenêtre d’impression : échelle 100 %, marges aucune.</p></div>
+            <div class="lm-go"><button class="lm-print" type="button" data-print="">Imprimer les étiquettes</button><p><b data-count="" role="status"></b>Dans la fenêtre d’impression&nbsp;: échelle 100 %, marges aucune.</p></div>
             <div class="lm-paper-wrap" data-paper-wrap=""><div class="lm-paper" data-paper=""></div></div>
-            <div class="lm-paper-note"><span>Planche déjà entamée ? Cliquez sur sa première étiquette libre.</span><span class="lm-pager" data-pages="" hidden=""><button type="button" data-prev="" aria-label="Planche précédente">‹</button><span data-page="" dir="ltr">1 / 1</span><button type="button" data-next="" aria-label="Planche suivante">›</button></span></div>
-            <label class="lm-check"><input type="checkbox" data-set="cut"><span>Papier ordinaire ? Imprimer aussi les traits de coupe.</span></label>
+            <div class="lm-paper-note"><span>Planche déjà entamée&nbsp;? Cliquez sur sa première étiquette libre.</span><span class="lm-pager" data-pages="" hidden=""><button type="button" data-prev="" aria-label="Planche précédente">‹</button><span data-page="" dir="ltr">1 / 1</span><button type="button" data-next="" aria-label="Planche suivante">›</button></span></div>
+            <label class="lm-check"><input type="checkbox" data-set="cut"><span>Papier ordinaire&nbsp;? Imprimer aussi les traits de coupe.</span></label>
           </div>
         </div>
       </div>
@@ -386,7 +394,7 @@
         <h2 id="how-title">Droit sur la planche, du premier coup.</h2>
         <div class="seo-body">
           <h3>1. Choisissez la planche que vous avez achetée</h3>
-          <p>La taille est écrite sur le paquet. Voici les planches A4 courantes, avec la référence Avery de la même taille :</p>
+          <p>La taille est écrite sur le paquet. Voici les planches A4 courantes, avec la référence Avery de la même taille&nbsp;:</p>
           <div class="lm-table"><table class="lm-sizes"><thead><tr><th>Taille</th><th>Par planche</th><th>Même taille que</th></tr></thead><tbody>
             <tr><td dir="ltr">70 × 37 mm</td><td>24</td><td dir="auto">Avery Zweckform 3474</td></tr>
             <tr><td dir="ltr">63,5 × 33,9 mm</td><td>24</td><td dir="auto">Avery L7159</td></tr>
@@ -396,7 +404,7 @@
             <tr><td dir="ltr">38,1 × 21,2 mm</td><td>65</td><td dir="auto">Avery L7651</td></tr>
           </tbody></table></div>
           <h3>2. Imprimez à 100 %</h3>
-          <p>Dans la fenêtre d’impression, choisissez le bon papier, l’échelle 100 % et aucune marge. « Ajuster à la page » rétrécit la planche, et chaque ligne se décale un peu plus.</p>
+          <p>Dans la fenêtre d’impression, choisissez le bon papier, l’échelle 100 % et aucune marge. «&nbsp;Ajuster à la page&nbsp;» rétrécit la planche, et chaque ligne se décale un peu plus.</p>
           <h3>3. Essayez sur du papier ordinaire</h3>
           <p>Tenez la page d’essai et une planche d’étiquettes ensemble contre une fenêtre. Quand elles se superposent, mettez les étiquettes dans l’imprimante.</p>
           <h3>4. Scannez-en une avant de tout coller</h3>
@@ -408,7 +416,7 @@
 
     <section class="section lm-promo" aria-labelledby="promo-title">
       <div class="wrap">
-        <div><h2 id="promo-title">Ne tapez plus les prix deux fois.</h2><p>TunisPOS est un logiciel de caisse pour le PC Windows de votre magasin. Vos articles, vos prix et vos codes-barres y sont une seule fois : la caisse vend avec, et les étiquettes s’impriment depuis la même liste. Sans internet, en français et en arabe. En Tunisie, 490 DT pour une épicerie, payés une fois, installation et formation comprises.</p><p class="seo-fine">Vous êtes hors de Tunisie ? <a href="../#countries" hreflang="en">Voyez d’abord les pays et les prix (en anglais)</a>.</p>
+        <div><h2 id="promo-title">Ne tapez plus les prix deux fois.</h2><p>TunisPOS est un logiciel de caisse pour le PC Windows de votre magasin. Vos articles, vos prix et vos codes-barres y sont une seule fois&nbsp;: la caisse vend avec, et les étiquettes s’impriment depuis la même liste. Sans internet, en français et en arabe. En Tunisie, 490 DT pour une épicerie, payés une fois, installation et formation comprises.</p><p class="seo-fine">Vous êtes hors de Tunisie&nbsp;? <a href="../#countries" hreflang="en">Voyez d’abord les pays et les prix (en anglais)</a>.</p>
           <a class="btn btn-gold" href="../logiciel-caisse-epicerie/#top">Voir la caisse</a></div>
         <a href="../logiciel-caisse-epicerie/#top" tabindex="-1" aria-hidden="true"><img src="../assets/img/screens/epicerie-caisse.webp" alt="La caisse TunisPOS d’une épicerie, avec une vente en cours" width="1366" height="768" loading="lazy"></a>
       </div>
@@ -416,15 +424,16 @@
 
     <section class="section faq" id="questions">
       <div class="wrap faq-grid">
-        <div class="section-head"><h2>Bon à savoir.</h2><p>Il manque quelque chose ? Écrivez-nous sur WhatsApp.</p></div>
+        <div class="section-head"><h2>Bon à savoir.</h2><p>Il manque quelque chose&nbsp;? Écrivez-nous sur WhatsApp.</p></div>
         <div class="faq-list">
-          <details><summary>C’est vraiment gratuit ?</summary><p>Oui. Pas de compte, pas de filigrane, pas de limite. Nous faisons un logiciel de caisse, et c’est par cette page que certains commerçants nous trouvent.</p></details>
-          <details><summary>Où va ma liste ?</summary><p>Nulle part. La page travaille dans votre navigateur et n’envoie vos articles à personne. Ils restent sur cet ordinateur, donc vous les retrouvez demain. « Repartir de zéro » les efface.</p></details>
-          <details><summary>Quels codes-barres sont possibles ?</summary><p>EAN-13, EAN-8 et UPC-A pour les produits qui ont déjà un numéro, et Code 128 pour vos propres codes avec des lettres. Avec 12 chiffres qui ne sont pas un UPC, la page calcule le 13e.</p></details>
-          <details><summary>Mon article n’a pas de code-barres.</summary><p>Laissez la case vide : le prix prend la place. Ou donnez-lui votre propre code, par exemple A-102, et enregistrez ce code dans votre caisse.</p></details>
-          <details><summary>Puis-je utiliser ma liste Loyverse ou Square ?</summary><p>Oui. Exportez les articles dans un fichier CSV et ouvrez-le ici. La page trouve seule le nom, le prix et le code-barres.</p></details>
-          <details><summary>Et avec une imprimante d’étiquettes ?</summary><p>Choisissez « Imprimante d’étiquettes » avec la taille de votre rouleau, puis cette imprimante dans la fenêtre d’impression.</p></details>
-          <details><summary>Puis-je écrire en arabe ?</summary><p>Oui. Les noms en arabe, en français ou dans les deux langues s’impriment dans le bon sens.</p></details>
+          <details><summary>C’est vraiment gratuit&nbsp;?</summary><p>Oui. Pas de compte, pas de filigrane, pas de limite. Nous faisons un logiciel de caisse, et c’est par cette page que certains commerçants nous trouvent.</p></details>
+          <details><summary>Où va ma liste&nbsp;?</summary><p>Nulle part. La page travaille dans votre navigateur et n’envoie vos articles à personne. Ils restent sur cet ordinateur, donc vous les retrouvez demain. «&nbsp;Repartir de zéro&nbsp;» les efface.</p></details>
+          <details><summary>Quels codes-barres sont possibles&nbsp;?</summary><p>EAN-13, EAN-8 et UPC-A pour les produits qui ont déjà un numéro, et Code 128 pour vos propres codes avec des lettres. Avec 12 chiffres qui ne sont pas un UPC, la page calcule le 13e.</p></details>
+          <details><summary>Mon article n’a pas de code-barres.</summary><p>Laissez la case vide&nbsp;: le prix prend la place. Ou donnez-lui votre propre code, par exemple A-102, et enregistrez ce code dans votre caisse.</p></details>
+          <details><summary>Puis-je utiliser ma liste Loyverse ou Square&nbsp;?</summary><p>Oui. Exportez les articles dans un fichier CSV et ouvrez-le ici. La page trouve seule le nom, le prix et le code-barres.</p></details>
+          <details><summary>Et avec une imprimante d’étiquettes&nbsp;?</summary><p>Choisissez «&nbsp;Imprimante d’étiquettes&nbsp;» avec la taille de votre rouleau, puis cette imprimante dans la fenêtre d’impression.</p></details>
+          <details><summary>Puis-je écrire en arabe&nbsp;?</summary><p>Oui. Les noms en arabe, en français ou dans les deux langues s’impriment dans le bon sens.</p></details>
+          <details><summary>Et les étiquettes de ma balance&nbsp;?</summary><p>Leur code-barres contient le poids ou le prix. <a href="../code-barres-balance/">Le lecteur de code-barres de balance</a> montre ce que dit la vôtre, et quelle caisse la comprend.</p></details>
         </div>
       </div>
     </section>
@@ -437,7 +446,7 @@
         <a class="brand" href="#top"><img src="../assets/img/logo.svg" alt="" width="36" height="36"><span>Tunis<b>POS</b></span></a>
         <p lang="en">Smart Retail. Tunisian Touch.</p>
           <p class="sfax"><svg class="door-ico" viewBox="0 0 40 56" aria-hidden="true"><path d="M5 54V22a15 15 0 0 1 30 0v32zM20 7v47M9 54V23a11 11 0 0 1 22 0v31"></path><circle cx="16" cy="33" r="1.6"></circle><circle cx="24" cy="33" r="1.6"></circle><path d="M2 54h36"></path><g class="studs"><circle cx="13" cy="24" r=".9"></circle><circle cx="27" cy="24" r=".9"></circle><circle cx="13" cy="42" r=".9"></circle><circle cx="27" cy="42" r=".9"></circle><circle cx="20" cy="15" r=".9"></circle></g></svg><span data-i18n="mo.3.t">Fait à Sfax, en Tunisie</span></p>
-        <p class="footer-about" data-i18n="footer.about">Logiciel de caisse tunisien pour cafés, restaurants et épiceries. Licence à vie dès 490 DT ; matériel sur commande.</p>
+        <p class="footer-about" data-i18n="footer.about">Logiciel de caisse tunisien pour cafés, restaurants et épiceries. Licence à vie dès 490 DT&nbsp;; matériel sur commande.</p>
       </div>
       <nav class="footer-links footer-trades" aria-label="Logiciel de caisse par métier" data-i18n-aria="footer.trades">
         <a href="../logiciel-caisse-cafe/" data-i18n="footer.cafe">Caisse café</a>
@@ -445,8 +454,9 @@
         <a href="../logiciel-caisse-epicerie/" data-i18n="footer.epi">Caisse épicerie</a>
         <a href="../caisse-vente-au-poids/" hreflang="fr" data-i18n="footer.poids">Vente au poids</a>
         <a href="../prix-caisse-enregistreuse-tunisie/" hreflang="fr" data-i18n="footer.prix">Prix d'une caisse</a>
-        <a href="../caisse-pc-windows/" hreflang="fr" data-i18n="footer.pc">Loyverse sur PC ?</a>
+        <a href="../caisse-pc-windows/" hreflang="fr" data-i18n="footer.pc">Loyverse sur PC&nbsp;?</a>
         <a href="../etiquettes-prix-gratuites/" hreflang="fr" data-i18n="footer.labels" aria-current="page">Étiquettes de prix gratuites</a>
+        <a href="../code-barres-balance/" hreflang="fr" data-i18n="footer.scale">Lire un code-barres de balance</a>
       </nav>
       <nav class="footer-links" aria-label="Pied de page" data-i18n-aria="footer.aria">
         <a href="../fr/#metiers" data-i18n="nav.modules">Modules</a>
