@@ -42,12 +42,22 @@ const EUR_PRICES = [
 const FILM = {
   fr: { id: '_7ZyKDAdbe8', date: '2026-12-24', poster: 'assets/img/film-fr.webp', teaser: 'assets/video/teaser-fr.mp4', name: 'TunisPOS : Karim, son épicerie et sa caisse', desc: "Une soirée dans une épicerie tunisienne, en 55 secondes : scanner, vendre au poids, rendre la monnaie, fermer la caisse, avec ou sans internet." },
   en: { id: 'opQT-NbnW1Y', date: '2026-12-24', poster: 'assets/img/film-en.webp', teaser: 'assets/video/teaser-en.mp4', name: 'TunisPOS: Karim, his shop and his till', desc: 'One evening in a grocery shop, in 55 seconds: scan, sell by weight, give change, close the till, with or without internet.' },
-  ar: { id: 'EAV5FWqF20w', date: '2026-12-24', poster: 'assets/img/film-ar.webp', teaser: 'assets/video/teaser-ar.mp4', name: 'TunisPOS: كريم وحانوته وكاسته', desc: 'سهرية في حانوت تونسي، في 55 ثانية: مسح الباركود، البيع بالميزان، إرجاع الصرف وغلق الصندوق، بالإنترنت أو من دونه.' }
+  ar: { id: 'EAV5FWqF20w', date: '2026-12-24', poster: 'assets/img/film-ar.webp', teaser: 'assets/video/teaser-ar.mp4', name: 'TunisPOS: كريم وحانوته وكاسته', desc: 'سهرية في حانوت تونسي، في 55 ثانية: مسح الباركود، البيع بالميزان، إرجاع الصرف وغلق الصندوق، بالإنترنت أو من دونه.' },
+  switch: { lang: 'en', id: 'c-ubhKmt_ZM', date: '2026-12-26', length: 'PT46S', poster: 'assets/img/film-switch.webp', teaser: 'assets/video/teaser-switch.mp4', name: 'Moving from Loyverse or Square? Keep your product list', desc: 'Export your item list, give the file to TunisPOS as it is, check every line, one click: 121 products, ready to sell.' },
+  windows: { lang: 'en', id: 'P0hn5MPzxDQ', date: '2026-12-26', length: 'PT44S', poster: 'assets/img/film-windows.webp', teaser: 'assets/video/teaser-windows.mp4', name: 'Loyverse on a Windows PC: what works and what does not', desc: 'Loyverse POS is an app for phones and tablets, and a PC gets its Back Office in the browser. TunisPOS is a till for the PC itself.' },
+  weight: { lang: 'en', id: 'zOjtBVlSyhE', date: '2026-12-26', length: 'PT47S', poster: 'assets/img/film-weight.webp', teaser: 'assets/video/teaser-weight.mp4', name: 'Butcher and grocery till: sell by weight, amount or scale label', desc: 'Five pounds of almonds: type the amount, type the weight, or scan the label your scale prints.' },
+  offline: { lang: 'en', id: 'tpAKYGoIdQ4', date: '2026-12-26', length: 'PT47S', poster: 'assets/img/film-offline.webp', teaser: 'assets/video/teaser-offline.mp4', name: 'No internet? This till keeps selling', desc: 'A sale from the first scan to the receipt, with no internet connection: scan, weigh, give change, print.' },
+  two: { lang: 'en', id: 'o6n2P7y8JO0', date: '2026-12-26', length: 'PT47S', poster: 'assets/img/film-two.webp', teaser: 'assets/video/teaser-two.mp4', name: 'One till in Arabic and English', desc: 'Each person signs in, and the same till opens in Arabic or in English.' }
 };
 const REEL = {
   fr: { h: 'Karim, en une minute.', p: 'Une soirée dans une épicerie, du premier cri au café. Les écrans du film sont ceux de la vraie caisse.', play: 'Voir le film', len: '55 s', aria: 'Voir le film TunisPOS, 55 secondes', note: 'Voir le film' },
   en: { h: 'Karim, in one minute.', p: 'One evening in a grocery shop, from the first shout to the coffee. The screens in the film are the real till.', play: 'Watch the film', len: '55 s', aria: 'Watch the TunisPOS film, 55 seconds', note: 'Watch the film' },
-  ar: { h: 'كريم، في دقيقة واحدة.', p: 'أمسية في حانوت، من أول «يا كريم!» إلى فنجان القهوة. الشاشات في الفيلم هي شاشات الصندوق الحقيقية.', play: 'شاهد الفيلم', len: '55 ث', aria: 'شاهد فيلم TunisPOS، 55 ثانية', note: 'شاهد الفيلم' }
+  ar: { h: 'كريم، في دقيقة واحدة.', p: 'أمسية في حانوت، من أول «يا كريم!» إلى فنجان القهوة. الشاشات في الفيلم هي شاشات الصندوق الحقيقية.', play: 'شاهد الفيلم', len: '55 ث', aria: 'شاهد فيلم TunisPOS، 55 ثانية', note: 'شاهد الفيلم' },
+  switch: { h: 'See the move in 46 seconds.', p: 'A list of 121 products, from the export file to the till. The screens are the real program.', play: 'Watch the film', len: '46 s', aria: 'Watch how a product list moves into TunisPOS, 46 seconds', note: 'Watch the film' },
+  windows: { h: 'Loyverse on a Windows PC?', p: 'What loyverse.com says, and a till made for the PC, in 44 seconds. The TunisPOS screens are the real program.', play: 'Watch the film', len: '44 s', aria: 'Watch: Loyverse on a Windows PC, 44 seconds', note: 'Watch the film' },
+  weight: { h: 'Five pounds of almonds, please.', p: 'By amount, by weight and by the scale\'s label, in 47 seconds. The screens are the real program.', play: 'Watch the film', len: '47 s', aria: 'Watch how TunisPOS sells by weight, 47 seconds', note: 'Watch the film' },
+  offline: { h: 'The internet goes down. Watch.', p: 'A whole sale, from the first scan to the receipt, in 47 seconds. The screens are the real program.', play: 'Watch the film', len: '47 s', aria: 'Watch TunisPOS sell without internet, 47 seconds', note: 'Watch the film' },
+  two: { h: 'One till, two languages.', p: 'The same shop in English and in Arabic, in 47 seconds. The screens are the real program.', play: 'Watch the film', len: '47 s', aria: 'Watch one TunisPOS till in Arabic and English, 47 seconds', note: 'Watch the film' }
 };
 // A page may have a film of its own (film: 'switch' in pages.mjs); else the one of its language.
 const filmOf = (p) => (p.tool ? null : FILM[p.film]?.id ? FILM[p.film] : FILM[p.lang].id ? FILM[p.lang] : FILM.fr.id ? FILM.fr : null);
@@ -161,7 +171,7 @@ function jsonLd(p, doc) {
     org.contactPoint.areaServed = undefined;
     website.inLanguage = ['en', 'ar', 'fr'];
     org.contactPoint.availableLanguage = ['English', 'French', 'Arabic'];
-    software.description = 'Offline point-of-sale software for cafés, restaurants and small shops: tables, kitchen tickets, barcodes and stock, in English, French and Arabic.';
+    software.description = 'Offline point-of-sale software for food shops, cafés and restaurants: barcodes, sale by weight, stock, tables and kitchen tickets, in English, French and Arabic.';
     if (p.from) software.description = 'برنامج كاشير يعمل بدون إنترنت للمتاجر والمقاهي والمطاعم: باركود وبيع بالوزن ومخزون وطاولات وطلبات مطبخ، بالعربية والإنجليزية والفرنسية.';
     software.screenshot = ['en-till', 'en-pay', 'en-shift', 'en-bytill'].map((s) => BASE + 'assets/img/screens/' + s + '.webp');
     software.featureList = ['Works offline', 'Table plan and waiters', 'Bar and kitchen tickets', 'Split bills', 'Barcodes and sale by weight', 'Excel import', 'English, French and Arabic'];

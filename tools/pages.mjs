@@ -88,6 +88,7 @@ export const pages = [
   {
     path: 'arabic-english-epos/',
     lang: 'en',
+    film: 'two',
     alts: [['en', 'arabic-english-epos/'], ['ar', 'arabic-pos/']],
     article: 'arabicEnglish',
     articleFirst: true,
@@ -96,11 +97,12 @@ export const pages = [
     description: 'Till software in Arabic and English for halal butchers, bakeries and grocers in the UK. Works offline, sells by weight, paid once: €590.',
     h1: 'One till. Arabic and English.',
     lede: 'For halal, Middle Eastern and North African food shops. Everyone works in their own language, the till keeps selling without internet, and you pay once: €590.',
-    heroImg: { src: 'assets/img/screens/ar-shop.webp', alt: 'The TunisPOS grocery till in Arabic, with prices in euros' }
+    heroImg: { src: 'assets/img/screens/ar-shop.webp', alt: 'The TunisPOS grocery till in Arabic, with prices in pounds' }
   },
   {
     path: 'offline-pos-software/',
     lang: 'en',
+    film: 'offline',
     article: 'offline',
     articleFirst: true,
     crumb: 'Offline POS software',
@@ -124,6 +126,7 @@ export const pages = [
   {
     path: 'switch-pos-keep-products/',
     lang: 'en',
+    film: 'switch',
     money: 'gbp',
     article: 'switching',
     articleFirst: true,
@@ -138,6 +141,7 @@ export const pages = [
   {
     path: 'pos-for-windows-pc/',
     lang: 'en',
+    film: 'windows',
     alts: [['en', 'pos-for-windows-pc/'], ['fr', 'caisse-pc-windows/']],
     article: 'windowsPc',
     articleFirst: true,
@@ -163,6 +167,7 @@ export const pages = [
   {
     path: 'butcher-epos-by-weight/',
     lang: 'en',
+    film: 'weight',
     money: 'gbp',
     alts: [['en', 'butcher-epos-by-weight/'], ['fr', 'caisse-vente-au-poids/']],
     article: 'byWeight',
@@ -201,7 +206,7 @@ export const pages = [
     description: 'برنامج كاشير للبقالات والملاحم والمقاهي والمطاعم العربية خارج تونس: يعمل بدون إنترنت، بالعربية والإنجليزية، مع البيع بالوزن. 590 يورو تُدفع مرة واحدة.',
     h1: 'كاشير عربي وإنجليزي.',
     lede: 'للبقالات والملاحم والمخابز والمطاعم العربية خارج تونس. كل موظف يعمل بلغته، والبيع لا يتوقف إذا انقطع الإنترنت، وتدفع مرة واحدة: 590 يورو.',
-    heroImg: { src: 'assets/img/screens/ar-shop.webp', alt: 'كاشير TunisPOS بالعربية في بقالة، والأسعار باليورو' }
+    heroImg: { src: 'assets/img/screens/ar-shop.webp', alt: 'كاشير TunisPOS بالعربية في بقالة، والأسعار بالجنيه الإسترليني' }
   },
   // A free tool that shops look for (2026-12-26): price labels with barcodes. Words and page in labels.mjs, machine in assets/js/labels.js.
   {
@@ -387,7 +392,7 @@ ${calc({ price: 490, lang: 'fr', label: 'Votre abonnement par mois', fee: '50 DT
 
   arabicEnglish: article('A till for a shop with two languages', `
           <p>In many halal and Arab food shops, the owner prefers Arabic, the weekend cashier reads English, and the accountant wants the figures in English. In TunisPOS the language changes in one click: Arabic is written right to left, as it should be, and the prices, the stock and the sales stay the same.</p>
-          <figure class="seo-shot"><img src="assets/img/screens/ar-shop.webp" alt="TunisPOS in Arabic: a grocery sale of €9.30, read from right to left" width="1366" height="768" loading="lazy"><figcaption>A sample grocery, in Arabic and in euros. Each user keeps their own language.</figcaption></figure>
+          <figure class="seo-shot"><img src="assets/img/screens/ar-shop.webp" alt="TunisPOS in Arabic: a grocery sale of £17.05, read from right to left" width="1366" height="768" loading="lazy"><figcaption>A sample grocery, in Arabic and in pounds. Each user keeps their own language.</figcaption></figure>
           <h3>Sell the way you already sell</h3>
           <ul>
             <li>By barcode: scan it, and the name, the price and the total are there.</li>
@@ -540,7 +545,7 @@ ${calc({ price: 495, lang: 'en', cur: '£', label: 'Your monthly till fee', fee:
 
   arabicAbroad: article('كاشير لمتجر يتكلم لغتين', `
           <p>في كثير من المتاجر العربية في الخارج، يفضّل صاحب المحل العربية، ويقرأ الموظف الإنجليزية، ويريد المحاسب الأرقام بالإنجليزية. في TunisPOS تتغيّر اللغة بضغطة واحدة: العربية من اليمين إلى اليسار كما يجب، والأسعار والمخزون والمبيعات تبقى كما هي.</p>
-          <figure class="seo-shot"><img src="assets/img/screens/ar-shop.webp" alt="كاشير TunisPOS بالعربية: عملية بيع في بقالة بقيمة 9.30 يورو" width="1366" height="768" loading="lazy"><figcaption>بقالة للتجربة، بالعربية وباليورو. كل مستخدم يحتفظ بلغته.</figcaption></figure>
+          <figure class="seo-shot"><img src="assets/img/screens/ar-shop.webp" alt="كاشير TunisPOS بالعربية: عملية بيع في بقالة بقيمة 17.05 جنيه إسترليني" width="1366" height="768" loading="lazy"><figcaption>بقالة للتجربة، بالعربية وبالجنيه الإسترليني. كل مستخدم يحتفظ بلغته.</figcaption></figure>
           <h3>بِع كما تبيع اليوم</h3>
           <ul>
             <li>بالباركود: مرّر السلعة، فيظهر اسمها وسعرها والمجموع.</li>

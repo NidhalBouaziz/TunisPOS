@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="../assets/css/premium.css?v=7f99b16b">
   <link rel="stylesheet" href="../assets/css/depth.css?v=1f58955d">
   <link rel="stylesheet" href="../assets/css/en.css?v=82c3b95c">
-  <link rel="stylesheet" href="../assets/css/noir.css?v=f2999759">
+  <link rel="stylesheet" href="../assets/css/noir.css?v=0abe394e">
   <script>(function (d) { if (matchMedia("(prefers-reduced-motion: no-preference)").matches) d.classList.add("js-motion"); if (window.WebGL2RenderingContext) d.classList.add("gl"); })(document.documentElement);</script>
 
   <!--LD-JSON-->
@@ -87,7 +87,7 @@
         "ar",
         "en"
       ],
-      "description": "Offline point-of-sale software for cafés, restaurants and small shops: tables, kitchen tickets, barcodes and stock, in English, French and Arabic.",
+      "description": "Offline point-of-sale software for food shops, cafés and restaurants: barcodes, sale by weight, stock, tables and kitchen tickets, in English, French and Arabic.",
       "screenshot": [
         "https://tunispos.bouaziznidhal.me/assets/img/screens/en-till.webp",
         "https://tunispos.bouaziznidhal.me/assets/img/screens/en-pay.webp",
@@ -256,16 +256,16 @@
     {
       "@type": "VideoObject",
       "@id": "https://tunispos.bouaziznidhal.me/offline-pos-software#film",
-      "name": "TunisPOS: Karim, his shop and his till",
-      "description": "One evening in a grocery shop, in 55 seconds: scan, sell by weight, give change, close the till, with or without internet.",
+      "name": "No internet? This till keeps selling",
+      "description": "A sale from the first scan to the receipt, with no internet connection: scan, weigh, give change, print.",
       "thumbnailUrl": [
-        "https://tunispos.bouaziznidhal.me/assets/img/film-en.webp",
-        "https://i.ytimg.com/vi/opQT-NbnW1Y/maxresdefault.jpg"
+        "https://tunispos.bouaziznidhal.me/assets/img/film-offline.webp",
+        "https://i.ytimg.com/vi/tpAKYGoIdQ4/maxresdefault.jpg"
       ],
-      "uploadDate": "2026-12-24T18:00:00+01:00",
-      "duration": "PT55S",
-      "embedUrl": "https://www.youtube.com/embed/opQT-NbnW1Y",
-      "url": "https://www.youtube.com/watch?v=opQT-NbnW1Y",
+      "uploadDate": "2026-12-26T18:00:00+01:00",
+      "duration": "PT47S",
+      "embedUrl": "https://www.youtube.com/embed/tpAKYGoIdQ4",
+      "url": "https://www.youtube.com/watch?v=tpAKYGoIdQ4",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://tunispos.bouaziznidhal.me/#org"
@@ -360,8 +360,8 @@
         <div class="hero-visual en-visual">
           <div class="stage">
             <div class="stage-glow" aria-hidden="true"></div>
-            <div class="en-screen"><img src="../assets/img/screens/en-till.webp" alt="The TunisPOS till in English: café drinks with euro prices and an open sale" width="1366" height="768" fetchpriority="high"></div>
-            <div class="printer" aria-hidden="true"><div class="printer-slot"></div><div class="paper-window"><div class="receipt receipt-print"><p class="r-center r-strong">SAMPLE CAFÉ</p><p class="r-rule"></p><p class="r-row"><span>2 × Espresso</span><span>€4.40</span></p><p class="r-row"><span>1 × Latte</span><span>€3.40</span></p><p class="r-row"><span>1 × Croissant</span><span>€1.80</span></p><p class="r-rule"></p><p class="r-row r-total"><span>TOTAL</span><span>€9.60</span></p><p class="r-rule"></p><p class="r-center">Thank you</p></div></div></div>
+            <div class="en-screen"><img src="../assets/img/screens/en-till.webp" alt="The TunisPOS till in English: groceries with their photos, prices in pounds and an open sale" width="1366" height="768" fetchpriority="high"></div>
+            <div class="printer" aria-hidden="true"><div class="printer-slot"></div><div class="paper-window"><div class="receipt receipt-print"><p class="r-center r-strong">SAMPLE FOOD SHOP</p><p class="r-rule"></p><p class="r-row"><span>1 × Couscous 1 kg</span><span>£1.90</span></p><p class="r-row"><span>0.4 kg Olives</span><span>£3.16</span></p><p class="r-row"><span>1 × Milk 1 L</span><span>£1.20</span></p><p class="r-rule"></p><p class="r-row r-total"><span>TOTAL</span><span>£6.26</span></p><p class="r-rule"></p><p class="r-center">Thank you</p></div></div></div>
             <span class="net" aria-hidden="true"><span class="net-ico"><svg viewBox="0 0 24 24"><path class="a3" d="M2.6 9.4a13.8 13.8 0 0 1 18.8 0"></path><path class="a2" d="M5.8 12.7a9.3 9.3 0 0 1 12.4 0"></path><path class="a1" d="M9 15.9a4.8 4.8 0 0 1 6 0"></path><circle cx="12" cy="19.3" r="1.7"></circle></svg><i></i></span><span class="net-on">Online</span><span class="net-off">Offline</span></span>
           </div>
         </div>
@@ -424,10 +424,10 @@
 
     <section class="section reel" id="reel" aria-labelledby="reel-title">
       <div class="wrap">
-        <div class="section-head"><h2 id="reel-title">Karim, in one minute.</h2><p>One evening in a grocery shop, from the first shout to the coffee. The screens in the film are the real till.</p></div>
-        <a class="reel-frame" href="https://www.youtube.com/watch?v=opQT-NbnW1Y" data-film="opQT-NbnW1Y" target="_blank" rel="noopener" aria-label="Watch the TunisPOS film, 55 seconds">
-          <video class="reel-loop" muted="" playsinline="" preload="none" poster="../assets/img/film-en.webp" data-src="../assets/video/teaser-en.mp4" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
-          <span class="reel-btn"><i aria-hidden="true"></i><b>Watch the film</b><span dir="auto">55 s</span></span>
+        <div class="section-head"><h2 id="reel-title">The internet goes down. Watch.</h2><p>A whole sale, from the first scan to the receipt, in 47 seconds. The screens are the real program.</p></div>
+        <a class="reel-frame" href="https://www.youtube.com/watch?v=tpAKYGoIdQ4" data-film="tpAKYGoIdQ4" target="_blank" rel="noopener" aria-label="Watch TunisPOS sell without internet, 47 seconds">
+          <video class="reel-loop" muted="" playsinline="" preload="none" poster="../assets/img/film-offline.webp" data-src="../assets/video/teaser-offline.mp4" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
+          <span class="reel-btn"><i aria-hidden="true"></i><b>Watch the film</b><span dir="auto">47 s</span></span>
         </a>
       </div>
     </section>
@@ -502,11 +502,11 @@
       <div class="wrap">
         <div class="section-head">
           <h2>These are the real screens.</h2>
-          <p>A sample café, set to English and euros.</p>
+          <p>A sample food shop, set to English and pounds. Euros, dollars and dinars work the same way.</p>
         </div>
         <div class="en-shots" data-ring="">
           <figure class="shot"><button class="shot-btn" type="button" data-full="../assets/img/screens/en-till.webp" aria-label="Enlarge: Till with a sale open"><img src="../assets/img/screens/en-till.webp" alt="Till with a sale open" width="1366" height="768" loading="lazy"></button><figcaption>Tap the photo or scan the barcode. The total stays the biggest thing on the screen.</figcaption></figure>
-          <figure class="shot shot-card" aria-hidden="true"><div class="card receipt"><p class="r-center r-strong">SAMPLE CAFÉ</p><p class="r-rule"></p><p class="r-row"><span>2 × Espresso</span><span>€4.40</span></p><p class="r-row"><span>1 × Latte</span><span>€3.40</span></p><p class="r-row"><span>1 × Croissant</span><span>€1.80</span></p><p class="r-rule"></p><p class="r-row r-total"><span>TOTAL</span><span>€9.60</span></p></div></figure>
+          <figure class="shot shot-card" aria-hidden="true"><div class="card receipt"><p class="r-center r-strong">SAMPLE FOOD SHOP</p><p class="r-rule"></p><p class="r-row"><span>1 × Couscous 1 kg</span><span>£1.90</span></p><p class="r-row"><span>0.4 kg Olives</span><span>£3.16</span></p><p class="r-row"><span>1 × Milk 1 L</span><span>£1.20</span></p><p class="r-rule"></p><p class="r-row r-total"><span>TOTAL</span><span>£6.26</span></p></div></figure>
           <figure class="shot"><button class="shot-btn" type="button" data-full="../assets/img/screens/en-pay.webp" aria-label="Enlarge: Payment window"><img src="../assets/img/screens/en-pay.webp" alt="Payment window" width="1366" height="768" loading="lazy"></button><figcaption>Cash, change and split payments in one window.</figcaption></figure>
           <figure class="shot shot-card" aria-hidden="true"><div class="card card-net"><svg viewBox="0 0 24 24"><path d="M2.6 9.4a13.8 13.8 0 0 1 18.8 0M5.8 12.7a9.3 9.3 0 0 1 12.4 0M9 15.9a4.8 4.8 0 0 1 6 0" opacity=".35"></path><circle cx="12" cy="19.3" r="1.7"></circle><path class="cut" d="M4 4l16 16"></path></svg><b>Works without internet</b></div></figure>
           <figure class="shot"><button class="shot-btn" type="button" data-full="../assets/img/screens/en-shift.webp" aria-label="Enlarge: End of shift window"><img src="../assets/img/screens/en-shift.webp" alt="End of shift window" width="1366" height="768" loading="lazy"></button><figcaption>Before a cashier leaves, the till shows what is still open, then prints the shift ticket.</figcaption></figure>
@@ -825,7 +825,7 @@
       <div class="footer-brand">
         <a class="brand" href="#top"><img src="../assets/img/logo.svg" alt="" width="36" height="36"><span>Tunis<b>POS</b></span></a>
         <p>Smart Retail. Tunisian Touch.</p>
-        <p class="footer-about">Point-of-sale software for cafés, restaurants and small shops. Made in Sfax, Tunisia.</p>
+        <p class="footer-about">Point-of-sale software for food shops, cafés and restaurants. Made in Sfax, Tunisia.</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="#prices">Prices</a>
