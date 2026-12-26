@@ -22,6 +22,7 @@ const enTemplate = readFileSync(join(here, 'en.template.html'), 'utf8');
 const AR = JSON.parse(readFileSync(join(here, 'i18n-ar.json'), 'utf8'));
 const AR_ABROAD = JSON.parse(readFileSync(join(here, 'i18n-ar-abroad.json'), 'utf8'));
 const { pages, articles } = await import('./pages.mjs');
+const { tool, toolNote } = await import('./labels.mjs');
 
 const PRICES = [
   { key: 'epicerie', name: 'TunisPOS Épicerie', price: '490', desc: 'Licence à vie pour un poste, installation et prise en main incluses. Matériel sur commande.' },
@@ -46,9 +47,11 @@ const REEL = {
   en: { h: 'Karim, in one minute.', p: 'One evening in a grocery shop, from the first shout to the coffee. The screens in the film are the real till.', play: 'Watch the film', len: '55 s', aria: 'Watch the TunisPOS film, 55 seconds', note: 'Watch the film' },
   ar: { h: 'كريم، في دقيقة واحدة.', p: 'أمسية في حانوت، من أول «يا كريم!» إلى فنجان القهوة. الشاشات في الفيلم هي شاشات الصندوق الحقيقية.', play: 'شاهد الفيلم', len: '55 ث', aria: 'شاهد فيلم TunisPOS، 55 ثانية', note: 'شاهد الفيلم' }
 };
-const filmOf = (p) => (FILM[p.lang].id ? FILM[p.lang] : FILM.fr.id ? FILM.fr : null);
+// A page may have a film of its own (film: 'switch' in pages.mjs); else the one of its language.
+const filmOf = (p) => (p.tool ? null : FILM[p.film]?.id ? FILM[p.film] : FILM[p.lang].id ? FILM[p.lang] : FILM.fr.id ? FILM.fr : null);
+const reelOf = (p) => (FILM[p.film]?.id ? REEL[p.film] : REEL[p.lang]);
 function reel(p) {
-  const f = filmOf(p), t = REEL[p.lang];
+  const f = filmOf(p), t = reelOf(p);
   return !f ? '' : `<section class="section reel" id="reel" aria-labelledby="reel-title">
       <div class="wrap">
         <div class="section-head"><h2 id="reel-title">${t.h}</h2><p>${t.p}</p></div>
@@ -184,10 +187,11 @@ function jsonLd(p, doc) {
     }))
   };
   const graph = [org, website, software, webpage, faq];
+  if (p.tool) graph.push({ '@type': 'WebApplication', '@id': url + '#tool', name: p.crumb, url, description: p.description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', inLanguage: p.lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': BASE + '#org' } });
   const film = filmOf(p);
   if (film) {
     webpage.video = { '@id': url + '#film' };
-    graph.push({ '@type': 'VideoObject', '@id': url + '#film', name: film.name, description: film.desc, thumbnailUrl: [BASE + film.poster, `https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`], uploadDate: film.date + 'T18:00:00+01:00', duration: 'PT55S', embedUrl: 'https://www.youtube.com/embed/' + film.id, url: 'https://www.youtube.com/watch?v=' + film.id, inLanguage: Object.keys(FILM).find((k) => FILM[k] === film), publisher: { '@id': BASE + '#org' } });
+    graph.push({ '@type': 'VideoObject', '@id': url + '#film', name: film.name, description: film.desc, thumbnailUrl: [BASE + film.poster, `https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`], uploadDate: film.date + 'T18:00:00+01:00', duration: film.length || 'PT55S', embedUrl: 'https://www.youtube.com/embed/' + film.id, url: 'https://www.youtube.com/watch?v=' + film.id, inLanguage: film.lang || Object.keys(FILM).find((k) => FILM[k] === film), publisher: { '@id': BASE + '#org' } });
   }
   if (p.crumb) {
     webpage.breadcrumb = { '@id': url + '#breadcrumb' };
@@ -312,6 +316,19 @@ for (const p of pages) {
   if (heroTill) doc.querySelector('.hero-visual').setAttribute('data-screen', heroTill);
   // A guide answers first: its text comes right after the headline, before the 3D scene.
   if (p.articleFirst) doc.querySelector('section.hero').insertAdjacentHTML('afterend', '\n\n    ' + articles[p.article]);
+  // A free tool: a short hero, the tool, its guide and its questions. What the page has not, the home page has.
+  if (p.tool) {
+    root.classList.add('tool-page');
+    const main = doc.getElementById('main'), hero = doc.querySelector('section.hero');
+    hero.querySelectorAll('.hero-visual, .facts, .hero-ctas, .hero-kicker').forEach((el) => el.remove());
+    main.innerHTML = '\n    ' + hero.outerHTML + '\n\n    ' + tool(p.lang) + '\n  ';
+    doc.querySelector('.hero-note').innerHTML = toolNote(p.lang) + '<span class="tool-langs">' + p.alts.filter(([l]) => l !== p.lang).map(([l, path]) => `<a href="${path}" hreflang="${l}" lang="${l}">${{ en: 'English', fr: 'Français', ar: 'العربية' }[l]}</a>`).join('') + '</span>';
+    doc.querySelectorAll('script[src^="assets/js/"]').forEach((s) => { if (/(demo|order|depth)\.js$/.test(s.getAttribute('src'))) s.remove(); });
+    doc.querySelector('script[src="assets/js/track.js"]').insertAdjacentHTML('beforebegin', '<script src="assets/js/labels.js" defer></script>\n  ');
+    doc.querySelector('link[href="assets/css/noir.css"]').insertAdjacentHTML('afterend', '\n  <link rel="stylesheet" href="assets/css/labels.css">');
+    doc.querySelectorAll('a[href^="#"]').forEach((a) => { const id = a.getAttribute('href').slice(1); if (id && !doc.getElementById(id)) a.setAttribute('href', (homeOf(p).path || '../') + '#' + id); });
+  }
+  if (p.lang === 'ar') doc.querySelectorAll('a[href="free-price-label-maker/"], a[href="etiquettes-prix-gratuites/"]').forEach((a) => { a.setAttribute('href', 'arabic-price-labels/'); a.removeAttribute('hreflang'); });
   if (p.crumb) {
     const nav = doc.createElement('nav');
     nav.className = 'crumbs';
@@ -326,7 +343,7 @@ for (const p of pages) {
   }
   // English landing pages have no trade tabs: another screen in the hero is enough.
   if (p.heroImg) { const img = doc.querySelector('.en-screen img'); img.setAttribute('src', p.heroImg.src); img.setAttribute('alt', p.heroImg.alt); }
-  if (filmOf(p)) doc.querySelector('.hero-note').insertAdjacentHTML('beforeend', ` <a class="to-reel" href="#reel">${REEL[p.lang].note}</a>`);
+  if (filmOf(p)) doc.querySelector('.hero-note').insertAdjacentHTML('beforeend', ` <a class="to-reel" href="#reel">${reelOf(p).note}</a>`);
   // Arabic pages lead to the Arabic grocery page.
   if (p.lang === 'ar' && !p.from) doc.querySelectorAll('a[href="logiciel-caisse-epicerie/"]').forEach((a) => { a.setAttribute('href', 'caisse-epicerie-arabe/'); if (p.path === 'caisse-epicerie-arabe/') a.setAttribute('aria-current', 'page'); });
 

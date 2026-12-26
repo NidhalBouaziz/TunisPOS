@@ -57,6 +57,7 @@
     if (a.matches('[data-wa]')) hit('whatsapp');
     else if (a.matches('[data-mail]')) hit('email');
   });
+  document.addEventListener('tp:event', function (e) { hit(e.detail); }); // the label maker: one more list printed
   var tried = false;
   var demo = document.getElementById('essayer') || document.getElementById('try');
   if (demo) demo.addEventListener('click', function () { if (!tried) { tried = true; hit('demo'); } });

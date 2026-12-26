@@ -202,6 +202,40 @@ export const pages = [
     h1: 'كاشير عربي وإنجليزي.',
     lede: 'للبقالات والملاحم والمخابز والمطاعم العربية خارج تونس. كل موظف يعمل بلغته، والبيع لا يتوقف إذا انقطع الإنترنت، وتدفع مرة واحدة: 590 يورو.',
     heroImg: { src: 'assets/img/screens/ar-shop.webp', alt: 'كاشير TunisPOS بالعربية في بقالة، والأسعار باليورو' }
+  },
+  // A free tool that shops look for (2026-12-26): price labels with barcodes. Words and page in labels.mjs, machine in assets/js/labels.js.
+  {
+    path: 'free-price-label-maker/',
+    lang: 'en',
+    tool: 'labels',
+    alts: [['en', 'free-price-label-maker/'], ['fr', 'etiquettes-prix-gratuites/'], ['ar', 'arabic-price-labels/']],
+    crumb: 'Free price label maker',
+    title: 'Free price label maker with barcodes, A4 and US Letter | TunisPOS',
+    description: 'Paste a product list, pick your label sheet and print shelf price labels with EAN-13, UPC or Code 128 barcodes. Free, no sign-up, nothing leaves your PC.',
+    h1: 'Free price labels, with barcodes.',
+    lede: 'Paste your list from Excel, or open the export of Loyverse or Square. Choose your label sheet and print. The list never leaves your computer.'
+  },
+  {
+    path: 'etiquettes-prix-gratuites/',
+    lang: 'fr',
+    tool: 'labels',
+    alts: [['en', 'free-price-label-maker/'], ['fr', 'etiquettes-prix-gratuites/'], ['ar', 'arabic-price-labels/']],
+    crumb: 'Étiquettes de prix gratuites',
+    title: 'Étiquettes de prix gratuites avec code-barres, A4 | TunisPOS',
+    description: "Collez votre liste d'articles, choisissez votre planche et imprimez des étiquettes de rayon avec prix et code-barres. Gratuit, sans inscription.",
+    h1: 'Étiquettes de prix gratuites, avec code-barres.',
+    lede: "Collez votre liste depuis Excel, ou ouvrez l'export de Loyverse ou de Square. Choisissez votre planche d'étiquettes et imprimez. La liste ne quitte pas votre ordinateur."
+  },
+  {
+    path: 'arabic-price-labels/',
+    lang: 'ar',
+    tool: 'labels',
+    alts: [['en', 'free-price-label-maker/'], ['fr', 'etiquettes-prix-gratuites/'], ['ar', 'arabic-price-labels/']],
+    crumb: 'ملصقات أسعار مجانية',
+    title: 'ملصقات أسعار مجانية مع باركود للطباعة على ورق A4 | TunisPOS',
+    description: 'الصق قائمة منتجاتك، اختر ورقة الملصقات واطبع ملصقات الأسعار مع الباركود. مجاني، بلا تسجيل، وقائمتك لا تغادر حاسوبك.',
+    h1: 'ملصقات أسعار مجانية، مع باركود.',
+    lede: 'الصق قائمتك من Excel، أو افتح ملف المنتجات المصدَّر من Loyverse أو Square. اختر ورقة الملصقات واطبع. قائمتك لا تغادر حاسوبك.'
   }
 ];
 

@@ -8,6 +8,7 @@ const SCREEN = { en: 'en-till', fr: 'cafe-caisse', ar: 'epicerie-arabe' };
 const TRADE = { cafe: 'cafe-caisse', restaurant: 'carte-restaurant', epicerie: 'epicerie-caisse' };
 const HOME = { en: 'Every cent.\nEvery sale.', fr: 'La caisse qui compte en millimes.', ar: 'الصندوق الذي يحسب حتى المليم.' };
 const LINE = { en: ['Offline POS for Windows', 'English, French, Arabic', 'Paid once, from €590'], fr: ['Café, restaurant, épicerie', 'Sans internet, en français et en arabe', 'Payé une fois, dès 490 DT'], ar: ['مقهى، مطعم، بقالة', 'بلا إنترنت، بالعربية والفرنسية', 'تُدفع مرة واحدة، من 490 دينارًا'], eur: ['بقالة، ملحمة، مقهى، مطعم', 'بدون إنترنت، عربي وإنجليزي', 'تُدفع مرة واحدة: 590 يورو'] };
+const LABELS = { en: ['Paste your list from Excel', 'A4 sheets or a label printer', 'Free, no sign-up'], fr: ['Collez votre liste depuis Excel', 'Planches A4 ou imprimante d’étiquettes', 'Gratuit, sans inscription'], ar: ['الصق قائمتك من Excel', 'أوراق A4 أو طابعة ملصقات', 'مجاني، بلا تسجيل'] };
 
 (async () => {
   const { pages } = await import('./pages.mjs');
@@ -16,8 +17,8 @@ const LINE = { en: ['Offline POS for Windows', 'English, French, Arabic', 'Paid 
   const browser = await chromium.launch({ channel: 'msedge' });
   for (const p of pages) {
     if (only !== undefined && p.path !== only) continue;
-    const ar = p.lang === 'ar', title = p.h1 || HOME[p.lang], lines = p.from ? LINE.eur : LINE[p.lang];
-    const shot = p.heroImg ? p.heroImg.src : `assets/img/screens/${TRADE[p.trade || p.tab] || SCREEN[p.lang]}.webp`;
+    const ar = p.lang === 'ar', title = p.h1 || HOME[p.lang], lines = p.tool ? LABELS[p.lang] : p.from ? LINE.eur : LINE[p.lang];
+    const shot = p.tool ? `assets/img/screens/labels-${p.lang}.webp` : p.heroImg ? p.heroImg.src : `assets/img/screens/${TRADE[p.trade || p.tab] || SCREEN[p.lang]}.webp`;
     const size = title.length > 44 ? 50 : title.length > 30 ? 58 : title.length > 22 ? 66 : 78;
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     await page.setContent(`<!doctype html><html lang="${p.lang}"><meta charset="utf-8"><style>

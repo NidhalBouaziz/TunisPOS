@@ -25,6 +25,7 @@ Static HTML, CSS and JavaScript, hosted on Vercel. Every push to `main` redeploy
 | `/logiciel-caisse-cafe/` | Café landing page |
 | `/logiciel-caisse-restaurant/` | Restaurant landing page |
 | `/logiciel-caisse-epicerie/` | Grocery landing page |
+| `/free-price-label-maker/`, `/etiquettes-prix-gratuites/`, `/arabic-price-labels/` | A free tool that brings shops to the site: price labels with barcodes from a pasted list, an Excel or CSV file, or a Loyverse or Square export. `tool: 'labels'` in `pages.mjs`, words and layout in `tools/labels.mjs`, the machine in `assets/js/labels.js`, styles in `assets/css/labels.css`. The list stays in the visitor's browser |
 
 The French, Arabic and landing pages are generated from `tools/template.html`, the English one from `tools/en.template.html`. The old `/en` addresses redirect (301) in `vercel.json`. **Edit the template, never the generated `index.html` files.**
 
@@ -40,7 +41,10 @@ node build.mjs
 - `tools/i18n-ar.json`: the Arabic text, by `data-i18n` key
 - `tools/pages.mjs`: titles, descriptions, headlines and articles of each page. `articleFirst: true` puts the article right after the opening; `heroImg` is also what the 3D till shows on its screen; a French page takes the till of its `trade` or `tab`
 - `tools/og.cjs`: the picture a shared link shows, one for each page, in `assets/img/share/`. Run it after a change of a title or a screenshot: `node tools/og.cjs [page path]`
+- `tools/labels-shot.cjs`: a full sheet of labels in each language, for the pictures of the label pages. Run it, then `og.cjs`, after a change of the label's design
 - `tools/build.mjs`: writes the pages, SEO tags, structured data (JSON-LD), `sitemap.xml`, `llms.txt` (the facts for AI assistants) and cache-busting fingerprints
+
+The database counts a visit under the page's own address (`site_hit`, 60 addresses a day at most), so a new page needs nothing there. The sales room shows its name once it stands in `PAGE` of `dashboard/assets/app.js`.
 
 After a push is live, `node tools/indexnow.mjs` tells Bing and the search engines that share its list which pages changed. Google needs Search Console instead.
 
