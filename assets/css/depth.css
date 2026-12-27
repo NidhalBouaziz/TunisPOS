@@ -189,8 +189,7 @@ html[lang="ar"] :is(.section-head h2, .hardware h2, .final h2) { letter-spacing:
 
   @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
     .panel-visual { animation-name: unfold; transform-origin: 50% 100%; }
-    .demo .section-head h2 { animation: wipe linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
-    .deck .step-list li { animation: none; }
+        .deck .step-list li { animation: none; }
     .faq .section-head h2, .faq .section-head p, .faq details { animation: none; }
   }
 }
@@ -203,10 +202,7 @@ html[lang="ar"] :is(.section-head h2, .hardware h2, .final h2) { letter-spacing:
 @keyframes labelOut { from { opacity: 1; } to { opacity: 0; } }
 @keyframes labelIn { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
 @keyframes screenIn { from { transform: translateZ(-160px); } to { transform: translateZ(0); } }
-@keyframes unfold { from { opacity: .35; transform: perspective(1400px) rotateX(26deg) translateY(50px); } to { opacity: 1; transform: perspective(1400px) rotateX(0) translateY(0); } }
-@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-[dir="rtl"] .demo .section-head h2 { animation-name: wipeRtl; }
-@keyframes wipeRtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes unfold { from { transform: perspective(1400px) rotateX(26deg) translateY(50px); } to { transform: perspective(1400px) rotateX(0) translateY(0); } }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1080px) {
@@ -260,7 +256,7 @@ html[lang="ar"] .mq-list { letter-spacing: 0; }
 .mq-ctl { display: none; }
 
 /* ---------- Kinetic headlines (split by the script, by word) ---------- */
-.kin .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .07em .14em; margin: 0 -.07em -.14em; }
+.kin .w { display: inline-block; vertical-align: top; padding: 0 .07em .14em; margin: 0 -.07em -.14em; }
 .kin .wi { display: inline-block; transform-origin: 0 100%; }
 [dir="rtl"] .kin .wi { transform-origin: 100% 100%; }
 .section-head h2.kin, .hardware h2.kin { animation: none; }
@@ -272,14 +268,13 @@ html[lang="ar"] .mq-list { letter-spacing: 0; }
   ::view-transition-old(root) { animation: vtOut .3s cubic-bezier(.4, 0, 1, 1) both; }
   ::view-transition-new(root) { animation: vtIn .55s cubic-bezier(0, 0, .2, 1) both; }
 
-  /* Page-load intro: the hero opens like an iris out of the dark, the header drops in */
-  .js-motion .hero-veil { display: block; animation: irisOpen 1.1s cubic-bezier(.65, 0, .2, 1) forwards; }
-  .js-motion .nav-inner { animation: dropIn .8s .25s cubic-bezier(.2, .85, .2, 1) backwards; }
-  .js-motion .tn-bar > * { animation: fadeIn .8s .9s backwards; }
-  .js-motion .stage { animation: stageIn 1.4s .2s cubic-bezier(.2, .85, .2, 1) backwards, float 7s 1.6s ease-in-out infinite; }
+  /* Page-load intro: a ring of light opens across the hero, the header drops in */
+  .js-motion .hero-veil { display: block; animation: irisOpen 1.5s cubic-bezier(.3, .1, .2, 1) forwards; }
+  .js-motion .nav-inner { animation: dropIn .8s 0s cubic-bezier(.2, .85, .2, 1) backwards; }
+  .js-motion .stage { animation: stageIn 1.4s 0s cubic-bezier(.2, .85, .2, 1) backwards, float 7s 1.6s ease-in-out infinite; }
 
   .kin .wi { transition: translate .9s cubic-bezier(.2, .85, .2, 1), rotate .9s cubic-bezier(.2, .85, .2, 1), opacity .6s; transition-delay: calc(var(--i) * 55ms); }
-  .kin:not(.in) .wi { translate: 0 108%; rotate: 7deg; opacity: 0; }
+  .kin:not(.in) .wi { translate: 0 .4em; rotate: 5deg; }
   [dir="rtl"] .kin:not(.in) .wi { rotate: -7deg; }
 
 
@@ -296,12 +291,11 @@ html[lang="ar"] .mq-list { letter-spacing: 0; }
 @keyframes vtOut { to { opacity: 0; translate: 0 -20px; } }
 @keyframes vtIn { from { opacity: 0; translate: 0 28px; } }
 @keyframes irisOpen {
-  from { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%); }
-  to { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 0, 100% 0, 100% 100%, 0 100%, 0 0); visibility: hidden; }
+  from { background-size: 30% 30%; opacity: 1; }
+  to { background-size: 320% 320%; opacity: 0; visibility: hidden; }
 }
-@keyframes dropIn { from { opacity: 0; translate: 0 -24px; } }
-@keyframes fadeIn { from { opacity: 0; } }
-@keyframes stageIn { from { opacity: 0; translate: 0 60px; scale: .9; } }
+@keyframes dropIn { from { translate: 0 -24px; } }
+@keyframes stageIn { from { translate: 0 40px; scale: .94; } }
 @keyframes tickRtl { to { translate: 50% 0; } }
 
 @media (max-width: 640px) {
@@ -319,7 +313,9 @@ html[lang="ar"] .mq-list { letter-spacing: 0; }
 .gl-canvas { display: block; position: sticky; top: 0; width: 100%; height: 100vh; opacity: 0; transition: opacity 1.4s ease; }
 .gl-canvas.on { opacity: 1; }
 .gl .gl-zone .hero { background: transparent; z-index: 2; }
-.gl .gl-zone .hero-visual > * { visibility: hidden; }
+/* The still picture of the till stays until the 3D scene has drawn it (.scene-on), then crossfades: same place, no jump. */
+.gl-zone .hero-visual > * { transition: opacity 1.2s ease, visibility 0s; }
+.scene-on.gl .gl-zone .hero-visual > * { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
 @media (max-width: 920px) {
 }
 

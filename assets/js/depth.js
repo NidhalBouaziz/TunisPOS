@@ -17,6 +17,23 @@
     if (document.readyState === 'complete') later(); else addEventListener('load', later);
     setTimeout(function () { if (!root.classList.contains('gl-ready')) glFail(); }, 12000);
   }
+  // Effects that would leave words out of a picture of the whole page (a listing site's camera, a link preview) wait for
+  // the visitor to move, and for their section to be still ahead, so nothing in view jumps.
+  var moved = false, waiting = [];
+  function ahead() {
+    waiting = waiting.filter(function (w) {
+      if (!moved || !w.ready() || w.el.getBoundingClientRect().top < innerHeight * 0.4) return true;
+      w.go();
+      return false;
+    });
+  }
+  ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown', 'scroll'].forEach(function (type) {
+    addEventListener(type, function () { moved = true; if (waiting.length) ahead(); }, { passive: true, capture: true });
+  });
+  addEventListener('tunispos:scene', ahead);
+  var film = document.querySelector('.film');
+  if (GL && film) waiting.push({ el: film, ready: function () { return root.classList.contains('scene-on'); }, go: function () { root.classList.add('film-3d'); } });
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -203,8 +220,7 @@
     dsec.style.setProperty('--k', (k * k * (3 - 2 * k)).toFixed(3));
   }
   if (dsec && dItems.length > 1) {
-    dsec.classList.add('deck');
-    deckMeasure();
+    waiting.push({ el: dsec, ready: function () { return true; }, go: function () { dsec.classList.add('deck'); deckMeasure(); deckScroll(); } });
     addEventListener('resize', function () { deckMeasure(); deckScroll(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(deckMeasure);
   }

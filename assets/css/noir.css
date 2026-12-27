@@ -65,7 +65,7 @@ h3 { color: #fff; }
 .gl .gl-zone .seo-copy { position: relative; z-index: 2; background: var(--noir); }
 @media (min-width: 921px) { .seo-copy h2 { position: sticky; top: 112px; align-self: start; } }
 .hero::before { opacity: .25; }
-.hero-veil { background: var(--noir); }
+.hero-veil { background: radial-gradient(closest-side, transparent 58%, rgba(255, 244, 214, .5) 66%, rgba(230, 201, 137, .22) 74%, transparent 90%) center / 30% 30% no-repeat; }
 .hero-kicker { color: var(--gold-2); border-color: var(--gold-hair); background: rgba(201, 164, 106, .06); }
 .hero-note { color: var(--on-dark-2); }
 .hero-note a { color: var(--gold-2); }
@@ -76,7 +76,7 @@ h3 { color: #fff; }
 .hero-visual .stage { position: relative; }
 .stage-glow { background: radial-gradient(closest-side, rgba(230, 201, 137, .28), transparent 70%) !important; }
 .en-screen, .hero-visual .screen { box-shadow: 0 0 0 1px var(--gold), 0 40px 80px -30px rgba(0, 0, 0, .95), 0 0 120px -20px rgba(201, 164, 106, .35); }
-html:not(.gl) .hero-visual::before {
+html:not(.scene-on) .hero-visual::before {
   content: ""; position: absolute; left: 50%; top: 46%; width: min(92%, 560px); aspect-ratio: 1; translate: -50% -50%;
   border-radius: 50%; border: 1px solid rgba(230, 201, 137, .7); box-shadow: 0 0 40px rgba(230, 201, 137, .35), inset 0 0 40px rgba(230, 201, 137, .2); pointer-events: none;
 }
@@ -91,31 +91,31 @@ html:not(.gl) .hero-visual::before {
 .film-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .fs:last-child { grid-column: 1 / -1; }
 
-/* WebGL on: the canvas tells the story, the words change scene by scene in a sticky frame */
-.gl .film { height: 640vh; padding: 0; background: transparent; z-index: 2; }
-.gl .film-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding-top: 64px; box-sizing: border-box; }
-.gl .film-grid { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
-.gl .fs { grid-area: 1 / 1; grid-column: 1; max-width: min(560px, 40vw); border: 0; padding: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
-.gl .fs.on, .gl .fs:focus-within { opacity: 1; pointer-events: auto; transition-duration: .7s; }
-.gl .film h2 { font-size: clamp(2.4rem, 4.3vw, 4.5rem); line-height: .96; margin-bottom: 22px; }
+/* WebGL on (.film-3d, set by depth.js once the scene has drawn and the visitor has moved): the canvas tells the story, the words change scene by scene in a sticky frame */
+.film-3d .film { height: 640vh; padding: 0; background: transparent; z-index: 2; }
+.film-3d .film-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding-top: 64px; box-sizing: border-box; }
+.film-3d .film-grid { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+.film-3d .fs { grid-area: 1 / 1; grid-column: 1; max-width: min(560px, 40vw); border: 0; padding: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+.film-3d .fs.on, .film-3d .fs:focus-within { opacity: 1; pointer-events: auto; transition-duration: .7s; }
+.film-3d .film h2 { font-size: clamp(2.4rem, 4.3vw, 4.5rem); line-height: .96; margin-bottom: 22px; }
 .film h2 { overflow-wrap: normal; hyphens: none; }
-.gl .fs p:not(.fs-k) { font-size: 1.12rem; }
+.film-3d .fs p:not(.fs-k) { font-size: 1.12rem; }
 /* the last scene: the ring stands close to the words */
-@media (min-width: 921px) and (orientation: landscape) { .gl .fs[data-s="5"] p:not(.fs-k) { max-width: min(38ch, 28vw); } .gl .fs[data-s="5"] .film-ctas { max-width: min(460px, 32vw); } }
+@media (min-width: 921px) and (orientation: landscape) { .film-3d .fs[data-s="5"] p:not(.fs-k) { max-width: min(38ch, 28vw); } .film-3d .fs[data-s="5"] .film-ctas { max-width: min(460px, 32vw); } }
 @media (prefers-reduced-motion: no-preference) {
-  .gl .fs > * { transition: translate .9s cubic-bezier(.2, .8, .2, 1), clip-path .9s cubic-bezier(.2, .8, .2, 1), opacity .6s; }
-  .gl .fs:not(.on) > * { translate: 0 34px; clip-path: inset(0 0 100% 0); opacity: 0; }
-  .gl .fs.on > :nth-child(2) { transition-delay: .08s; }
-  .gl .fs.on > :nth-child(3) { transition-delay: .18s; }
-  .gl .fs.on > :nth-child(4) { transition-delay: .28s; }
+  .film-3d .fs > * { transition: translate .9s cubic-bezier(.2, .8, .2, 1), clip-path .9s cubic-bezier(.2, .8, .2, 1), opacity .6s; }
+  .film-3d .fs:not(.on) > * { translate: 0 34px; clip-path: inset(0 0 100% 0); opacity: 0; }
+  .film-3d .fs.on > :nth-child(2) { transition-delay: .08s; }
+  .film-3d .fs.on > :nth-child(3) { transition-delay: .18s; }
+  .film-3d .fs.on > :nth-child(4) { transition-delay: .28s; }
 }
 @media (max-width: 920px), (orientation: portrait) {
-  .gl .film-pin { align-items: flex-end; padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
-  .gl .fs { max-width: 100%; }
-  .gl .film h2 { font-size: clamp(2rem, 9.5vw, 3.4rem); margin-bottom: 12px; }
-  .gl .fs p:not(.fs-k) { font-size: 1rem; }
-  .gl .film-pin::before { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(5, 5, 5, .85) 45%); pointer-events: none; }
-  .gl .film-grid { position: relative; }
+  .film-3d .film-pin { align-items: flex-end; padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
+  .film-3d .fs { max-width: 100%; }
+  .film-3d .film h2 { font-size: clamp(2rem, 9.5vw, 3.4rem); margin-bottom: 12px; }
+  .film-3d .fs p:not(.fs-k) { font-size: 1rem; }
+  .film-3d .film-pin::before { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(5, 5, 5, .85) 45%); pointer-events: none; }
+  .film-3d .film-grid { position: relative; }
 }
 html:not(.gl) .gl-stick { display: none; }
 
@@ -187,7 +187,7 @@ html[lang="ar"] .sfax { letter-spacing: 0; font-size: .92rem; }
 /* WebGL gallery: darker stage */
 .gl-gallery .gallery { background: #000; }
 /* the words alternate sides with the scenes (printer, offline: on the far side) */
-@media (min-width: 921px) and (orientation: landscape) { .gl .fs:is([data-s="2"], [data-s="4"]) { justify-self: end; } }
+@media (min-width: 921px) and (orientation: landscape) { .film-3d .fs:is([data-s="2"], [data-s="4"]) { justify-self: end; } }
 /* paper and app objects keep their own dark ink */
 .receipt, .tp-paper, .mq-band, .demo-till, .demo-pp-box, .mock, .card-net, .en-screen {
   --ink: #16130f; --slate: #5d574c; --line: rgba(22, 19, 15, .16); --navy: #16130f;

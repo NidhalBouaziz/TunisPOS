@@ -34,6 +34,8 @@
   var finalSection = document.querySelector('.final');
   var finalTitle = finalSection && finalSection.querySelector('h2');
   splitWords(heroTitle);
+  // The words lift only if the page has just opened: on a slow phone the headline has been read for a while by now.
+  if (heroTitle && performance.now() < 2500) heroTitle.classList.add('rise');
   if (motionOK && finalTitle) {
     splitWords(finalTitle);
     finalSection.classList.add('words-ready');
@@ -50,7 +52,7 @@
 
   // ---- Hero till: the total rings up with each tapped item ----
   var total = document.querySelector('[data-count-to]');
-  if (total && motionOK) {
+  if (total && motionOK && performance.now() < 1500) {
     var steps = [[1250, 3600], [1650, 4800], [2050, 7400], [2450, 10400]];
     var shown = 0;
     total.textContent = tnd(0);
@@ -153,6 +155,7 @@
         }
         reel.style.transitionDelay = (i * 90) + 'ms';
         reel.dataset.target = 10 + Number(ch);
+        reel.style.translate = '0 -' + (Number(ch) * 1.1) + 'em'; // the right figure from the start, then one full turn
         col.appendChild(reel);
         odo.appendChild(col);
         reels.push(reel);

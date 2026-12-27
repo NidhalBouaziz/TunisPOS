@@ -199,7 +199,7 @@ strong { font-weight: 600; }
 .cart-head span:first-child { background: var(--amber-bg); color: var(--amber); padding: 1px 8px; border-radius: 6px; }
 .cart-line { display: flex; justify-content: space-between; gap: 6px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
 .cart-new { animation: rowIn .4s 1.5s both; }
-@keyframes rowIn { from { opacity: 0; transform: translateY(-4px); background: #e8f1fb; } to { opacity: 1; transform: none; } }
+@keyframes rowIn { from { transform: translateY(-4px); background: #e8f1fb; } to { transform: none; } }
 .cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: auto; padding-top: 10px; }
 .cart-total strong { font-size: 1.25rem; letter-spacing: -0.02em; }
 .cart-pay { margin-top: 8px; background: #17824a; color: #fff; text-align: center; font-weight: 600; padding: 9px; border-radius: 9px; font-size: .85rem; }

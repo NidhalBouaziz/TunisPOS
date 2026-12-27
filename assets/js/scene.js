@@ -455,7 +455,8 @@ async function startFilm(zone, film) {
 
     if (composer) { scene.background = BLACK; scene.traverse(toGlow); glowComposer.render(); scene.traverse(back); scene.background = BG; composer.render(); }
     else renderer.render(scene, cam);
-    if (first) { first = false; canvas.classList.add('on'); root.classList.add('gl-ready'); }
+    // The still picture leaves only when the scene can show the same till, its screen included.
+    if (first && (screenMat.map || now - t0 > 6000)) { first = false; canvas.classList.add('on'); root.classList.add('gl-ready', 'scene-on'); dispatchEvent(new Event('tunispos:scene')); }
   }
   let inView = true;
   const setOn = () => { const v = inView && !document.hidden; if (v !== on) { on = v; if (on) requestAnimationFrame(frame); } };
@@ -504,7 +505,7 @@ function startGallery() {
     const u = { uTex: { value: null }, uX: { value: 0 }, uCurve: { value: 0.09 }, uShift: { value: 0 }, uBlur: { value: SMALL ? 1.5 : 3 }, uOn: { value: 0 } };
     const m = new Mesh(geo, new ShaderMaterial({ uniforms: u, vertexShader: vs, fragmentShader: fs, transparent: true }));
     if (i < btns.length) loader.load(img.currentSrc || img.src, (t) => { t.colorSpace = SRGBColorSpace; t.minFilter = LinearMipmapLinearFilter; t.anisotropy = 4;
-      for (let k = i; k < n; k += btns.length) { planes[k].u.uTex.value = t; gsap.to(planes[k].u.uOn, { value: 1, duration: CALM ? 0.3 : 0.8 }); } });
+      for (let k = i; k < n; k += btns.length) { planes[k].u.uTex.value = t; gsap.to(planes[k].u.uOn, { value: 1, duration: CALM ? 0.3 : 0.8, onComplete: () => { if (!on) draw(); } }); } });
     scene.add(m);
     planes.push({ m, u });
   }
@@ -527,6 +528,9 @@ function startGallery() {
       if (target !== null) { off += (target - off) * 0.1; if (Math.abs(target - off) < 0.002) { off = target; if (!hover) target = null; } vel = 0; }
       else { off += vel; vel *= 0.93; if (!CALM && !hover && Math.abs(vel) < 0.002) off -= dir * 0.22 * dt; }
     }
+    draw();
+  }
+  function draw() {
     const v = CALM ? 0 : clamp(Math.abs(vel) * 6 + Math.abs(velocity) * 0.004, 0, 1);
     planes.forEach((p, i) => { p.u.uX.value = wrap(i * STEP + off); p.u.uCurve.value = 0.09 + v * 0.05; p.u.uShift.value = v * 0.012; });
     renderer.render(scene, cam);
