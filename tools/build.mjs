@@ -133,6 +133,7 @@ function jsonLd(p, doc) {
     logo: BASE + 'assets/img/logo-512.png',
     slogan: 'Smart Retail. Tunisian Touch.',
     email: 'contact@bouaziznidhal.me',
+    sameAs: ['https://www.facebook.com/tunispos', 'https://www.youtube.com/@tunispos'],
     areaServed: { '@type': 'Country', name: 'Tunisie' },
     contactPoint: {
       '@type': 'ContactPoint',
