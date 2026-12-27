@@ -20,12 +20,15 @@ Static HTML, CSS and JavaScript, hosted on Vercel. Every push to `main` redeploy
 | `/butcher-epos-by-weight/`, `/caisse-vente-au-poids/` | For butchers, nut and spice shops: by weight, by amount, scale labels. The till is not wired to a scale, and the page says so |
 | `/pos-for-windows-pc/`, `/caisse-pc-windows/` | For people who search "Loyverse for PC": what works on a computer, and TunisPOS. What they say of Loyverse and Square was read on their sites on 2026-12-25 |
 | `/arabic-pos/` | For Arab shops outside Tunisia, in euros: the English template with the words of `tools/i18n-ar-abroad.json` (`from: 'en'`). Its text is standard Arabic, not Tunisian. The build stops and lists what is missing when an English sentence changed |
+| `/pos-libya/` | For shops in Libya, in Arabic ("منظومة"): Libyan dinars, no film, no "How you pay" section, and nothing about selling on credit (undecided, 2026-12-27) |
+| `/pos-gulf/`, `/arabic-pos-gulf/` | For food shops in the UAE, Qatar, Kuwait, Bahrain and Oman, in English and Arabic: UAE dirhams. Such a page replaces sentences of the English template with `say`, drops parts with `drop`, and redraws the receipts with `sample` (`pages.mjs`) |
 | `/caisse-epicerie-arabe/` | Arabic landing page for grocers, twin of `/logiciel-caisse-epicerie/` |
 | `/prix-caisse-enregistreuse-tunisie/` | What a till costs in Tunisia. Hardware prices read online on 2026-12-24: read them again before changing the date |
 | `/logiciel-caisse-cafe/` | Café landing page |
 | `/logiciel-caisse-restaurant/` | Restaurant landing page |
 | `/logiciel-caisse-epicerie/` | Grocery landing page |
 | `/free-price-label-maker/`, `/etiquettes-prix-gratuites/`, `/arabic-price-labels/` | A free tool that brings shops to the site: price labels with barcodes from a pasted list, an Excel or CSV file, or a Loyverse or Square export. `tool: 'labels'` in `pages.mjs`, words and layout in `tools/labels.mjs`, the machine in `assets/js/labels.js`, styles in `assets/css/labels.css`. The list stays in the visitor's browser |
+| `/till-count-sheet/`, `/feuille-de-caisse/`, `/arabic-till-count/` | Third free tool: count the cash drawer, print (A4/A5, 80 mm, empty sheet), send, or take the Excel file. Words in `tools/count.mjs`, notes and coins in `tools/count-data.json`; `python tools/count-excel.py` rewrites the three files in `assets/files/`. Money is counted in whole millimes/fils/pence |
 
 The French, Arabic and landing pages are generated from `tools/template.html`, the English one from `tools/en.template.html`. The old `/en` addresses redirect (301) in `vercel.json`. **Edit the template, never the generated `index.html` files.**
 
@@ -55,6 +58,7 @@ The cart in a ring of gold light. One script draws it everywhere (website, progr
 ## Other files
 
 - `assets/css/style.css`: styles; colour tokens at the top
+- The hero is readable with the first paint, from HTML and CSS alone: nothing with a meaning starts invisible waiting for a script, and the scroll effects move things without hiding them (listing sites photograph the page without scrolling). The still picture of the till stays until the 3D scene has drawn it (`.scene-on`); the film's scroll story and the stacked steps switch on once the visitor moves (`.film-3d`, `.deck`, in `depth.js`).
 - `assets/css/motion.css`: animations (only for visitors who haven't asked for reduced motion)
 - `assets/js/main.js`: tabs, menu, gallery; contact details in `CONTACT`, WhatsApp messages in `WA_MSG`
 - `assets/js/motion.js`: animation behaviour
@@ -64,6 +68,21 @@ The cart in a ring of gold light. One script draws it everywhere (website, progr
 - `assets/fonts/`: Readex Pro and IBM Plex Mono, self-hosted (SIL Open Font License), declared at the top of `style.css`
 - The film: `FILM` in `tools/build.mjs` holds the YouTube ids. Our own poster (`assets/img/film-*.webp`) and five-second teaser (`assets/video/`) show first; the player loads from YouTube only on play.
 - `assets/js/demo.js`: the playable till ("Essayez la caisse")
+
+## Notes and coins of the till-count sheet
+
+Where `tools/count-data.json` comes from (read 27 December 2026). A coin that could not be confirmed is left out; the page has "other coins: amount".
+
+- TND: Banque centrale de Tunisie, financial statements 2022, note 14, https://www.bct.gov.tn/bct/siteprod/documents/etat2022_fr.pdf (2 and 1 millime are left to "other coins")
+- LYD: notes 1, 5, 10, 20 (the 50 was withdrawn in 2024), https://cbl.gov.ly/en/the-central-bank-of-libya-announces-the-withdrawal-of-the-first-and-second-issues-of-fifty-dinar-banknotes-from-circulation/ ; no coins
+- KWD: https://cbk.gov.kw/en/banknotes-and-coins/banknotes/introduction and https://www.cbk.gov.kw/en/banknotes-and-coins/coins
+- BHD: https://www.cbb.gov.bh/currency-issue/ (the site refuses automated reading: seen only through search results)
+- OMR: https://cbo.gov.om/Pages/Currency.aspx (seen only through search results; 100 baisa and more are notes since the 2020 and 2024 withdrawals). Check the coins (5, 10, 25, 50)
+- AED: https://centralbank.ae/en/our-operations/currency-and-coins/ (refuses automated reading: seen through search results); coins 25, 50 fils and 1 dirham
+- QAR: notes from https://www.qcb.gov.qa/en/pages/currentbanknotes.aspx (seen through search results); dirham coins not confirmed, so none
+- EUR: https://www.ecb.europa.eu/euro/banknotes/html/index.en.html and https://www.ecb.europa.eu/euro/coins/html/index.en.html
+- GBP: https://www.bankofengland.co.uk/banknotes/current-banknotes and https://www.royalmint.com/help/trm-faqs/legal-tender-amounts/
+- USD: https://www.uscurrency.gov/denominations and https://home.treasury.gov/news/featured-stories/penny-production-cessation-faqs (the cent is still money)
 
 ## Change prices
 

@@ -114,6 +114,25 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tunispos.bouaziznidhal.me/pos-libya</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/pos-gulf</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/pos-gulf"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/arabic-pos-gulf"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/arabic-pos-gulf</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/pos-gulf"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/arabic-pos-gulf"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tunispos.bouaziznidhal.me/free-price-label-maker</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/free-price-label-maker"/>
@@ -159,6 +178,30 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/scale-barcode-reader"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/code-barres-balance"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/arabic-scale-barcode"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/till-count-sheet</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/till-count-sheet"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/feuille-de-caisse"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/arabic-till-count"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/feuille-de-caisse</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/till-count-sheet"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/feuille-de-caisse"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/arabic-till-count"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunispos.bouaziznidhal.me/arabic-till-count</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunispos.bouaziznidhal.me/till-count-sheet"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunispos.bouaziznidhal.me/feuille-de-caisse"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tunispos.bouaziznidhal.me/arabic-till-count"/>
     <priority>0.8</priority>
   </url>
 </urlset>

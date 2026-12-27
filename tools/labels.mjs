@@ -202,7 +202,7 @@ export function tool(lang) {
 
     <section class="section faq" id="questions">
       <div class="wrap faq-grid">
-        <div class="section-head"><h2>${w.faqTitle}</h2><p>${w.faqLead}</p></div>
+        <div class="section-head"><h2>${w.faqTitle}</h2><p>${w.faqLead}</p><p><a href="${{ en: 'till-count-sheet/', fr: 'feuille-de-caisse/', ar: 'arabic-till-count/' }[lang]}" style="color:var(--gold-2)">${{ en: 'Till count sheet', fr: 'Feuille de caisse', ar: 'ورقة جرد الصندوق' }[lang]}</a></p></div>
         <div class="faq-list">
           ${w.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n          ')}
         </div>

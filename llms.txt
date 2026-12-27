@@ -4,7 +4,7 @@
 
 - For: grocers, butchers and other food shops, small shops, cafés and restaurants.
 - Runs on: a PC with 64-bit Windows 10 or 11. Not on an iPad, a phone or a Mac.
-- Currencies: euro, pound sterling, US dollar and Tunisian dinar, chosen during the setup.
+- Currencies, chosen during the setup: euro, US dollar, pound sterling, Tunisian dinar, Libyan dinar, UAE dirham, Qatari riyal, Kuwaiti dinar, Bahraini dinar and Omani rial.
 - Does: barcode scanner, receipt printer, cash drawer, several tills in one shop, sale by weight or by amount, scale labels, stock and expiry dates, sales paid in part with the rest later, shelf labels, tables and kitchen tickets, a cash count for each cashier at the end of the shift, product lists from Excel, Loyverse or Square.
 - Price outside Tunisia, one till, with remote help for the installation, hardware not included: Shop €590, Café €690, Restaurant €790.
 - Price in Tunisia, one till, installation and training included: Épicerie 490 DT, Café 590 DT, Restaurant 790 DT.
@@ -14,7 +14,7 @@
 
 - Not for sale in: France, Germany, Austria, Italy, Spain, Portugal, Sweden, Norway, Poland, Greece, Hungary, Czechia, Croatia, Slovenia, Lithuania, Latvia, Saudi Arabia, and cafés and restaurants in Belgium.
 - No certified till required: The United Kingdom: HMRC asks for proper records, not an approved till. Ask your accountant before you pay all the same.
-- Ask your accountant first: Ireland, the Netherlands, Luxembourg, Finland, Estonia, Denmark, Switzerland, shops in Belgium, the United States, Canada, Australia, the United Arab Emirates and Oman. We may be able to sell there, once you have confirmed that an ordinary till is allowed for your trade.
+- Ask your accountant first: Ireland, the Netherlands, Luxembourg, Finland, Estonia, Denmark, Switzerland, shops in Belgium, the United States, Canada, Australia, the United Arab Emirates, Oman, Qatar, Kuwait, Bahrain and Libya. We may be able to sell there, once you have confirmed that an ordinary till is allowed for your trade.
 
 ## In English
 
@@ -25,8 +25,10 @@
 - [Switch till and keep your products, paid once](https://tunispos.bouaziznidhal.me/switch-pos-keep-products): Leaving Loyverse, Square or another monthly till? Export your product list and TunisPOS reads the file. Works offline on Windows, from €590, paid once.
 - [Loyverse on a Windows PC: what works, what doesn't](https://tunispos.bouaziznidhal.me/pos-for-windows-pc): Loyverse and Square sell from phones and tablets. See what works on a computer, and a till made for Windows: offline, paid once from €590.
 - [Halal butcher EPOS: weight, amount, scale labels](https://tunispos.bouaziznidhal.me/butcher-epos-by-weight): Till software for halal butchers and food shops: sell by weight or by amount, scan scale labels, work in Arabic and English. Offline, paid once, from €590.
+- [Offline POS for grocery shops in the UAE and Gulf](https://tunispos.bouaziznidhal.me/pos-gulf): Till software in English and Arabic for baqalas, butchers and bakeries in the UAE, Qatar, Kuwait, Bahrain and Oman. Works offline. €590, paid once.
 - [Free price label maker with barcodes, A4 and US Letter](https://tunispos.bouaziznidhal.me/free-price-label-maker): Paste a product list, pick your label sheet and print shelf price labels with EAN-13, UPC or Code 128 barcodes. Free, no sign-up, nothing leaves your PC.
 - [Scale barcode reader: weight or price in the label](https://tunispos.bouaziznidhal.me/scale-barcode-reader): Type or scan the barcode your shop scale prints. See the product number, the weight or the price inside, and whether Square, Loyverse or your till can read it.
+- [Till count sheet: free cash drawer count, print or send](https://tunispos.bouaziznidhal.me/till-count-sheet): Free till count sheet: type how many notes and coins, see the total and what is missing. Print A4, A5 or 80 mm, send it, or take the Excel file.
 
 ## En français
 
@@ -39,11 +41,15 @@
 - [Caisse pour boucherie et fruits secs en Tunisie](https://tunispos.bouaziznidhal.me/caisse-vente-au-poids): Caisse pour boucherie, volaille, fruits secs et épices : au poids, au montant ou avec l'étiquette de la balance. Sans internet, 490 DT payés une fois.
 - [Étiquettes de prix gratuites avec code-barres, A4](https://tunispos.bouaziznidhal.me/etiquettes-prix-gratuites): Collez votre liste d'articles, choisissez votre planche et imprimez des étiquettes de rayon avec prix et code-barres. Gratuit, sans inscription.
 - [Code-barres de balance : lire le poids ou le prix](https://tunispos.bouaziznidhal.me/code-barres-balance): Tapez ou scannez le code-barres de votre balance : numéro de l'article, poids ou prix, et le réglage à faire pour que votre caisse le comprenne. Gratuit.
+- [Feuille de caisse gratuite à imprimer, en dinars](https://tunispos.bouaziznidhal.me/feuille-de-caisse): Feuille de caisse gratuite : comptez billets et pièces en dinars et millimes, voyez l’écart, imprimez en A4, A5 ou 80 mm, ou prenez le fichier Excel.
 
 ## بالعربية
 
 - [برنامج صندوق في تونس للمقاهي والمطاعم والبقالات](https://tunispos.bouaziznidhal.me/ar): TunisPOS برنامج صندوق تونسي للمقاهي والمطاعم والبقالات. الأسعار للبرنامج فقط؛ المعدات متاحة بشكل منفصل. يعمل دون إنترنت، بالعربية والفرنسية.
 - [برنامج كاسة للحانوت والعطار في تونس](https://tunispos.bouaziznidhal.me/caisse-epicerie-arabe): برنامج كاسة بالعربية للحانوت والعطار: باركود، بيع بالميزان، مخزون وتذكرة. يعمل دون إنترنت. 490 دينارًا تُدفع مرة واحدة، مع التركيب والتدريب.
 - [برنامج كاشير عربي وإنجليزي بدون إنترنت، يُدفع مرة واحدة](https://tunispos.bouaziznidhal.me/arabic-pos): برنامج كاشير للبقالات والملاحم والمقاهي والمطاعم العربية خارج تونس: يعمل بدون إنترنت، بالعربية والإنجليزية، مع البيع بالوزن. 590 يورو تُدفع مرة واحدة.
+- [منظومة مبيعات وكاشير للمحلات في ليبيا بدون إنترنت](https://tunispos.bouaziznidhal.me/pos-libya): منظومة كاشير للمواد الغذائية واللحوم والمخابز والمكسرات ومواد التجميل في ليبيا: بدون إنترنت، بالدينار الليبي، 590 يورو تُدفع مرة واحدة.
+- [برنامج كاشير للبقالة في الإمارات والخليج بدون إنترنت](https://tunispos.bouaziznidhal.me/arabic-pos-gulf): برنامج كاشير للبقالة والملحمة والمخبز في الإمارات وقطر والكويت والبحرين وعُمان: عربي وإنجليزي، يعمل بدون إنترنت، 590 يورو تُدفع مرة واحدة.
 - [ملصقات أسعار مجانية مع باركود للطباعة على ورق A4](https://tunispos.bouaziznidhal.me/arabic-price-labels): الصق قائمة منتجاتك، اختر ورقة الملصقات واطبع ملصقات الأسعار مع الباركود. مجاني، بلا تسجيل، وقائمتك لا تغادر حاسوبك.
 - [قارئ باركود الميزان: الوزن أو السعر داخل الملصق](https://tunispos.bouaziznidhal.me/arabic-scale-barcode): اكتب أو امسح باركود الملصق الذي يطبعه ميزانك: ترى رقم المنتج والوزن أو السعر داخله، وكيف تضبط كاستك لتفهمه. مجاني وبلا تسجيل.
+- [ورقة جرد الصندوق: مجانية للطباعة أو الإرسال](https://tunispos.bouaziznidhal.me/arabic-till-count): ورقة جرد الصندوق مجانًا: اكتب عدد الأوراق والقطع، ترى المجموع والفرق، ثم اطبع A4 أو 80 مم، أو أرسل الجرد، أو خذ ملف Excel.

@@ -39,6 +39,16 @@ const TXT = {
   fr: { shop: 'VOTRE COMMERCE', no: 'Ticket n° 0042', items: [['Café express x2', '3,000'], ['Croissant', '1,200'], ["Huile d'olive 1 L", '18,500']], total: ['TOTAL', '22,700 DT'], bye: 'Merci de votre visite', toast: ["Huile d'olive 1 L", '18,500 DT'], paid: 'PAYÉ', kg: '0,452 kg' },
   ar: { shop: 'محلّك', no: 'تذكرة رقم 0042', items: [['قهوة ×2', '3.000'], ['كرواسون', '1.200'], ['زيت زيتون 1 ل', '18.500']], total: ['المجموع', '22.700 DT'], bye: 'شكرًا لزيارتكم', toast: ['زيت زيتون 1 ل', '18.500 DT'], paid: 'مدفوع', kg: '0.452 kg' }
 }[LANG] || null;
+// A page for shops abroad counts in its own money (<html data-money>): the objects show it too.
+const ABROAD = { lyd: ['LYD', '3.000', '5.000', '12.000', '20.000'], aed: ['AED', '12.00', '7.00', '14.00', '33.00'], eur: ['€', '3.00', '1.20', '9.90', '14.10'] }[root.dataset.money];
+if (ABROAD && LANG === 'ar') {
+  const [sign, a, b, c, sum] = ABROAD;
+  TXT.items = [['قهوة ×2', a], ['كرواسون', b], ['زيت 1 ل', c]];
+  TXT.total = ['المجموع', sum + ' ' + sign]; TXT.toast = ['زيت 1 ل', c + ' ' + sign];
+} else if (ABROAD && root.dataset.money === 'aed') {
+  TXT.items = [['Coffee x2', '12.00'], ['Croissant', '7.00'], ['Olive oil 1 L', '34.00']];
+  TXT.total = ['TOTAL', 'AED 53.00']; TXT.toast = ['Olive oil 1 L', 'AED 34.00'];
+}
 const MONO = '"IBM Plex Mono", ui-monospace, monospace', SANS = '"Readex Pro", system-ui, sans-serif';
 const GOLD = '#E6C989', GOLD2 = '#C9A46A';
 function canvasTex(w, h, draw) {

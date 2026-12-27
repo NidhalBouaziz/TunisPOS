@@ -22,7 +22,7 @@ const enTemplate = readFileSync(join(here, 'en.template.html'), 'utf8');
 const AR = JSON.parse(readFileSync(join(here, 'i18n-ar.json'), 'utf8'));
 const AR_ABROAD = JSON.parse(readFileSync(join(here, 'i18n-ar-abroad.json'), 'utf8'));
 const { pages, articles } = await import('./pages.mjs');
-const TOOLS = { labels: await import('./labels.mjs'), scale: await import('./scale.mjs') };
+const TOOLS = { labels: await import('./labels.mjs'), scale: await import('./scale.mjs'), count: await import('./count.mjs') };
 // French writes a space before : ; ? ! and inside « »: it must never end a line.
 const french = (html, lang) => (lang === 'fr' ? html.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : html);
 
@@ -59,8 +59,8 @@ const REEL = {
   offline: { h: 'The internet goes down. Watch.', p: 'A whole sale, from the first scan to the receipt, in 47 seconds. The screens are the real program.', play: 'Watch the film', len: '47 s', aria: 'Watch TunisPOS sell without internet, 47 seconds', note: 'Watch the film' },
   two: { h: 'One till, two languages.', p: 'The same shop in English and in Arabic, in 47 seconds. The screens are the real program.', play: 'Watch the film', len: '47 s', aria: 'Watch one TunisPOS till in Arabic and English, 47 seconds', note: 'Watch the film' }
 };
-// A page may have a film of its own (film: 'switch' in pages.mjs); else the one of its language.
-const filmOf = (p) => (p.tool ? null : FILM[p.film]?.id ? FILM[p.film] : FILM[p.lang].id ? FILM[p.lang] : FILM.fr.id ? FILM.fr : null);
+// A page may have a film of its own (film: 'switch' in pages.mjs), or none (film: false); else the one of its language.
+const filmOf = (p) => (p.tool || p.film === false ? null : FILM[p.film]?.id ? FILM[p.film] : FILM[p.lang].id ? FILM[p.lang] : FILM.fr.id ? FILM.fr : null);
 const reelOf = (p) => (FILM[p.film]?.id ? REEL[p.film] : REEL[p.lang]);
 function reel(p) {
   const f = filmOf(p), t = reelOf(p);
@@ -92,7 +92,7 @@ const share = (p) => `assets/img/share/${p.path.replace(/\/$/, '') || 'home'}.jp
 
 function headTags(p) {
   const url = pub(p.path);
-  const locale = p.from ? 'ar_AR' : p.lang === 'ar' ? 'ar_TN' : p.lang === 'en' ? 'en_GB' : 'fr_TN';
+  const locale = p.locale ? p.locale : p.from ? 'ar_AR' : p.lang === 'ar' ? 'ar_TN' : p.lang === 'en' ? 'en_GB' : 'fr_TN';
   const altLocale = p.from ? 'en_GB' : p.lang === 'fr' ? 'ar_TN' : 'fr_TN';
   const alternates = p.hreflang
     ? `
@@ -242,23 +242,51 @@ function translate(doc) {
   if (contact) contact.setAttribute('dir', 'ltr');
 }
 
-// The English page in Arabic, for shops abroad: every sentence and label must be in i18n-ar-abroad.json, or the build stops.
-function translateAbroad(doc) {
-  const missing = new Set(), clean = (s) => s.trim().replace(/\s+/g, ' ');
-  const say = (text) => { const v = AR_ABROAD[clean(text)]; if (v === undefined) missing.add(clean(text)); return v ?? text; };
+// The English page rewritten sentence by sentence: into Arabic for shops abroad (every sentence and label must be in
+// i18n-ar-abroad.json, or the build stops), and on a country's page with that page's own sentences (say: in pages.mjs,
+// keyed by the English of the template). A sentence of "say" that the template no longer has stops the build too.
+function rewrite(doc, p) {
+  const missing = new Set(), own = p.say || {}, unused = new Set(Object.keys(own)), clean = (s) => s.trim().replace(/\s+/g, ' ');
+  const say = (text) => {
+    const key = clean(text);
+    if (key in own) { unused.delete(key); return own[key]; }
+    if (!p.from) return text;
+    const v = AR_ABROAD[key];
+    if (v === undefined) missing.add(key);
+    return v ?? text;
+  };
   const walk = (el) => {
-    if (['SCRIPT', 'STYLE', 'SVG'].includes(el.tagName.toUpperCase()) || el.closest('.seo-copy, .reel')) return; // these two are written in Arabic already
+    if (['SCRIPT', 'STYLE', 'SVG'].includes(el.tagName.toUpperCase()) || el.closest('.seo-copy, .reel')) return; // these two are written in their language already
     if ([...el.childNodes].some((n) => n.nodeType === 3 && /\p{L}/u.test(n.textContent))) {
       if (el.tagName === 'OPTION' && el.closest('select') && el.value !== '') el.setAttribute('value', el.value); // the order arrives in English
       el.innerHTML = say(el.innerHTML);
     } else [...el.children].forEach(walk);
   };
   walk(doc.body);
-  doc.body.querySelectorAll('[aria-label],[alt],[placeholder]').forEach((el) => ['aria-label', 'alt', 'placeholder'].forEach((a) => { const v = el.getAttribute(a); if (v && /[a-z]{2}/i.test(v) && !el.closest('.seo-copy, .reel')) el.setAttribute(a, say(v)); }));
+  if (p.from) doc.body.querySelectorAll('[aria-label],[alt],[placeholder]').forEach((el) => ['aria-label', 'alt', 'placeholder'].forEach((a) => { const v = el.getAttribute(a); if (v && /[a-z]{2}/i.test(v) && !el.closest('.seo-copy, .reel')) el.setAttribute(a, say(v)); }));
   if (missing.size) throw new Error('i18n-ar-abroad.json lacks:\n' + [...missing].join('\n'));
-  const bar = doc.querySelector('.tn-bar');
-  bar.setAttribute('lang', 'ar');
-  doc.documentElement.setAttribute('data-money', 'eur'); // the till to try counts in euros
+  if (unused.size) throw new Error((p.path || '/') + ': "say" has sentences the template no longer has:\n' + [...unused].join('\n'));
+  if (p.from) {
+    doc.querySelector('.tn-bar').setAttribute('lang', 'ar');
+    doc.documentElement.setAttribute('data-money', 'eur'); // the till to try counts in euros
+  }
+}
+
+// The money a page's till counts in, when it is not its language's: what the empty till shows.
+const ZERO = { gbp: ['£0.00', '£0.00'], lyd: ['LYD 0.000', '0.000 LYD'], aed: ['AED 0.00', '0.00 AED'] };
+function setMoney(doc, p) {
+  doc.documentElement.setAttribute('data-money', p.money);
+  doc.querySelectorAll('#try .demo-total, #try .demo-pp-amount').forEach((el) => { el.textContent = ZERO[p.money][p.lang === 'ar' ? 1 : 0]; });
+}
+
+// The two drawn receipts (hero printer and screen ring), in the page's money.
+function receipts(doc, { rows, total }) {
+  doc.querySelectorAll('.receipt-print, .card.receipt').forEach((box) => {
+    const lines = box.querySelectorAll('.r-row:not(.r-total)');
+    if (lines.length !== rows.length) throw new Error('sample: the drawn receipt has ' + lines.length + ' lines');
+    lines.forEach((line, i) => rows[i].forEach((text, j) => { line.children[j].textContent = text; }));
+    box.querySelector('.r-total').children[1].textContent = total;
+  });
 }
 
 function preselect(doc, trade) {
@@ -313,14 +341,14 @@ for (const p of pages) {
   root.setAttribute('lang', p.lang);
   root.setAttribute('dir', p.lang === 'ar' ? 'rtl' : 'ltr');
 
-  if (p.from) translateAbroad(doc); else if (p.lang === 'ar') translate(doc);
+  if (p.from || p.say) rewrite(doc, p); else if (p.lang === 'ar') translate(doc);
+  if (p.sample) receipts(doc, p.sample);
+  // What a country's page leaves out. "En Tunisie ?" is not asked there.
+  (p.drop || []).forEach((sel) => { const found = doc.querySelectorAll(sel); if (!found.length) throw new Error(p.path + ': nothing to drop at ' + sel); found.forEach((el) => el.remove()); });
   // Arabic text uses its own font file: fetch it early, like the Latin one in the template.
   if (p.lang === 'ar') doc.querySelector('link[rel="preload"][as="font"]').insertAdjacentHTML('afterend', '\n  <link rel="preload" href="assets/fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>');
   if (p.h1) doc.querySelector('.hero-copy h1').textContent = p.h1;
-  if (p.money === 'gbp') {
-    doc.documentElement.setAttribute('data-money', 'gbp');
-    doc.querySelectorAll('#try .demo-total, #try .demo-pp-amount').forEach((el) => { el.textContent = '£0.00'; });
-  }
+  if (p.money) setMoney(doc, p);
   if (p.lede) doc.querySelector('.hero .lede').textContent = p.lede;
   if (p.trade || p.tab) preselect(doc, p.trade || p.tab);
   // The till in the hero is the one of the page's trade (Arabic pages show the Arabic grocery).
@@ -341,7 +369,7 @@ for (const p of pages) {
     doc.querySelectorAll('a[href^="#"]').forEach((a) => { const id = a.getAttribute('href').slice(1); if (id && !doc.getElementById(id)) a.setAttribute('href', (homeOf(p).path || '../') + '#' + id); });
   }
   // The Arabic pages lead to the Arabic tools.
-  if (p.lang === 'ar') for (const [path, ...from] of [['arabic-price-labels/', 'free-price-label-maker/', 'etiquettes-prix-gratuites/'], ['arabic-scale-barcode/', 'scale-barcode-reader/', 'code-barres-balance/']]) from.forEach((f) => doc.querySelectorAll(`a[href="${f}"]`).forEach((a) => { a.setAttribute('href', path); a.removeAttribute('hreflang'); }));
+  if (p.lang === 'ar') for (const [path, ...from] of [['arabic-price-labels/', 'free-price-label-maker/', 'etiquettes-prix-gratuites/'], ['arabic-scale-barcode/', 'scale-barcode-reader/', 'code-barres-balance/'], ['arabic-till-count/', 'till-count-sheet/', 'feuille-de-caisse/']]) from.forEach((f) => doc.querySelectorAll(`a[href="${f}"]`).forEach((a) => { a.setAttribute('href', path); a.removeAttribute('hreflang'); }));
   if (p.crumb) {
     const nav = doc.createElement('nav');
     nav.className = 'crumbs';
@@ -363,6 +391,7 @@ for (const p of pages) {
   // Language link: French pages lead to the Arabic page and back (the English page has its own links).
   const langLink = doc.querySelector('[data-lang-link]') || doc.querySelector('.nav .lang-btn');
   if (p.from) {
+    langLink.setAttribute('href', 'arabic-english-epos/'); // a page without a twin: the English page about Arabic
     langLink.setAttribute('hreflang', 'en');
     langLink.setAttribute('lang', 'en');
     langLink.textContent = 'English';
@@ -433,7 +462,7 @@ writeFileSync(join(site, 'llms.txt'), `# TunisPOS
 
 - For: grocers, butchers and other food shops, small shops, cafés and restaurants.
 - Runs on: a PC with 64-bit Windows 10 or 11. Not on an iPad, a phone or a Mac.
-- Currencies: euro, pound sterling, US dollar and Tunisian dinar, chosen during the setup.
+- Currencies, chosen during the setup: euro, US dollar, pound sterling, Tunisian dinar, Libyan dinar, UAE dirham, Qatari riyal, Kuwaiti dinar, Bahraini dinar and Omani rial.
 - Does: barcode scanner, receipt printer, cash drawer, several tills in one shop, sale by weight or by amount, scale labels, stock and expiry dates, sales paid in part with the rest later, shelf labels, tables and kitchen tickets, a cash count for each cashier at the end of the shift, product lists from Excel, Loyverse or Square.
 - Price outside Tunisia, one till, with remote help for the installation, hardware not included: ${EUR_PRICES.map((o) => o.name.replace('TunisPOS ', '') + ' €' + o.price).join(', ')}.
 - Price in Tunisia, one till, installation and training included: ${PRICES.map((o) => o.name.replace('TunisPOS ', '') + ' ' + o.price + ' DT').join(', ')}.

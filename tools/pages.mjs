@@ -208,6 +208,79 @@ export const pages = [
     lede: 'للبقالات والملاحم والمخابز والمطاعم العربية خارج تونس. كل موظف يعمل بلغته، والبيع لا يتوقف إذا انقطع الإنترنت، وتدفع مرة واحدة: 590 يورو.',
     heroImg: { src: 'assets/img/screens/ar-shop.webp', alt: 'كاشير TunisPOS بالعربية في بقالة، والأسعار بالجنيه الإسترليني' }
   },
+  // Shops in Libya and in the Gulf (setup 1.0.36, 2026-12-27). Their till to try counts in their money; "say" replaces
+  // sentences of the English template on that page only. Nothing about selling on credit on these pages (undecided).
+  {
+    path: 'pos-libya/',
+    lang: 'ar',
+    from: 'en',
+    locale: 'ar_LY',
+    film: false,
+    money: 'lyd',
+    article: 'libya',
+    articleFirst: true,
+    crumb: 'منظومة كاشير لليبيا',
+    title: 'منظومة مبيعات وكاشير للمحلات في ليبيا بدون إنترنت | TunisPOS',
+    description: 'منظومة كاشير للمواد الغذائية واللحوم والمخابز والمكسرات ومواد التجميل في ليبيا: بدون إنترنت، بالدينار الليبي، 590 يورو تُدفع مرة واحدة.',
+    h1: 'منظومة كاشير لمحلك.',
+    lede: 'للمواد الغذائية واللحوم والمخابز والمكسرات ومواد التجميل. تبيع ولو انقطع الإنترنت، وتحسب بالدينار الليبي، وتدفع مرة واحدة: 590 يورو.',
+    heroImg: { src: 'assets/img/screens/ly-shop.webp', alt: 'منظومة كاشير TunisPOS بالعربية في محل، والأسعار بالدينار الليبي' },
+    ogLines: ['مواد غذائية، لحوم، مخبز', 'بدون إنترنت، بالعربية والإنجليزية', 'تُدفع مرة واحدة: 590 يورو'],
+    drop: ['.tn-bar', '[data-credit]', '#pay'],
+    sample: {"rows": [["1 × حليب 1 ل", "5.000"], ["0.250 كغ لوز", "15.000"], ["1 × سكر 1 كغ", "4.500"]], "total": "24.500 LYD"},
+    say: {
+      "Dinars, dirhams, riyals, euros, dollars or pounds, from the till to the reports.": "دينار ليبي بثلاثة أرقام بعد الفاصلة، من الكاشير إلى التقارير.",
+      "Yes. Ten currencies are ready in the setup: the euro, the US dollar and the pound sterling; the Tunisian, Libyan, Kuwaiti and Bahraini dinars; the UAE dirham; the Qatari and Omani riyals. We enter your tax rates with you. They show on the till, the receipt and the reports. Another currency? Ask us first.": "نعم. اختر الدينار الليبي عند التثبيت: ثلاثة أرقام بعد الفاصلة على الكاشير والإيصال والتقارير. ولا توجد نسبة ضريبة جاهزة للدينار الليبي، ويمكنك أن تضيفها.",
+      "A written quote by email, with the bank details. Bank transfer doesn't suit you? We find another way.": "عرض سعر مكتوب، ونتفق معك على الدفع قبل أن نرسل أي شيء.",
+      "By bank transfer, after you receive a written quote with the bank details. If bank transfer is not convenient, contact us: we will discuss an alternative payment arrangement. We never ask for card details.": "يصلك أولًا عرض سعر مكتوب، ونتفق على طريقة الدفع قبل أن نرسل أي شيء. لا نطلب أبدًا بيانات بطاقتك."
+    }
+  },
+  {
+    path: 'pos-gulf/',
+    lang: 'en',
+    film: 'offline',
+    money: 'aed',
+    alts: [['en', 'pos-gulf/'], ['ar', 'arabic-pos-gulf/']],
+    article: 'gulfEn',
+    articleFirst: true,
+    crumb: 'Gulf food shops',
+    title: 'Offline POS for grocery shops in the UAE and Gulf | TunisPOS',
+    description: 'Till software in English and Arabic for baqalas, butchers and bakeries in the UAE, Qatar, Kuwait, Bahrain and Oman. Works offline. €590, paid once.',
+    h1: 'A till for Gulf shops.',
+    lede: 'For the baqala, the butcher, the bakery and the small shop in the UAE, Qatar, Kuwait, Bahrain and Oman. English or Arabic, selling with or without internet, and you pay once: €590.',
+    heroImg: { src: 'assets/img/screens/ae-shop-en.webp', alt: 'The TunisPOS grocery till in English, with prices in UAE dirhams' },
+    ogLines: ['UAE, Qatar, Kuwait, Bahrain, Oman', 'Offline, English and Arabic', 'Paid once: €590'],
+    drop: ['.tn-bar', '[data-credit]'],
+    sample: {"rows": [["1 × Milk 1 L", "6.00"], ["0.250 kg Almonds", "12.00"], ["1 × Sugar 1 kg", "4.50"]], "total": "AED 22.50"},
+    say: {
+      "Dinars, dirhams, riyals, euros, dollars or pounds, from the till to the reports.": "Dirhams, riyals and Gulf dinars, with their decimals, from the till to the reports.",
+      "Yes. Ten currencies are ready in the setup: the euro, the US dollar and the pound sterling; the Tunisian, Libyan, Kuwaiti and Bahraini dinars; the UAE dirham; the Qatari and Omani riyals. We enter your tax rates with you. They show on the till, the receipt and the reports. Another currency? Ask us first.": "Yes. The UAE dirham and the Qatari riyal have two decimals; the Kuwaiti dinar, the Bahraini dinar and the Omani rial have three. VAT is ready for the UAE and Oman (5%) and for Bahrain (10%), and none is set for Qatar and Kuwait. Ask your accountant first, also about electronic invoices."
+    }
+  },
+  {
+    path: 'arabic-pos-gulf/',
+    lang: 'ar',
+    from: 'en',
+    locale: 'ar_AE',
+    film: false,
+    money: 'aed',
+    alts: [['en', 'pos-gulf/'], ['ar', 'arabic-pos-gulf/']],
+    article: 'gulfAr',
+    articleFirst: true,
+    crumb: 'كاشير لمتاجر الخليج',
+    title: 'برنامج كاشير للبقالة في الإمارات والخليج بدون إنترنت | TunisPOS',
+    description: 'برنامج كاشير للبقالة والملحمة والمخبز في الإمارات وقطر والكويت والبحرين وعُمان: عربي وإنجليزي، يعمل بدون إنترنت، 590 يورو تُدفع مرة واحدة.',
+    h1: 'كاشير لبقالتك.',
+    lede: 'للبقالة والملحمة والمخبز والمحل الصغير في الإمارات وقطر والكويت والبحرين وعُمان. بالعربية أو الإنجليزية، ولا يتوقف البيع إذا انقطع الإنترنت، وتدفع مرة واحدة: 590 يورو.',
+    heroImg: { src: 'assets/img/screens/ae-shop.webp', alt: 'كاشير TunisPOS بالعربية في بقالة، والأسعار بالدرهم الإماراتي' },
+    ogLines: ['الإمارات، قطر، الكويت، البحرين، عُمان', 'بدون إنترنت، عربي وإنجليزي', 'تُدفع مرة واحدة: 590 يورو'],
+    drop: ['.tn-bar', '[data-credit]'],
+    sample: {"rows": [["1 × حليب 1 ل", "6.00"], ["0.250 كغ لوز", "12.00"], ["1 × سكر 1 كغ", "4.50"]], "total": "22.50 AED"},
+    say: {
+      "Dinars, dirhams, riyals, euros, dollars or pounds, from the till to the reports.": "دراهم وريالات ودنانير الخليج بخاناتها العشرية، من الكاشير إلى التقارير.",
+      "Yes. Ten currencies are ready in the setup: the euro, the US dollar and the pound sterling; the Tunisian, Libyan, Kuwaiti and Bahraini dinars; the UAE dirham; the Qatari and Omani riyals. We enter your tax rates with you. They show on the till, the receipt and the reports. Another currency? Ask us first.": "نعم. الدرهم الإماراتي والريال القطري بخانتين عشريتين، والدينار الكويتي والبحريني والريال العُماني بثلاث. وضريبة القيمة المضافة جاهزة: 5% للإمارات وعُمان، و10% للبحرين، ولا ضريبة لقطر والكويت. اسأل محاسبك أولًا، وعن الفاتورة الإلكترونية أيضًا."
+    }
+  },
   // A free tool that shops look for (2026-12-26): price labels with barcodes. Words and page in labels.mjs, machine in assets/js/labels.js.
   {
     path: 'free-price-label-maker/',
@@ -275,6 +348,39 @@ export const pages = [
     description: 'اكتب أو امسح باركود الملصق الذي يطبعه ميزانك: ترى رقم المنتج والوزن أو السعر داخله، وكيف تضبط كاستك لتفهمه. مجاني وبلا تسجيل.',
     h1: 'ماذا يقول ملصق ميزانك؟',
     lede: 'امسح الباركود الذي يطبعه ميزانك، أو اكتب أرقامه. ترى رقم المنتج، والوزن أو السعر الموجود فيه، وما يجب ضبطه لتفهمه كاستك.'
+  },
+  {
+    path: 'till-count-sheet/',
+    lang: 'en',
+    tool: 'count',
+    alts: [['en', 'till-count-sheet/'], ['fr', 'feuille-de-caisse/'], ['ar', 'arabic-till-count/']],
+    crumb: 'Till count sheet',
+    title: 'Till count sheet: free cash drawer count, print or send | TunisPOS',
+    description: 'Free till count sheet: type how many notes and coins, see the total and what is missing. Print A4, A5 or 80 mm, send it, or take the Excel file.',
+    h1: 'Count the cash drawer.',
+    lede: 'A till count sheet that does the adding. Type how many of each note and coin, say what should be there, and see at once if the drawer is exact, over or short.'
+  },
+  {
+    path: 'feuille-de-caisse/',
+    lang: 'fr',
+    tool: 'count',
+    alts: [['en', 'till-count-sheet/'], ['fr', 'feuille-de-caisse/'], ['ar', 'arabic-till-count/']],
+    crumb: 'Feuille de caisse',
+    title: 'Feuille de caisse gratuite à imprimer, en dinars | TunisPOS',
+    description: 'Feuille de caisse gratuite : comptez billets et pièces en dinars et millimes, voyez l’écart, imprimez en A4, A5 ou 80 mm, ou prenez le fichier Excel.',
+    h1: 'Votre feuille de caisse.',
+    lede: 'Tapez combien vous avez de chaque billet et de chaque pièce, dites ce qu’il devrait y avoir, et voyez tout de suite si le compte est bon.'
+  },
+  {
+    path: 'arabic-till-count/',
+    lang: 'ar',
+    tool: 'count',
+    alts: [['en', 'till-count-sheet/'], ['fr', 'feuille-de-caisse/'], ['ar', 'arabic-till-count/']],
+    crumb: 'ورقة جرد الصندوق',
+    title: 'ورقة جرد الصندوق: مجانية للطباعة أو الإرسال | TunisPOS',
+    description: 'ورقة جرد الصندوق مجانًا: اكتب عدد الأوراق والقطع، ترى المجموع والفرق، ثم اطبع A4 أو 80 مم، أو أرسل الجرد، أو خذ ملف Excel.',
+    h1: 'اجرد صندوقك.',
+    lede: 'اكتب كم عندك من كل ورقة وقطعة، وقل كم يجب أن يكون، وترى فورًا هل الدرج مطابق أم فيه زيادة أم نقص.'
   }
 ];
 
@@ -400,6 +506,8 @@ ${calc({ price: 490, lang: 'fr', label: 'Votre abonnement par mois', fee: '50 DT
             <li>Several tills in one shop, each cashier with their own count at the end of the shift.</li>
             <li>Shelf labels, stock counts and expiry dates. Your price list comes in from Excel, with a dry run first.</li>
           </ul>
+          <h3>In the Gulf</h3>
+          <p>Dirhams, riyals and Gulf dinars are ready in the setup: see <a href="pos-gulf/">the page for shops in the Gulf</a>.</p>
           <h3>In the United Kingdom</h3>
           <p>HMRC asks for proper records, not for an approved till. We set your VAT rates with you during the installation; ask your accountant to confirm them. Your card machine stays the one you have: the cashier presses "Card" on the till and takes the payment on the machine.</p>
           <h3>The price</h3>
@@ -543,6 +651,63 @@ ${calc({ price: 495, lang: 'en', cur: '£', label: 'Your monthly till fee', fee:
           <p><a class="btn btn-wa btn-auto" href="#" data-wa="epicerie" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Voir TunisPOS sur un PC</span></a></p>
           <p class="seo-fine">Vérifié sur le site de Loyverse le 25 décembre 2026. Loyverse est la marque de son propriétaire. TunisPOS n'a aucun lien avec lui.</p>`),
 
+  libya: article('منظومة كاشير للمحل، بالدينار الليبي', `
+          <p>TunisPOS منظومة مبيعات على حاسوب Windows في محلك: تمرر الباركود، تقبض، ويخرج الإيصال. تصلح لمحل المواد الغذائية ومحل اللحوم والمخبز ومحل المكسرات ومحل مواد التجميل.</p>
+          <figure class="seo-shot"><img src="assets/img/screens/ly-shop.webp" alt="منظومة كاشير TunisPOS بالعربية: عملية بيع في محل بالدينار الليبي" width="1366" height="768" loading="lazy"><figcaption>محل للتجربة، بالعربية وبالدينار الليبي.</figcaption></figure>
+          <h3>بدون إنترنت، وماذا عن الكهرباء؟</h3>
+          <p>المنظومة وبياناتك على حاسوبك، فتبيع وتطبع وتقفل الوردية ولو الإنترنت مقطوع. أما الكهرباء فنصيحتنا، وهي نصيحة عن الأجهزة وليست ميزة في المنظومة: استعمل حاسوبًا محمولًا، أو ضع بطارية احتياطية (UPS) خلف الحاسوب. وطابعة الإيصالات تحتاج إلى الكهرباء أيضًا.</p>
+          <h3>البيع اليومي</h3>
+          <ul>
+            <li>دينار ليبي بثلاثة أرقام بعد الفاصلة.</li>
+            <li>بالوزن وبالمبلغ: «أعطني لوزًا بعشرة دنانير». اكتب 10 فيعطيك الوزن، أو اكتب الوزن فيعطيك السعر. ويقرأ ملصق الميزان، لكنه لا يتصل بالميزان مباشرة.</li>
+            <li>عربية من اليمين إلى اليسار، وبضغطة واحدة إنجليزية.</li>
+            <li>أكثر من كاشير في المحل الواحد، وجرد نقود لكل موظف في آخر ورديته.</li>
+            <li>قائمة السلع تدخل من Excel، مع تجربة قبل الحفظ.</li>
+          </ul>
+          <h3>النقدي وبطاقة المصرف</h3>
+          <p>عند الدفع تختار: نقدًا أو بطاقة، أو تقسم المبلغ بينهما. وتقرير طرق الدفع يعرض كل واحدة على حدة، وجرد الدرج في آخر الوردية يحسب النقد وحده. أما جهاز الدفع بالبطاقة فيبقى منفصلًا: تكتب فيه المبلغ بنفسك، والمنظومة لا تتصل به.</p>
+          <h3>الضريبة وقانون بلدك</h3>
+          <p>لا توجد نسبة ضريبة جاهزة للدينار الليبي، ويمكنك أن تضيفها. ولا نعرف قاعدة تشترط كاشيرًا معتمدًا في ليبيا، لكن ليس عندنا إثبات رسمي على ذلك: <strong>اسأل محاسبك أولًا</strong>.</p>
+          <h3>السعر</h3>
+          <p>590 يورو، تُدفع مرة واحدة، لكاشير واحد، مع التثبيت عن بُعد. الأجهزة غير مشمولة ولا نشحنها: أرسل لنا نوع الطابعة وقارئ الباركود ونتأكد معك. ونتفق على عرض السعر والدفع قبل أن نرسل أي شيء.</p>
+          <p><a class="btn btn-wa btn-auto" href="#" data-wa="epicerie" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>شاهدها مباشرة قبل أن تشتري</span></a></p>`),
+
+  gulfAr: article('كاشير للبقالة، بالعربية أو الإنجليزية', `
+          <p>صاحب المحل يريد العربية، والعامل على الكاشير يقرأ الإنجليزية: في TunisPOS تتغير اللغة بضغطة واحدة، وكل مستخدم يبقى على لغته. للبقالة والملحمة والمخبز والمحل الصغير.</p>
+          <figure class="seo-shot"><img src="assets/img/screens/ae-shop.webp" alt="كاشير TunisPOS بالعربية: عملية بيع في بقالة بالدرهم الإماراتي" width="1366" height="768" loading="lazy"><figcaption>بقالة للتجربة، بالعربية وبالدرهم الإماراتي.</figcaption></figure>
+          <h3>البيع</h3>
+          <ul>
+            <li>بالباركود: مرر السلعة فيظهر اسمها وسعرها.</li>
+            <li>بالوزن وبالمبلغ: اكتب المبلغ فيظهر الوزن، أو اكتب الوزن فيظهر السعر. ويقرأ ملصق الميزان، لكنه لا يتصل بالميزان مباشرة.</li>
+            <li>أكثر من كاشير في المحل، وجرد نقود لكل موظف في آخر ورديته.</li>
+            <li>قائمة أسعارك تدخل من Excel. والبيع لا يتوقف إذا انقطع الإنترنت.</li>
+          </ul>
+          <h3>العملة والضريبة</h3>
+          <p>الدرهم الإماراتي والريال القطري بخانتين عشريتين. الدينار الكويتي والدينار البحريني والريال العُماني بثلاث. ونسبة ضريبة القيمة المضافة جاهزة في برنامج التثبيت: 5% في الإمارات وعُمان، و10% في البحرين، ولا ضريبة في قطر والكويت. <strong>اسأل محاسبك أولًا، وعن الفاتورة الإلكترونية أيضًا.</strong></p>
+          <h3>السعودية</h3>
+          <p>لا نبيع TunisPOS في السعودية: قواعد الفوترة الإلكترونية هناك تطلب ربطًا ليس في برنامجنا.</p>
+          <h3>السعر</h3>
+          <p>590 يورو للمتجر، تُدفع مرة واحدة، لكاشير واحد، مع التثبيت عن بُعد. لا نشحن الأجهزة: نتأكد معك من طابعتك وقارئ الباركود قبل أن تدفع.</p>
+          <p><a class="btn btn-wa btn-auto" href="#" data-wa="epicerie" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>شاهده مباشرة، بالعربية أو الإنجليزية</span></a></p>`),
+
+  gulfEn: article('A till for the baqala, in two languages', `
+          <p>The owner may want Arabic while the cashier reads English. In TunisPOS the language changes in one click, and each person keeps their own. It is made for groceries, butchers, bakeries and small shops.</p>
+          <figure class="seo-shot"><img src="assets/img/screens/ae-shop-en.webp" alt="TunisPOS in English: a grocery sale in UAE dirhams" width="1366" height="768" loading="lazy"><figcaption>A sample grocery, in English and in UAE dirhams.</figcaption></figure>
+          <h3>At the counter</h3>
+          <ul>
+            <li>By barcode: scan it, and the name, the price and the total are there.</li>
+            <li><a href="butcher-epos-by-weight/">By weight or by amount</a>: type the money and the till gives the weight, or type the weight and it gives the price. It reads scale labels; it is not wired to the scale.</li>
+            <li>Several tills in one shop, each cashier with their own count at the end of the shift.</li>
+            <li>Your price list comes in from Excel. A sale never waits for the internet.</li>
+          </ul>
+          <h3>Currency and VAT</h3>
+          <p>UAE dirham and Qatari riyal with two decimals; Kuwaiti dinar, Bahraini dinar and Omani rial with three. The setup has VAT ready: 5% for the UAE and Oman, 10% for Bahrain, none for Qatar and Kuwait. <strong>Ask your accountant first, also about electronic invoices.</strong></p>
+          <h3>Saudi Arabia</h3>
+          <p>We don't sell TunisPOS in Saudi Arabia: its electronic invoicing rules ask for a link to the tax authority that our till does not have.</p>
+          <h3>The price</h3>
+          <p>€590 for a shop, paid once, for one till, with the remote installation. No monthly fee. We don't ship hardware: we check your printer and scanner models with you before you pay. Your card machine stays separate.</p>
+          <p><a class="btn btn-wa btn-auto" href="#" data-wa="epicerie" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>See it live, in English or Arabic</span></a></p>`),
+
   arabicAbroad: article('كاشير لمتجر يتكلم لغتين', `
           <p>في كثير من المتاجر العربية في الخارج، يفضّل صاحب المحل العربية، ويقرأ الموظف الإنجليزية، ويريد المحاسب الأرقام بالإنجليزية. في TunisPOS تتغيّر اللغة بضغطة واحدة: العربية من اليمين إلى اليسار كما يجب، والأسعار والمخزون والمبيعات تبقى كما هي.</p>
           <figure class="seo-shot"><img src="assets/img/screens/ar-shop.webp" alt="كاشير TunisPOS بالعربية: عملية بيع في بقالة بقيمة 17.05 جنيه إسترليني" width="1366" height="768" loading="lazy"><figcaption>بقالة للتجربة، بالعربية وبالجنيه الإسترليني. كل مستخدم يحتفظ بلغته.</figcaption></figure>
@@ -555,8 +720,9 @@ ${calc({ price: 495, lang: 'en', cur: '£', label: 'Your monthly till fee', fee:
           </ul>
           <h3>بدون إنترنت وبدون اشتراك</h3>
           <p>البرنامج وبياناتك على حاسوبك، في محلك. انقطاع الإنترنت لا يوقف البيع ولا الطباعة ولا إغلاق الوردية. تدفع مرة واحدة، ولا رسوم شهرية بعدها.</p>
-          <h3>باليورو والدولار والجنيه</h3>
-          <p>عند التثبيت تختار العملة: يورو أو دولار أو جنيه إسترليني أو دينار تونسي. ثم ندخل معك نسب الضريبة في بلدك. اسأل محاسبك عنها قبل أول عملية بيع.</p>
+          <h3>بعملة بلدك</h3>
+          <p>عند التثبيت تختار من عشر عملات: اليورو والدولار والجنيه الإسترليني، والدينار التونسي والليبي والكويتي والبحريني، والدرهم الإماراتي، والريال القطري والعُماني. ثم ندخل معك نسب الضريبة في بلدك. اسأل محاسبك عنها قبل أول عملية بيع.</p>
+          <p>محلك في <a href="pos-libya/">ليبيا</a> أو في <a href="arabic-pos-gulf/">الخليج</a>؟ لكل منهما صفحة بعملته.</p>
           <h3>السعر</h3>
           <p>590 يورو للمتجر، تُدفع مرة واحدة، لكاشير واحد، مع التثبيت عن بُعد. لا نشحن الأجهزة إلى الخارج: أرسل لنا نوع الطابعة وقارئ الباركود، ونتأكد معك قبل أن تدفع. وبعض البلدان لا تقبل إلا برامج كاشير معتمدة، <a href="#countries">فتأكد من بلدك أولًا</a>.</p>
           <p><a class="btn btn-wa btn-auto" href="#" data-wa="epicerie" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>شاهده مباشرة، بالعربية أو الإنجليزية</span></a></p>`),

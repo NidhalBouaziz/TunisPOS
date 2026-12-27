@@ -47,8 +47,8 @@
 
   var root = document.documentElement;
   var lang = root.lang === 'ar' || root.lang === 'en' ? root.lang : 'fr';
-  // The Arabic page for shops abroad talks in euros.
-  if (lang === 'ar' && root.dataset.money === 'eur') WA_MSG.ar = {
+  // The Arabic pages for shops abroad (they say which money their till counts in) talk in euros.
+  if (lang === 'ar' && root.dataset.money) WA_MSG.ar = {
     demo: 'مرحبًا، أريد عرضًا مباشرًا لبرنامج الكاشير TunisPOS. بلدي ونشاطي: ',
     tried: 'مرحبًا، جرّبت الكاشير على موقعكم وأريد عرضًا مباشرًا لبرنامج TunisPOS. بلدي ونشاطي: ',
     epicerie: 'مرحبًا، يهمّني TunisPOS للمتجر (590 يورو). بلدي: ',

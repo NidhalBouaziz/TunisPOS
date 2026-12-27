@@ -1,5 +1,6 @@
 /* Playable till: a small, honest demonstration of how TunisPOS rings up a sale.
-   All money is kept in thousandths (integers) so 1,800 + 1,200 is always 3,000. French and Arabic pages count in dinars, English pages in euros.
+   All money is kept in thousandths (integers) so 1,800 + 1,200 is always 3,000. French and Arabic pages count in dinars, English pages in euros,
+   and <html data-money="..."> makes a page count otherwise: eur, gbp, lyd (Libyan dinar) or aed (UAE dirham).
    Nothing here needs the network after loading, so the till keeps selling when the visitor cuts the internet, and says so. */
 (function () {
   'use strict';
@@ -9,8 +10,14 @@
 
   var root = document.documentElement;
   var lang = root.lang === 'ar' || root.lang === 'en' ? root.lang : 'fr';
-  var EUR = lang === 'en' || root.dataset.money === 'eur'; // two decimals; the Arabic page for shops abroad counts in euros too
+  // Libya and the Gulf: the money is written as the program writes it, "LYD 2.350" in English and "2.350 LYD" in Arabic.
+  var ARAB = {
+    lyd: { code: 'LYD', decimals: 3, notes: [1000, 5000, 10000, 20000] },
+    aed: { code: 'AED', decimals: 2, notes: [5000, 10000, 20000, 50000, 100000, 200000, 500000] }
+  }[root.dataset.money];
+  var EUR = !ARAB && (lang === 'en' || root.dataset.money === 'eur'); // two decimals; the Arabic page for shops abroad counts in euros too
   var SIGN = root.dataset.money === 'gbp' ? '£' : '€';       // the page for the United Kingdom sells in pounds
+  var TWO = ARAB ? ARAB.decimals === 2 : EUR;                 // the smallest coin is a hundredth
   var motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var T = {
@@ -130,15 +137,39 @@
     { id: 'tomate', n: 'Double concentré de tomates 400 g', a: 'طماطم معجونة 400 غ', p: 2600, code: '6191500110031' }
   ];
 
+  // Libya and the Gulf: their own goods and round sample prices, in thousandths like the others.
+  if (ARAB) {
+    var lyd = ARAB.code === 'LYD';
+    var priced = function (list, prices) { return list.map(function (item, i) { var c = {}; for (var k in item) c[k] = item[k]; c.p = prices[i]; return c; }); };
+    CATALOG = {
+      cafe: priced(CATALOG.cafe, lyd ? [3000, 4000, 4500, 3500, 2000, 5000, 7000, 1000, 2500] : [9000, 14000, 15000, 12000, 6000, 12000, 16000, 2000, 7000]),
+      restaurant: priced(CATALOG.restaurant, lyd ? [8000, 3500, 7000, 14000, 25000, 22000, 9000, 5000, 1500] : [14000, 9000, 18000, 24000, 38000, 32000, 16000, 12000, 3000]),
+      epicerie: [
+        { id: 'scan', scan: true, i: 'scan', c: '#102A43' },
+        { id: 'rice', n: lyd ? 'Rice 1 kg' : 'Rice 5 kg', a: lyd ? 'أرز 1 كغ' : 'أرز 5 كغ', p: lyd ? 6000 : 28000, i: 'pack', c: '#56606b', f: '#ffffff' },
+        { id: 'sugar', n: 'Sugar 1 kg', a: 'سكر 1 كغ', p: lyd ? 4500 : 4500, i: 'pack', c: '#8a6a00', f: '#fbe7a1' },
+        { id: 'milk', n: 'Milk 1 L', a: 'حليب 1 لتر', p: lyd ? 5000 : 6000, i: 'carton', c: '#2b5a8a', f: '#dcebfa' },
+        { id: 'oil', n: 'Cooking oil 1.5 L', a: 'زيت طبخ 1.5 لتر', p: lyd ? 12000 : 14000, i: 'bottle', c: '#8a6a00' },
+        { id: 'tomato', n: 'Tomato paste 400 g', a: 'معجون طماطم 400 غ', p: lyd ? 3500 : 4000, i: 'jar', c: '#9a1d1d', f: '#e2493b' },
+        { id: 'tea', n: 'Tea 250 g', a: 'شاي 250 غ', p: lyd ? 4000 : 9500, i: 'pack', c: '#2f6b3a', f: '#cfe8c9' },
+        { id: 'almonds', n: 'Almonds', a: 'لوز', p: lyd ? 60000 : 48000, kg: 250, i: 'bowl', c: '#8a4a12', f: '#c79a72' }
+      ]
+    };
+    SCANNABLE = priced(SCANNABLE, lyd ? [1500, 3000, 3500] : [2000, 5000, 4000]);
+    if (lang === 'ar') T.shop = { cafe: 'مقهى للتجربة', restaurant: 'مطعم للتجربة', epicerie: 'بقالة للتجربة' };
+    if (lang === 'ar' && lyd) T.shop.epicerie = 'محل تجريبي';
+  }
+
   function label(item) { return lang === 'ar' && item.a || item.n; }
   function num(m) {
     var neg = m < 0 ? '−' : ''; m = Math.abs(m);
+    if (ARAB) return neg + (m / 1000).toFixed(ARAB.decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     if (EUR) return neg + (m / 1000).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return neg + String(Math.floor(m / 1000)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + String(m % 1000).padStart(3, '0');
   }
-  function money(m) { return EUR ? num(m).replace(/^(−?)/, '$1' + SIGN) : num(m) + ' TND'; }
+  function money(m) { if (ARAB) return lang === 'ar' ? num(m) + ' ' + ARAB.code : num(m).replace(/^(−?)/, '$1' + ARAB.code + ' '); return EUR ? num(m).replace(/^(−?)/, '$1' + SIGN) : num(m) + ' TND'; }
   function price(m) { return EUR ? money(m) : num(m); }   // where the dinar column needs no currency
-  function kgText(g) { return (g / 1000).toFixed(3).replace('.', EUR ? '.' : ',') + ' ⁨' + T.kg + '⁩'; }
+  function kgText(g) { return (g / 1000).toFixed(3).replace('.', EUR || ARAB ? '.' : ',') + ' ⁨' + T.kg + '⁩'; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function icon(name, color, fill) {
     var ns = 'http://www.w3.org/2000/svg';
@@ -180,7 +211,7 @@
   var locked = false;     // after printing, until "Nouvelle vente"
   var startedAt = 0;      // first article of this sale
 
-  function lineAmount(l) { var unit = EUR ? 10 : 1; return l.item.kg ? Math.round(l.item.p * l.qty / 1000 / unit) * unit : l.item.p * l.qty; }
+  function lineAmount(l) { var unit = TWO ? 10 : 1; return l.item.kg ? Math.round(l.item.p * l.qty / 1000 / unit) * unit : l.item.p * l.qty; }
   function total() { return cart.reduce(function (s, l) { return s + lineAmount(l); }, 0); }
 
   function tick() {
@@ -305,12 +336,16 @@
     confirmBtn.disabled = true;
     cashBox.textContent = '';
     var options = [t];
-    [5000, 10000, 20000, 50000, 100000].forEach(function (n) { if (n > t && options.length < 4) options.push(n); });
+    var notes = ARAB ? ARAB.notes : [5000, 10000, 20000, 50000, 100000];
+    notes.forEach(function (n) { if (n > t && options.length < 4) options.push(n); });
+    // Above the largest note: several of them.
+    var top = notes[notes.length - 1];
+    for (var sum = top * (Math.floor(t / top) + 1); ARAB && options.length < 4; sum += top) if (options.indexOf(sum) < 0) options.push(sum);
     options.forEach(function (amount, i) {
       var b = el('button', 'demo-cash-btn');
       b.type = 'button';
       b.setAttribute('aria-pressed', 'false');
-      b.appendChild(el('span', null, i === 0 ? T.exact : EUR ? SIGN + amount / 1000 : amount / 1000 + ' DT'));
+      b.appendChild(el('span', null, i === 0 ? T.exact : ARAB ? (lang === 'ar' ? amount / 1000 + ' ' + ARAB.code : ARAB.code + ' ' + amount / 1000) : EUR ? SIGN + amount / 1000 : amount / 1000 + ' DT'));
       b.appendChild(el('small', null, price(amount)));
       b.addEventListener('click', function () {
         given = amount;
