@@ -160,7 +160,7 @@
     if (lang === 'ar' && lyd) T.shop.epicerie = 'محل تجريبي';
   }
 
-  function label(item) { return lang === 'ar' && item.a || item.n; }
+  function label(item) { return (lang === 'ar' && item.a || item.n).replace(/(\d) (?=(?:g|kg|L|غ|كغ|ل|لتر)$)/, '$1\u00a0'); } // "250 g" stays on one line
   function num(m) {
     var neg = m < 0 ? '−' : ''; m = Math.abs(m);
     if (ARAB) return neg + (m / 1000).toFixed(ARAB.decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
