@@ -14,6 +14,7 @@ export const pages = [
     path: 'fr/',
     lang: 'fr',
     hreflang: true,
+    tab: 'epicerie',
     title: 'Logiciel de caisse Tunisie : café, restaurant, épicerie | TunisPOS',
     ogTitle: 'TunisPOS · La caisse qui compte en millimes',
     description: 'TunisPOS, logiciel de caisse tunisien pour cafés, restaurants et épiceries. Licence à vie dès 490 DT, matériel sur commande.'
@@ -22,6 +23,7 @@ export const pages = [
     path: 'ar/',
     lang: 'ar',
     hreflang: true,
+    tab: 'epicerie',
     title: 'برنامج صندوق في تونس للمقاهي والمطاعم والبقالات | TunisPOS',
     ogTitle: 'TunisPOS · صندوق يحسب حتى المليم',
     description: 'TunisPOS برنامج صندوق تونسي للمقاهي والمطاعم والبقالات. الأسعار للبرنامج فقط؛ المعدات متاحة بشكل منفصل. يعمل دون إنترنت، بالعربية والفرنسية.'

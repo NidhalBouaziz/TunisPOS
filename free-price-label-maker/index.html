@@ -356,7 +356,7 @@
         <div class="lm" data-labels="">
           <script type="application/json" data-words="">{"money":"GBP","sheet":"a24","row":"Product","cols":{"name":"Product","price":"Price","note":"Small line","code":"Barcode"},"offer":"Offer","offerTitle":"Print this one as an offer, on yellow","remove":"Remove this product","lastDigit":"A digit is wrong in this barcode: with the others, the last one should be %s.","badCode":"A scanner cannot read some of these characters.","longCode":"Too long for a label: 22 characters at most.","wideCode":"Too long for this label size, so it is left out. Choose a wider label.","more":"The other %n did not fit: print these, then open the rest.","one":"1 label","many":"%n labels","onOne":"on one sheet","onMany":"on %n sheets","onRoll":"for the label printer","read":"%n products read. Check the first ones.","perKilo":"per kg","nothing":"Nothing to read there. Copy the cells of your list, or choose a CSV file.","excel":"This file cannot be read here. Save it as .xlsx or .csv, or copy its cells and paste them into the table.","rows":[["Basmati rice 5 kg","11.50","2.30 per kg","2000000000015"],["Medjool dates 1 kg تمر","7.99","","2000000000022",1],["Olive oil 750 ml","7.25","9.67 per litre","2000000000039"],["Halloumi 225 g","2.75","12.22 per kg","2000000000046"],["Almonds","16.90","per kg",""],["Chickpeas 400 g","0.65","1.63 per kg","2000000000060"]]}</script>
           <div class="lm-box lm-set">
-            <label class="lm-sheet"><span>Label sheet</span><select data-set="sheet"><optgroup label="A4 sheets"><option value="a24" selected="">A4, 24 labels, 70 × 37 mm</option><option value="a24g">A4, 24 labels, 63.5 × 33.9 mm</option><option value="a21">A4, 21 labels, 63.5 × 38.1 mm</option><option value="a14">A4, 14 labels, 99.1 × 38.1 mm</option><option value="a40">A4, 40 labels, 45.7 × 25.4 mm</option><option value="a65">A4, 65 labels, 38.1 × 21.2 mm</option></optgroup><optgroup label="US Letter"><option value="l30">US Letter, 30 labels, 2⅝ × 1 in</option></optgroup><optgroup label="Label printer"><option value="r58">Label printer, 58 × 40 mm</option><option value="r50">Label printer, 50 × 30 mm</option></optgroup></select></label>
+            <label class="lm-sheet"><span>Label sheet</span><select data-set="sheet"><optgroup label="A4 sheets"><option value="a24" selected="">A4, 24 labels, 70 × 37&nbsp;mm</option><option value="a24g">A4, 24 labels, 63.5 × 33.9&nbsp;mm</option><option value="a21">A4, 21 labels, 63.5 × 38.1&nbsp;mm</option><option value="a14">A4, 14 labels, 99.1 × 38.1&nbsp;mm</option><option value="a40">A4, 40 labels, 45.7 × 25.4&nbsp;mm</option><option value="a65">A4, 65 labels, 38.1 × 21.2&nbsp;mm</option></optgroup><optgroup label="US Letter"><option value="l30">US Letter, 30 labels, 2⅝ × 1 in</option></optgroup><optgroup label="Label printer"><option value="r58">Label printer, 58 × 40&nbsp;mm</option><option value="r50">Label printer, 50 × 30&nbsp;mm</option></optgroup></select></label>
             <label><span>Currency</span><select data-set="money"><option value="GBP" selected="">£ GBP</option><option value="EUR">€ EUR</option><option value="USD">$ USD</option><option value="TND">DT TND</option><option value="MAD">MAD</option><option value="DZD">DZD</option><option value="EGP">EGP</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="NONE">No currency sign</option></select></label>
             <fieldset><legend>Price</legend><div class="lm-looks"><label title="plain, black on white"><input type="radio" name="lm-look" value="plain" aria-label="plain, black on white"><span aria-hidden="true">12.50</span></label><label title="white on black"><input type="radio" name="lm-look" value="dark" aria-label="white on black"><span aria-hidden="true">12.50</span></label><label title="on yellow"><input type="radio" name="lm-look" value="yellow" aria-label="on yellow"><span aria-hidden="true">12.50</span></label></div></fieldset>
             <label><span>Labels per product</span><input type="number" min="1" max="99" value="1" inputmode="numeric" data-set="copies"></label>
@@ -373,7 +373,7 @@
             <p class="lm-tip lm-sample" data-sample="">These six are an example. Paste your list and they are gone.</p>
           </div>
           <div class="lm-side">
-            <div class="lm-go"><button class="lm-print" type="button" data-print="">Print the labels</button><p><b data-count="" role="status"></b>In the print window: scale 100 %, margins none.</p></div>
+            <div class="lm-go"><button class="lm-print" type="button" data-print="">Print the labels</button><p><b data-count="" role="status"></b>In the print window: scale 100&nbsp;%, margins none.</p></div>
             <div class="lm-paper-wrap" data-paper-wrap=""><div class="lm-paper" data-paper=""></div></div>
             <div class="lm-paper-note"><span>Sheet already started? Click its first free label.</span><span class="lm-pager" data-pages="" hidden=""><button type="button" data-prev="" aria-label="Previous sheet">‹</button><span data-page="" dir="ltr">1 / 1</span><button type="button" data-next="" aria-label="Next sheet">›</button></span></div>
             <label class="lm-check"><input type="checkbox" data-set="cut"><span>Plain paper? Print cutting lines too.</span></label>
@@ -389,16 +389,16 @@
           <h3>1. Pick the sheet you bought</h3>
           <p>The label size is printed on the pack. These are the common A4 packs, with the Avery number of the same size:</p>
           <div class="lm-table"><table class="lm-sizes"><thead><tr><th>Label size</th><th>On a sheet</th><th>Same size as</th></tr></thead><tbody>
-            <tr><td dir="ltr">70 × 37 mm</td><td>24</td><td dir="auto">Avery Zweckform 3474</td></tr>
-            <tr><td dir="ltr">63.5 × 33.9 mm</td><td>24</td><td dir="auto">Avery L7159</td></tr>
-            <tr><td dir="ltr">63.5 × 38.1 mm</td><td>21</td><td dir="auto">Avery L7160</td></tr>
-            <tr><td dir="ltr">99.1 × 38.1 mm</td><td>14</td><td dir="auto">Avery L7163</td></tr>
-            <tr><td dir="ltr">45.7 × 25.4 mm</td><td>40</td><td dir="auto">Avery L7654</td></tr>
-            <tr><td dir="ltr">38.1 × 21.2 mm</td><td>65</td><td dir="auto">Avery L7651</td></tr>
+            <tr><td dir="ltr">70 × 37&nbsp;mm</td><td>24</td><td dir="auto">Avery Zweckform 3474</td></tr>
+            <tr><td dir="ltr">63.5 × 33.9&nbsp;mm</td><td>24</td><td dir="auto">Avery L7159</td></tr>
+            <tr><td dir="ltr">63.5 × 38.1&nbsp;mm</td><td>21</td><td dir="auto">Avery L7160</td></tr>
+            <tr><td dir="ltr">99.1 × 38.1&nbsp;mm</td><td>14</td><td dir="auto">Avery L7163</td></tr>
+            <tr><td dir="ltr">45.7 × 25.4&nbsp;mm</td><td>40</td><td dir="auto">Avery L7654</td></tr>
+            <tr><td dir="ltr">38.1 × 21.2&nbsp;mm</td><td>65</td><td dir="auto">Avery L7651</td></tr>
             <tr><td>2⅝ × 1 in</td><td>30, US Letter</td><td>Avery 5160</td></tr>
           </tbody></table></div>
-          <h3>2. Print at 100 %</h3>
-          <p>In the print window choose the right paper, scale 100 % and no margins. "Fit to page" shrinks the sheet, and every row slips a little further.</p>
+          <h3>2. Print at 100&nbsp;%</h3>
+          <p>In the print window choose the right paper, scale 100&nbsp;% and no margins. "Fit to page" shrinks the sheet, and every row slips a little further.</p>
           <h3>3. Try it on plain paper</h3>
           <p>Hold the test page and a label sheet together against a window. When they match, load the labels.</p>
           <h3>4. Scan one before you stick them all</h3>

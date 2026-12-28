@@ -60,14 +60,14 @@
         <span class="bars" aria-hidden="true"></span>
       </button>
       <nav class="nav-links" id="nav-links" aria-label="Principal">
+        <a href="#metiers" data-tab-link="epicerie" data-i18n="nav.epicerie">Épicerie</a>
         <a href="#metiers" data-tab-link="cafe" data-i18n="nav.cafe">Café</a>
         <a href="#metiers" data-tab-link="restaurant" data-i18n="nav.restaurant">Restaurant</a>
-        <a href="#metiers" data-tab-link="epicerie" data-i18n="nav.epicerie">Épicerie</a>
         <a href="#materiel" data-i18n="nav.hw">Matériel</a>
         <a href="#tarifs" data-i18n="nav.pricing">Tarifs</a>
         <a href="#questions" data-i18n="nav.faq">Questions</a>
         <a class="lang-btn" data-lang-link href="ar/" hreflang="ar" lang="ar">العربية</a>
-        <a class="btn btn-wa btn-sm" href="#" data-wa="demo" target="_blank" rel="noopener">
+        <a class="btn btn-buy btn-sm" href="#" data-wa="demo" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="nav.cta">Demander une démo</span>
         </a>
       </nav>
@@ -84,12 +84,12 @@
         <div class="hero-copy">
           <p class="hero-kicker"><svg aria-hidden="true"><use href="#i-star"/></svg><span data-i18n="hero.kicker">Logiciel de caisse fait en Tunisie</span></p>
           <h1 data-i18n="hero.title">Chaque millime. Chaque vente.</h1>
-          <p class="lede" data-i18n="hero.lede">TunisPOS fait tourner les cafés, les restaurants et les épiceries : tables et serveurs, ticket cuisine, code-barres et stock. Sans internet, en français et en arabe.</p>
+          <p class="lede" data-i18n="hero.lede">TunisPOS fait tourner les épiceries, les cafés et les restaurants : code-barres, vente au kilo, stock, tables et ticket cuisine. Sans internet, en français et en arabe.</p>
           <div class="hero-ctas">
-            <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta1">Demander une démo sur WhatsApp</span></a>
+            <a class="btn btn-buy" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta1">Démo gratuite sur WhatsApp</span></a>
             <a class="btn btn-ghost" href="#essayer" data-i18n="hero.cta-demo">Essayer la caisse interactive</a>
           </div>
-          <p class="hero-note" data-i18n="hero.note">Démo gratuite, sans engagement. Logiciel dès 490 DT, payé une fois.</p>
+          <p class="hero-note" data-i18n="hero.note">20 minutes, sans engagement. Logiciel dès 490 DT, payé une fois.</p>
         </div>
 
         <div class="hero-visual" aria-label="Aperçu de la caisse TunisPOS" role="img" data-i18n-aria="hero.visual">
@@ -171,7 +171,7 @@
             <div class="fs" data-s="3"><h2 data-i18n="fm.3.t">Scanne tout</h2><p data-i18n="fm.3.p">Code-barres et vente au kilo : l'article et son prix s'affichent tout de suite.</p></div>
             <div class="fs" data-s="4"><h2 data-i18n="fm.4.t">Jamais à l'arrêt</h2><p data-i18n="fm.4.p">Installé sur votre PC Windows. Une coupure d'internet ne bloque jamais la caisse.</p></div>
             <div class="fs" data-s="5"><h2 data-i18n="fm.5.t">À vous de vendre.</h2><p data-i18n="fm.5.p">Dès 490 DT, payé une seule fois. Installation et prise en main incluses.</p>
-              <div class="film-ctas"><a class="btn btn-buy" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta1">Demander une démo sur WhatsApp</span></a><a class="btn btn-gold" href="#essayer" data-i18n="hero.cta-demo">Essayer la caisse interactive</a></div></div>
+              <div class="film-ctas"><a class="btn btn-buy" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta1">Démo gratuite sur WhatsApp</span></a><a class="btn btn-gold" href="#essayer" data-i18n="hero.cta-demo">Essayer la caisse interactive</a></div></div>
         </div>
       </div>
     </section>
@@ -199,9 +199,9 @@
 
         <div class="tabs" role="tablist" aria-label="Métiers" data-i18n-aria="m.tabs">
           <span class="tab-ind" aria-hidden="true"></span>
+          <button role="tab" id="tab-epicerie" aria-controls="panel-epicerie" aria-selected="false" tabindex="-1" data-tab="epicerie"><span data-i18n="m.t3">Épicerie &amp; supérette</span><small data-i18n="m.t3s">Code-barres, catalogue, stock</small></button>
           <button role="tab" id="tab-cafe" aria-controls="panel-cafe" aria-selected="true" data-tab="cafe"><span data-i18n="m.t1">Café</span><small data-i18n="m.t1s">Tables, serveurs, ticket bar</small></button>
           <button role="tab" id="tab-restaurant" aria-controls="panel-restaurant" aria-selected="false" tabindex="-1" data-tab="restaurant"><span data-i18n="m.t2">Restaurant</span><small data-i18n="m.t2s">Carte, ticket cuisine, addition</small></button>
-          <button role="tab" id="tab-epicerie" aria-controls="panel-epicerie" aria-selected="false" tabindex="-1" data-tab="epicerie"><span data-i18n="m.t3">Épicerie &amp; supérette</span><small data-i18n="m.t3s">Code-barres, catalogue, stock</small></button>
         </div>
 
         <!-- Café -->
@@ -332,9 +332,9 @@
           <div class="demo-till">
             <div class="demo-top">
               <div class="demo-modes" role="group" aria-label="Choisir un métier" data-i18n-aria="hw.aria">
+                <button type="button" data-mode="epicerie" aria-pressed="false" data-i18n="nav.epicerie">Épicerie</button>
                 <button type="button" data-mode="cafe" aria-pressed="true" data-i18n="m.t1">Café</button>
                 <button type="button" data-mode="restaurant" aria-pressed="false" data-i18n="m.t2">Restaurant</button>
-                <button type="button" data-mode="epicerie" aria-pressed="false" data-i18n="nav.epicerie">Épicerie</button>
               </div>
               <span class="demo-clock" aria-hidden="true">09:42</span>
             </div>
@@ -375,7 +375,7 @@
             </div>
             <div class="demo-after" hidden>
               <p class="demo-after-title" data-i18n="d.done">Bravo, vous savez déjà encaisser avec TunisPOS.</p>
-              <a class="btn btn-wa" href="#" data-wa="tried" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="d.cta">Demander ma vraie démo</span></a>
+              <a class="btn btn-buy" href="#" data-wa="tried" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="d.cta">Demander ma vraie démo</span></a>
               <button type="button" class="demo-new" data-i18n="d.new">Nouvelle vente</button>
             </div>
           </div>
@@ -476,9 +476,9 @@
           <h2 data-i18n="hw.title">Le matériel&nbsp;? Sur commande.</h2>
           <p class="hw-lede" data-i18n="hw.lede">TunisPOS fonctionne sur votre PC Windows et vos périphériques compatibles. Besoin d'équipement ? On vous le commande et on l'installe, au prix du jour.</p>
           <div class="hw-switch" role="group" aria-label="Voir le matériel pour un métier" data-i18n-aria="hw.aria">
+            <button type="button" aria-pressed="false" data-hw="epicerie" data-i18n="nav.epicerie">Épicerie</button>
             <button type="button" aria-pressed="true" data-hw="cafe" data-i18n="m.t1">Café</button>
             <button type="button" aria-pressed="false" data-hw="restaurant" data-i18n="m.t2">Restaurant</button>
-            <button type="button" aria-pressed="false" data-hw="epicerie" data-i18n="nav.epicerie">Épicerie</button>
           </div>
           <div class="hw-rail" aria-hidden="true"><span></span></div>
           <ul class="hw-list">
@@ -685,7 +685,7 @@
         <h2 data-i18n="z.title">Voyez votre caisse tourner avant de payer.</h2>
         <p data-i18n="z.lede">Dites-nous votre métier : on vous prépare une démo avec votre carte ou vos produits.</p>
         <div class="hero-ctas">
-          <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="z.cta1">Écrire sur WhatsApp</span></a>
+          <a class="btn btn-buy" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="z.cta1">Écrire sur WhatsApp</span></a>
           <a class="btn btn-ghost" href="#" data-mail><svg aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="z.cta2">Envoyer un e-mail</span></a>
         </div>
         <form class="callback" id="callback" novalidate data-missing="Indiquez votre nom et votre numéro." data-done="C'est noté, nous vous appelons. Votre référence :" data-failed="L'envoi n'a pas marché. Écrivez-nous sur WhatsApp, ça marche toujours." data-i18n-cb>
@@ -741,7 +741,7 @@
   </footer>
 
   <nav class="mobile-cta" aria-label="Actions rapides" data-i18n-aria="mcta.aria">
-    <a class="btn btn-wa" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="mcta.wa">WhatsApp</span></a>
+    <a class="btn btn-buy" href="#" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="mcta.wa">WhatsApp</span></a>
     <a class="btn btn-ghost" href="#essayer" data-i18n="mcta.try">Essayer la caisse</a>
   </nav>
   <a class="wa-float" href="#" data-wa="demo" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp" data-i18n-aria="z.cta1"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>

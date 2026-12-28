@@ -25,6 +25,9 @@ const { pages, articles } = await import('./pages.mjs');
 const TOOLS = { labels: await import('./labels.mjs'), scale: await import('./scale.mjs'), count: await import('./count.mjs') };
 // French writes a space before : ; ? ! and inside « »: it must never end a line.
 const french = (html, lang) => (lang === 'fr' ? html.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : html);
+// "2 934", "490 DT" and "490 دينارًا" stay in one piece at the end of a line. In Arabic the plain space also turned "2 934" round.
+const UNIT = 'DT|TND|EUR|GBP|USD|€|£|%|kg|g|L|cl|ml|cm|mm|GB|Go|minutes?|min|h|jours?|days?|ans?|years?|دينار|دينارًا|دينارا|دنانير|د\\.ت|يورو|دولار|كغ|غ|مم|سم|دقيقة|يوم|يومًا';
+const whole = (text) => text.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\+\d{2,3}) (?=\d)/g, '$1\u00a0').replace(new RegExp(`(\\d) (?=(?:${UNIT})(?![\\p{L}\\d]))`, 'gu'), '$1\u00a0');
 
 const PRICES = [
   { key: 'epicerie', name: 'TunisPOS Épicerie', price: '490', desc: 'Licence à vie pour un poste, installation et prise en main incluses. Matériel sur commande.' },
@@ -416,7 +419,7 @@ for (const p of pages) {
   doc.querySelector('head').insertAdjacentHTML('beforeend', '  ' + jsonLd(p, doc) + '\n');
   const out = join(site, p.path, 'index.html');
   mkdirSync(dirname(out), { recursive: true });
-  if (p.lang === 'fr') for (let t, walk = doc.createTreeWalker(doc.body, 4); (t = walk.nextNode());) if (!/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName)) { const said = french(t.data, 'fr'); if (said !== t.data) t.data = said; }
+  for (let t, walk = doc.createTreeWalker(doc.body, 4); (t = walk.nextNode());) if (!/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName)) { const said = whole(french(t.data, p.lang)); if (said !== t.data) t.data = said; }
   writeFileSync(out, dom.serialize() + '\n');
   console.log('built', p.path || '/', '-', p.title.length, 'chars title,', p.description.length, 'chars description');
 }
