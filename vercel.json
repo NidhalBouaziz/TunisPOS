@@ -8,6 +8,11 @@
     { "source": "/en/privacy", "destination": "/privacy", "statusCode": 301 },
     { "source": "/en/terms", "destination": "/terms", "statusCode": 301 }
   ],
+  "rewrites": [
+    { "source": "/till/key", "destination": "https://crzztgjlrjtztsdeplab.supabase.co/rest/v1/rpc/till_key" },
+    { "source": "/till/seen", "destination": "https://crzztgjlrjtztsdeplab.supabase.co/rest/v1/rpc/till_seen" },
+    { "source": "/till/help", "destination": "https://crzztgjlrjtztsdeplab.supabase.co/rest/v1/rpc/till_help" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

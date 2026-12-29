@@ -30,6 +30,8 @@ Static HTML, CSS and JavaScript, hosted on Vercel. Every push to `main` redeploy
 | `/free-price-label-maker/`, `/etiquettes-prix-gratuites/`, `/arabic-price-labels/` | A free tool that brings shops to the site: price labels with barcodes from a pasted list, an Excel or CSV file, or a Loyverse or Square export. `tool: 'labels'` in `pages.mjs`, words and layout in `tools/labels.mjs`, the machine in `assets/js/labels.js`, styles in `assets/css/labels.css`. The list stays in the visitor's browser |
 | `/till-count-sheet/`, `/feuille-de-caisse/`, `/arabic-till-count/` | Third free tool: count the cash drawer, print (A4/A5, 80 mm, empty sheet), send, or take the Excel file. Words in `tools/count.mjs`, notes and coins in `tools/count-data.json`; `python tools/count-excel.py` rewrites the three files in `assets/files/`. Money is counted in whole millimes/fils/pence |
 
+`/till/key`, `/till/seen` and `/till/help` are not pages: `vercel.json` passes them on to the database for the shops' tills (keys, pause, help: `ClientSearch/tools/tills/tills.sql`). Installed tills call them, so they must stay.
+
 The French, Arabic and landing pages are generated from `tools/template.html`, the English one from `tools/en.template.html`. The old `/en` addresses redirect (301) in `vercel.json`. **Edit the template, never the generated `index.html` files.**
 
 ## Edit and rebuild
